@@ -43,6 +43,16 @@ export function checkMobileBundle(root) {
   return copies.flatMap(checkCopy)
 }
 
+/** İdman: every copy is free of Gym visual media and carries our own files for IDMAN ids. */
+export function checkIdmanMedia(root, ids = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../src/lib/idman-media-ids.json'), 'utf8'))) {
+  const out = []
+  for (const dir of COPIES.map(rel => join(root, rel)).filter(existsSync)) {
+    if (existsSync(join(dir, 'exercise-media'))) out.push(`${dir}: Gym visual media (exercise-media/) must not ship in İdman`)
+    for (const id of ids) for (const f of [`idman-media/still/${id}.webp`, `idman-media/clip/${id}.mp4`]) if (!existsSync(join(dir, f))) out.push(`${dir}: missing ${f}`)
+  }
+  return out
+}
+
 /** The exercise media of every copy, against the catalogue (check-app-media.mjs). */
 export function checkMobileMedia(root, exdb) {
   return COPIES.map(rel => join(root, rel)).filter(existsSync).flatMap(dir => checkAppMedia(dir, exdb))
@@ -51,7 +61,10 @@ export function checkMobileMedia(root, exdb) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..'))
   const problems = checkMobileBundle(root)
-  if (!problems.length) problems.push(...checkMobileMedia(root, await loadCatalogue()))
+  // İdman: no Gym visual media in any copy, and our own still and clip for every id we list.
+  const { isIdmanBuild } = await import('../../scripts/catalogue/idman-build.mjs')
+  if (isIdmanBuild()) { if (!problems.length) problems.push(...checkIdmanMedia(root)) }
+  else if (!problems.length) problems.push(...checkMobileMedia(root, await loadCatalogue()))
   if (problems.length) {
     for (const p of problems) console.error('✗ ' + p)
     process.exit(1)

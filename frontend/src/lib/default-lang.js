@@ -76,7 +76,10 @@ export function effectiveLang(S, config, navLangs = browserLangs()) {
   let cfg = config
   if (!cfg) {
     const seen = cachedDefaultLang()
-    if (seen === null) return own
+    // İdman: a phone with no server never gets /api/config, so "none seen yet" would keep a fresh
+    // copy in English on a Turkish phone forever. Without an instance default, the device's own
+    // languages decide (then English), as autoLang does once the config is in.
+    if (seen === null) return autoLang(S, null, navLangs) || own
     cfg = { default_lang: seen }
   }
   return autoLang(S, cfg, navLangs) || own

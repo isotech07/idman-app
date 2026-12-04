@@ -15,6 +15,8 @@ export const LANGS = {
 import { INSTR_LANGS, EXERCISE_NAME_LANGS } from './catalogue-langs.js'
 // Other names an exercise may be shown by (#903).
 import { shownNameOf } from './exercise-aliases.js'
+// İdman: the shown name of the app (brand.ts).
+import { rebrand } from './brand.ts'
 export { INSTR_LANGS, EXERCISE_NAME_LANGS }
 // Languages rendered right-to-left; i18n.js setLang applies the direction from this.
 export const RTL_LANGS = new Set(['ar', 'fa'])
@@ -91,7 +93,7 @@ export function t(s, ...args) {
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-  return v
+  return rebrand(v)
 }
 
 /* ------------------------------------------------------------------ plurals --
@@ -128,7 +130,7 @@ export function tn(one, other, n, ...rest) {
       let v = form
       const args = [n, ...rest]
       for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-      return v
+      return rebrand(v)
     }
   }
   return t(n === 1 ? one : other, n, ...rest)

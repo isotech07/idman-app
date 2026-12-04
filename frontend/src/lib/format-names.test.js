@@ -35,6 +35,7 @@ describe('ACCENT_NAMES', () => {
     expect(Object.keys(ACCENT_NAMES).sort()).toEqual(Object.keys(ACCENTS).sort())
     const packs = import.meta.glob('../locales/*.js', { eager: true, import: 'default' })
     for (const [file, pack] of Object.entries(packs))
-      for (const name of Object.values(ACCENT_NAMES)) expect(pack[name], `${file}: ${name}`).toBeTruthy()
+      // İdman: the brand swatch is named after the app, a proper name the same in every language.
+      for (const name of Object.values(ACCENT_NAMES)) if (name !== ACCENT_NAMES.brand) expect(pack[name], `${file}: ${name}`).toBeTruthy()
   })
 })

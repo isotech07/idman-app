@@ -1,6 +1,7 @@
 // Settings → Workout → Animation quality, and the hooks that put the chosen quality on screen
 // (store apps only; the web and a self-hosted server show nothing new and keep their 180 px
 // files). The rules are lib/anim-quality.js, the packs and the per-device choice lib/anim-packs.js.
+import { IDMAN_MEDIA } from '../lib/idman-media.js'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from '../store/useStore.js'
 import { t } from '../lib/i18n.js'
@@ -25,7 +26,8 @@ export const useAnimPacks = () => useSyncExternalStore(subscribe, getState, getS
 export function useAnimSources(ex, figure) {
   const packs = useAnimPacks()
   const builtin = ex?.gif ? gifSrc(ex, figure) : null
-  if (!MOBILE) return { still: false, sources: builtin ? [builtin] : [] }
+  // İdman: no animation packs (they would be Gym visual's), only our own built-in clips.
+  if (!MOBILE || IDMAN_MEDIA) return { still: false, sources: builtin ? [builtin] : [] }
   const choice = packs.available ? packs.prefs.choice : (packs.prefs.choice === 'still' ? 'still' : 'builtin')
   return clipSources({ ex, figure, choice, device: deviceInfo(), installed: installedBases(packs), builtin })
 }
@@ -33,8 +35,8 @@ export function useAnimSources(ex, figure) {
 /** Shell: what the device has, once, and the pack the choice wants for the figure shown. */
 export function useAnimPacksBoot() {
   const figure = useStore(s => figureOf(s.S))
-  useEffect(() => { if (MOBILE) refresh().then(() => ensureWanted(figure)).catch(() => {}) }, [])
-  useEffect(() => { if (MOBILE && getState().checked) ensureWanted(figure) }, [figure])
+  useEffect(() => { if (MOBILE && !IDMAN_MEDIA) refresh().then(() => ensureWanted(figure)).catch(() => {}) }, [])
+  useEffect(() => { if (MOBILE && !IDMAN_MEDIA && getState().checked) ensureWanted(figure) }, [figure])
 }
 
 /**
@@ -46,7 +48,7 @@ export function useAnimOffer(ready) {
   const figure = useStore(s => figureOf(s.S))
   const asked = useRef(false)
   useEffect(() => {
-    if (!MOBILE || !ready || asked.current) return
+    if (!MOBILE || IDMAN_MEDIA || !ready || asked.current) return
     let alive = true
     const t0 = setTimeout(async () => {
       try {

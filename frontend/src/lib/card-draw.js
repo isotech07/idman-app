@@ -4,13 +4,14 @@
 // lib/share-image.js gets the picture out of the app. No exercise picture or clip is ever drawn
 // on a card (the licence keeps those inside the app, NOTICE.md).
 
+import { APP_NAME } from './brand.ts'
 import { inkIn } from './accent.js'
 
 // 9:16 for Stories and Reels, 1:1 for a feed or a chat.
 export const FORMATS = { story: { width: 1080, height: 1920 }, square: { width: 1080, height: 1080 } }
 export const FORMAT_IDS = Object.keys(FORMATS)
 export const STYLE_IDS = ['dark', 'light']
-export const SITE = 'opengym.ch'
+export const SITE = 'idman.ismailozkan.dev'
 
 /**
  * The colours of a card, the app's own (index.css) in a fixed light or dark look, whatever the
@@ -63,20 +64,22 @@ export function cardPalette(style, acc = BRAND.green) {
     : { bg: '#000000', surface: '#1c1c1e', tile: '#2c2c2e', label: '#ffffff', label2: '#98989f', acc: a, accText: a, sep: '#38383a', light: false }
 }
 
-// The brand mark (assets/logo/opengym-mark.svg) on its own 352×174 grid, centred on 0,0. Square
-// corners and these exact proportions: the logo is not ours to restyle per card.
-const MARK = [[-176, -14, 352, 28], [-176, -57, 36, 114], [-125, -87, 47, 174], [78, -87, 47, 174], [140, -57, 36, 114]]
-export const MARK_ASPECT = 352 / 174
-export const BRAND = { green: '#a3e635', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
+// İdman's mark (components/BrandLogo.jsx): a rounded dumbbell on a 200×100 grid, centred on 0,0.
+// [x, y, w, h, corner radius]. The logo is not restyled per card.
+const MARK = [[-60, -6, 120, 12, 6], [-74, -30, 24, 60, 9], [50, -30, 24, 60, 9], [-90, -18, 18, 36, 7], [72, -18, 18, 36, 7]]
+export const MARK_ASPECT = 2
+// green: openGym's accent, still the default accent of a profile (the cards' own palette);
+// mark: İdman's warm yellow, the logo's colour.
+export const BRAND = { green: '#a3e635', mark: '#f2c14e', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
 
 /** The logo mark, `h` high, its left edge at x, centred on y. */
-export function drawMark(ctx, x, y, h, color = BRAND.green) {
-  const s = h / 174
+export function drawMark(ctx, x, y, h, color = BRAND.mark) {
+  const s = h / 100
   ctx.save()
-  ctx.translate(x + 176 * s, y)
+  ctx.translate(x + 100 * s, y)
   ctx.scale(s, s)
   ctx.fillStyle = color
-  for (const [rx, ry, rw, rh] of MARK) ctx.fillRect(rx, ry, rw, rh)
+  for (const [rx, ry, rw, rh, rr] of MARK) { roundRect(ctx, rx, ry, rw, rh, rr); ctx.fill() }
   ctx.restore()
 }
 
@@ -101,7 +104,7 @@ export function brandNeedsBadge(bg) {
   const c = parseColor(bg || '#000') || [0, 0, 0]
   const [mx, mn] = [Math.max(c[0], c[1], c[2]), Math.min(c[0], c[1], c[2])]
   const sat = mx ? (mx - mn) / mx : 0
-  return sat > 0.2 && contrast(BRAND.green, bg) < 2.2
+  return sat > 0.2 && contrast(BRAND.mark, bg) < 2.2
 }
 
 /**
@@ -122,7 +125,7 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
   ctx.textAlign = 'left'
   ctx.font = `700 ${size}px ${family}`
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${(-size * 0.036).toFixed(2)}px`
-  const textW = ctx.measureText('openGym').width
+  const textW = ctx.measureText(APP_NAME).width
   const lockW = markH * MARK_ASPECT + gap + textW
   let lx = x
   if (badge) {
@@ -132,13 +135,13 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
     ctx.fill()
     lx = x + padX
   }
-  drawMark(ctx, lx, y - size * 0.36, markH, BRAND.green)
+  drawMark(ctx, lx, y - size * 0.36, markH, BRAND.mark)
   let tx = lx + markH * MARK_ASPECT + gap
   ctx.fillStyle = onDark ? BRAND.light : BRAND.dark
-  ctx.fillText('open', tx, y)
-  tx += ctx.measureText('open').width
-  ctx.fillStyle = BRAND.green
-  ctx.fillText('Gym', tx, y)
+  ctx.fillText('İd', tx, y)
+  tx += ctx.measureText('İd').width
+  ctx.fillStyle = BRAND.mark
+  ctx.fillText('man', tx, y)
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'
   ctx.font = `600 ${Math.round(size * 0.72)}px ${family}`
   ctx.fillStyle = colors.label2

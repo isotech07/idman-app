@@ -96,12 +96,12 @@ const checkRow = () => [...host.querySelectorAll('.lrow')].find(r => r.textConte
 const webRow = () => [...host.querySelectorAll('.lrow')].find(r => r.textContent.includes('Get the Android app'))
 
 describe('Settings — in-app update check', () => {
-  it('web build: never asks for releases; the Updates section points at the APK instead', async () => {
+  it('web build: never asks for releases, and (İdman) no APK row until our own download page exists', async () => {
     await mount()
     expect(mocks.checkForUpdate).not.toHaveBeenCalled()
     expect(updateRow()).toBeUndefined()
     expect(checkRow()).toBeUndefined()
-    expect(webRow()).toBeTruthy()
+    expect(webRow()).toBeUndefined()
   })
 
   it('mobile build on iOS: no check, no row, no section', async () => {
@@ -196,33 +196,17 @@ describe('Settings → About: which APK this is', () => {
 
 // Google Play's payments policy: no links to pay outside Play billing for anything but a
 // registered charity, so the Play build has no coffee links, only its own rating row.
-describe('Settings: support links', () => {
+// İdman: openGym'in bağış (Buy Me a Coffee, Ko-fi, GitHub Sponsors) ve puanlama satırları hiçbir kanalda yok.
+describe('Settings: support links (İdman)', () => {
   const row = text => [...host.querySelectorAll('.lrow')].find(r => r.textContent.includes(text))
-  it('the APK keeps the donation links and has no Play rating row', async () => {
-    mocks.MOBILE = true
-    mocks.android = true
-    await mount()
-    expect(row('Buy me a coffee')).toBeTruthy()
-    expect(row('Ko-fi')).toBeTruthy()
-    expect(row('GitHub Sponsors')).toBeTruthy()
-    expect(row('Rate openGym on Google Play')).toBeUndefined()
-  })
-  it('the Google Play build shows only the rating row', async () => {
-    mocks.MOBILE = true
-    mocks.android = true
-    mocks.channel = 'play'
-    await mount()
-    expect(row('Buy me a coffee')).toBeUndefined()
-    expect(row('Ko-fi')).toBeUndefined()
-    expect(row('GitHub Sponsors')).toBeUndefined()
-    expect(row('Rate openGym on Google Play')).toBeTruthy()
-    expect(host.textContent).not.toContain('A coffee keeps it that way')
-  })
-  it('the web keeps the donation links', async () => {
-    await mount()
-    expect(row('Buy me a coffee')).toBeTruthy()
-    expect(row('Rate openGym on Google Play')).toBeUndefined()
-  })
+  for (const [name, setup] of [['APK', () => { mocks.MOBILE = true; mocks.android = true }], ['Google Play', () => { mocks.MOBILE = true; mocks.android = true; mocks.channel = 'play' }], ['web', () => {}]]) {
+    it(`${name}: no upstream donation or rating rows`, async () => {
+      setup()
+      await mount()
+      for (const r of ['Buy me a coffee', 'Ko-fi', 'GitHub Sponsors', 'Rate openGym on Google Play', 'Rate openGym on the App Store']) expect(row(r)).toBeUndefined()
+      expect(host.textContent).not.toContain('A coffee keeps it that way')
+    })
+  }
 })
 
 // #1482: Report a problem opens GitHub's bug form with the version and device filled in, and that is all.

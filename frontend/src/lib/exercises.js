@@ -3,6 +3,7 @@ import MUSCLE_MAP from './exercise-muscle-map.json' with { type: 'json' }
 import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
 import { t, getVersion, exerciseNameSearchText, bindOwnExercise } from './i18n-core.js'
 import { exerciseAliases, aliasSnapshot } from './exercise-aliases.js'
+import { IDMAN_MEDIA, IDMAN_IMG_BASE, IDMAN_CLIP_BASE, applyIdmanMedia } from './idman-media.js'
 
 export { EXDB }
 
@@ -20,6 +21,8 @@ const catalogueExercise = ex => {
 }
 
 export const CATALOGUE = EXDB.map(catalogueExercise)
+// İdman: our own pictures only, never Gym visual's (lib/idman-media.js).
+if (IDMAN_MEDIA) applyIdmanMedia(CATALOGUE)
 
 // The generated dataset already supplies secondary muscles for most exercises. Keep the
 // handful of conservative catalogue additions that are useful to the muscle map here so a
@@ -207,8 +210,8 @@ export function searchScore(exercise, query) {
 const ENV = import.meta.env || {}
 // Under their own folder since v1.4.0: a docker-compose.yml from before then still mounts the old
 // dataset's media over img/ and gif/, and would hide the catalogue's files if they lived there.
-const IMG_BASE = ENV.VITE_IMG_BASE || 'exercise-media/still/'
-const GIF_BASE = ENV.VITE_GIF_BASE || 'exercise-media/clip/'
+const IMG_BASE = IDMAN_MEDIA ? IDMAN_IMG_BASE : (ENV.VITE_IMG_BASE || 'exercise-media/still/')
+const GIF_BASE = IDMAN_MEDIA ? IDMAN_CLIP_BASE : (ENV.VITE_GIF_BASE || 'exercise-media/clip/')
 // The animations are MP4 loops, except in the Android release: there they are animated WebP
 // (VITE_CLIP_EXT=webp, staged from APP_MEDIA_DIR), shown as a plain image. The WebView's video
 // player stalled at every loop of these 3-second clips on real phones; an image decodes like the

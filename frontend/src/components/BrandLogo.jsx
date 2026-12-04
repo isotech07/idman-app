@@ -1,30 +1,28 @@
-// The openGym logo, as in assets/logo: the mark (five plain rectangles on a 352×174 grid, square
-// corners, brand green) and the lockup (mark, then "open" plus "Gym" in brand green). Brand colours,
-// not the accent: the accent is the user's, the logo is not. Never mirrored in RTL.
+// İdman logosu (openGym çatalı): kendi işaretimiz, yuvarlak hatlı bir dambıl (iki ağırlık plakası,
+// iki dış plaka, bir bar; 200×100 ızgara), sıcak sarı. Yazı "İd" temanın renginde, "man" sarı.
+// Marka renkleri vurgu rengi değildir: vurgu kullanıcınındır, logo değil. RTL'de aynalanmaz.
 
-const RECTS = [[80, 242, 352, 28], [80, 199, 36, 114], [131, 169, 47, 174], [334, 169, 47, 174], [396, 199, 36, 114]]
+const RECTS = [[40, 44, 120, 12, 6], [26, 20, 24, 60, 9], [150, 20, 24, 60, 9], [10, 32, 18, 36, 7], [172, 32, 18, 36, 7]]
+export const BRAND_YELLOW = '#f2c14e'
 
-/** The mark alone, `height` px high (width follows, 352:174). `color` only for a one-colour use. */
-export function BrandMark({ height = 24, color = '#a3e635', className, style }) {
+/** The mark alone, `height` px high (width follows, 2:1). `color` only for a one-colour use. */
+export function BrandMark({ height = 24, color = BRAND_YELLOW, className, style }) {
   return (
-    <svg className={className} viewBox="80 169 352 174" width={height * 352 / 174} height={height}
+    <svg className={className} viewBox="0 0 200 100" width={height * 2} height={height}
       fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>
-      {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
+      {RECTS.map(([x, y, w, h, r]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} rx={r} />)}
     </svg>
   )
 }
 
-/**
- * The lockup at `size` px type: mark 1.07× the type high, a gap of 0.2×, the mark's middle at
- * 0.36× above the baseline (opengym-logo-dark.svg). "open" follows the theme (index.css .brand-lockup).
- */
+/** The lockup at `size` px type: mark, then "İd" in the theme's text colour and "man" in yellow. */
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
   return (
     <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
-      <svg className="brand-lockup-mark" viewBox="80 169 352 174" aria-hidden="true" focusable="false">
-        {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
+      <svg className="brand-lockup-mark" viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+        {RECTS.map(([x, y, w, h, r]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} rx={r} />)}
       </svg>
-      <span className="brand-lockup-open">open</span><span className="brand-lockup-gym">Gym</span>
+      <span className="brand-lockup-open">İd</span><span className="brand-lockup-gym">man</span>
     </Tag>
   )
 }

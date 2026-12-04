@@ -9,7 +9,8 @@ import { rememberLangPick } from '../lib/default-lang.js'
 import { openSelectSheet, Button } from './ui.jsx'
 
 /** Settings → Language's choices: every pack by its own name, and a note where instructions stay English. */
-export const languageOptions = () => Object.entries(LANGS).map(([k, name]) => ({
+// İdman: Turkish first (a Turkish-first app), then every other pack in LANGS' order.
+export const languageOptions = () => Object.entries(LANGS).sort(([a], [b]) => (b === 'tr') - (a === 'tr')).map(([k, name]) => ({
   value: k, label: name,
   subtitle: INSTR_LANGS.includes(k) ? null : t("Exercise instructions aren't translated into this language yet, so they stay in English."),
 }))

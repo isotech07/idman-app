@@ -1,3 +1,4 @@
+import { IDMAN_MEDIA } from '../lib/idman-media.js'
 import { laddersSheet } from '../components/Ladders.jsx'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
@@ -106,7 +107,8 @@ export default function Library() {
         {/* Bodyweight skill chains, easiest to hardest (components/Ladders.jsx). */}
         <Button size="sm" variant="tinted" icon="stairs" onClick={laddersSheet} data-ladders>{t('Ladders')}</Button>
       </div>
-      <div className="sub lib-count">{ownCount
+      {/* İdman: no "with animations" while most exercises have none of ours (lib/idman-media.js). */}
+      <div className="sub lib-count">{IDMAN_MEDIA ? t('{0} exercises', EXDB.length + ownCount) : ownCount
         ? tn('{1} animated exercises + 1 of your own', '{1} animated exercises + {0} of your own', ownCount, EXDB.length)
         : t('{0} exercises with animations', EXDB.length)}</div>
     </div>

@@ -1,0 +1,39 @@
+# İdman: openGym çatalı — yol haritası
+
+İdman, Duarte Santos'un açık kaynak openGym projesinin (GNU AGPL v3.0) markalaştırılmış Türkçe çatalıdır.
+Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstream` uzak deposu.
+
+## Kurallar
+- Kod AGPL-3.0 kalır; değiştirilmiş kaynak herkese açık yayımlanır. "openGym tabanlıdır" bildirimi korunur (`src/lib/brand.ts` UPSTREAM_CREDIT).
+- Mağaza dağıtımı NOTICE.md'deki ek izinle (AGPL bölüm 7) mümkündür; kaynak AGPL ile açık kaldıkça.
+- **Gym visual hareket görselleri ticari çatalda kullanılamaz** ve hiçbir yapay zekâ aracına verilemez (NOTICE.md). Yerlerine kendi 3D animasyonlarımız gelecek.
+- Ana projeden güncelleme: `git fetch upstream && git merge upstream/main`. Bu yüzden değişiklikleri küçük ve yerel tutuyoruz.
+
+## Aşamalar
+1. **Kurulum** — tamam: çatal ana projeyle eşitlendi (v1.4.6), `npm install`, demo modunda yerel çalışma (`VITE_DEMO=1 npx vite`).
+2. **Markalaşma** — başladı:
+   - [x] Görünen ad çeviri katmanında: `t()`/`tn()` → `rebrand()` (`src/lib/brand.ts`); Türkçe ek uyumu (openGym'de → İdman'da). Test ortamında kapalı: ana projenin testleri değişmeden geçer.
+   - [x] Logo: kendi işaretimiz (yuvarlak dambıl, #f2c14e), "İd" + "man" (`BrandLogo.jsx`, `card-draw.js`).
+   - [x] Uygulama adı: web manifesti, `<title>`, Capacitor, Android `strings.xml`, iOS `Info.plist`.
+   - [ ] Uygulama kimliği (`dev.ismailozkan.idman`): Android `applicationId`, iOS paket kimliği, widget/saat uzantıları (mağaza hesaplarıyla birlikte).
+   - [x] Varsayılan vurgu rengi: İdman sarısı #f2c14e (açık temada dolgu #e3ab2f, yazı #8a5a00); durum yeşili sistem yeşili kaldı. Yazdırma ve paylaşım logoları, widget/saat varsayılanı.
+   - [x] Ana ikon: 3D sarı dambıl, yeşil zemin (`frontend/resources/idman-icon/`: `render.mjs` → full/fg.png, `make.py` → web, iOS, Android ve açılış ekranları).
+   - [x] Alternatif ikonlar: yuvarlak hatlı dambıl (`resources/icon.svg`, `scripts/app-icons.mjs` artık rx destekliyor); Yeşil → Sarı.
+   - [ ] Cadılar Bayramı ve Noel ikonları (elle çizilmiş SVG, hâlâ openGym'in köşeli fıstık yeşili dambılı).
+   - [x] İlk açılış ekranındaki dil düğmesi sağ üst köşede, belirgin; dil listesinde Türkçe ilk sırada.
+   - [x] Ayarlar → Hakkında: kendi kaynağımız (isotech07/openGym) + openGym atfı; openGym'in bağış/puanlama satırları ve web'deki opengym.ch APK satırı kaldırıldı.
+   - [x] Uygulama içi güncelleme denetimi kendi çatalımızın sürümlerine bakar (`frontend/.env.production`, VITE_UPDATE_REPO).
+   - [x] Dil: sunucusuz telefonda hiç dil seçmemiş kopya telefonun diliyle açılır (Türkçe telefonda Türkçe; `default-lang.js`).
+   - [x] "Sorun bildir" ve "Bu hareket için düzeltme öner" yayın derlemesinde kendi çatalımızın Issues'una gider (GitHub'da çatalda Issues açılmalı).
+   - [ ] Rutin paylaşım bağlantıları (`lib/routine-link.js` LINK_BASE opengym.ch/r) → kendi sitemiz (yayın aşamasında).
+3. **Görseller** — tamam:
+   - `VITE_IDMAN_MEDIA=1` (`.env.production`, `.env.development`): `lib/idman-media.js` katalogu yüklenirken yeniden yazar; yalnızca `idman-media-ids.json`daki hareketler görsel taşır (`public/idman-media/{still,clip}/<id>.{webp,mp4}`), diğerleri hiç görsel istemez (dambıl kutucuğu).
+   - Animasyon paketleri (Play/Apple) kapalı. `stage-media.mjs` İdman'da hiçbir şey kopyalamaz; `check-mobile-bundle.mjs` pakette `exercise-media/` bulursa başarısız olur.
+   - Hakkında'daki Gym visual bildirimi şimdilik duruyor (depoda medya hâlâ var); web Docker imajı (`web/Dockerfile`) hâlâ `catalogue/media`yı kopyalar: İdman'ı Docker ile yayımlamıyoruz.
+4. **Kendi 3D hareket animasyonlarımız** — en yaygın 60–100 hareket, aynı dosya adlarıyla (`exercise-media/clip/<id>.mp4`, `still/<id>.webp`).
+5. **Gelir** — reklam ve uygulama içi satın alma (Patron Kasabası altyapısı).
+6. **Yayın** — web (Cloudflare), Android, iOS; mağaza metinleri ve görselleri.
+
+## Bilinen
+- Ana projenin kendi kodunda `src/views/settings-pages.test.jsx` içinde 5 test bu makinede (Node 26) başarısız; değişikliklerimizden bağımsız.
+- Paylaşım kartlarındaki site adresi `idman.ismailozkan.dev` (henüz yayında değil; 6. aşamada).

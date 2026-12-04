@@ -16,6 +16,14 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const out = path.resolve(process.argv[2] || 'frontend/dist')
+// İdman: Gym visual's media may not ship in a commercial fork (NOTICE.md). Nothing is copied, and a
+// copy left in the folder by an earlier build is removed. Our own media come from frontend/public/idman-media.
+import { isIdmanBuild } from './idman-build.mjs'
+if (isIdmanBuild()) {
+  fs.rmSync(path.join(out, 'exercise-media'), { recursive: true, force: true })
+  console.log('media: İdman build, no Gym visual media staged (our own are in idman-media/)')
+  process.exit(0)
+}
 const media = path.join(ROOT, 'catalogue/media')
 const appDir = process.env.APP_MEDIA_DIR
 const clipExt = process.env.VITE_CLIP_EXT === 'webp' ? '.webp' : '.mp4'

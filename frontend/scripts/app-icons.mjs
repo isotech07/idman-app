@@ -38,8 +38,9 @@ export const IOS_SIZE = 1024
 /** The glyph's rectangles, in the 512 grid of resources/icon.svg: one source for every icon. */
 export function glyph(svg = readFileSync(join(ROOT, 'resources/icon.svg'), 'utf8')) {
   const g = svg.match(/<g[^>]*>([\s\S]*?)<\/g>/)?.[1] || ''
-  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"/g)]
-    .map(m => m.slice(1, 5).map(Number))
+  // İdman: an optional rx (rounded corners) as a fifth number, 0 for a square corner.
+  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"(?:\s+rx="(\d+)")?/g)]
+    .map(m => [...m.slice(1, 5).map(Number), Number(m[5] || 0)])
 }
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
@@ -56,7 +57,11 @@ export function draw(v, size, { round = false, rects = glyph() } = {}) {
   const spans = []
   for (let s = 0; s < size * k; s++) {
     const gy = (s + 0.5) / k * scale
-    spans.push(rects.filter(([, ry, , rh]) => gy >= ry && gy < ry + rh).map(([rx, , rw]) => [rx, rx + rw]))
+    spans.push(rects.filter(([, ry, , rh]) => gy >= ry && gy < ry + rh).map(([rx, ry, rw, rh, rr = 0]) => {
+      // a rounded corner pulls the span in near the top and bottom edges (İdman's rounded dumbbell)
+      const e = Math.min(gy - ry, ry + rh - gy), inset = rr && e < rr ? rr - Math.sqrt(rr * rr - (rr - e) * (rr - e)) : 0
+      return [rx + inset, rx + rw - inset]
+    }))
   }
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let inside = 0, on = 0
@@ -257,7 +262,9 @@ export const monochrome = rects => `<?xml version="1.0" encoding="utf-8"?>
     <group android:translateX="128" android:translateY="128">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="${rects.map(([x, y, w, h]) => `M${x},${y}h${w}v${h}h${-w}z`).join('')}" />
+            android:pathData="${rects.map(([x, y, w, h, r = 0]) => r
+              ? `M${x + r},${y}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - 2 * r)}a${r},${r} 0 0 1 ${-r},${-r}v${-(h - 2 * r)}a${r},${r} 0 0 1 ${r},${-r}z`
+              : `M${x},${y}h${w}v${h}h${-w}z`).join('')}" />
     </group>
 </vector>
 `

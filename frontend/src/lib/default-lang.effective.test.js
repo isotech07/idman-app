@@ -32,8 +32,10 @@ describe('effectiveLang', () => {
     expect(localStorage.getItem('gym_default_lang')).toBe('')
     expect(effectiveLang(auto, null, ['it'])).toBe('it')
   })
-  it('with nothing seen yet, shows the stored language unchanged until the config answers', () => {
-    expect(effectiveLang({ lang: 'pt', langAuto: true }, null, ['it'])).toBe('pt')
+  // İdman: with no config seen yet the browser's languages decide (a phone with no server never
+  // gets one); see default-lang.idman.test.js.
+  it('with nothing seen yet, follows the browser until the config answers (İdman)', () => {
+    expect(effectiveLang({ lang: 'pt', langAuto: true }, null, ['it'])).toBe('it')
   })
 })
 
