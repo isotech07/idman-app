@@ -17,6 +17,7 @@ describe('staging the app\'s animations (#962)', () => {
       writeFileSync(join(dir, '0001.webp'), 'x')
       const env = { ...process.env, APP_MEDIA_DIR: dir }
       delete env.VITE_CLIP_EXT
+      env.VITE_IDMAN_MEDIA = '0'   // İdman: this tests openGym's staging; an İdman build stages nothing (scripts/catalogue/idman-build.mjs)
       const run = spawnSync(process.execPath, [script, join(dir, 'out')], { env, encoding: 'utf8' })
       expect(run.status).toBe(1)
       expect(run.stderr).toMatch(/VITE_CLIP_EXT=webp/)

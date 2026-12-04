@@ -30,7 +30,11 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
    - `VITE_IDMAN_MEDIA=1` (`.env.production`, `.env.development`): `lib/idman-media.js` katalogu yüklenirken yeniden yazar; yalnızca `idman-media-ids.json`daki hareketler görsel taşır (`public/idman-media/{still,clip}/<id>.{webp,mp4}`), diğerleri hiç görsel istemez (dambıl kutucuğu).
    - Animasyon paketleri (Play/Apple) kapalı. `stage-media.mjs` İdman'da hiçbir şey kopyalamaz; `check-mobile-bundle.mjs` pakette `exercise-media/` bulursa başarısız olur.
    - Hakkında'daki Gym visual bildirimi şimdilik duruyor (depoda medya hâlâ var); web Docker imajı (`web/Dockerfile`) hâlâ `catalogue/media`yı kopyalar: İdman'ı Docker ile yayımlamıyoruz.
-4. **Kendi 3D hareket animasyonlarımız** — en yaygın 60–100 hareket, aynı dosya adlarıyla (`exercise-media/clip/<id>.mp4`, `still/<id>.webp`).
+4. **Kendi 3D hareket animasyonlarımız** — ilk 30 hareket tamam (başlangıç planlarında ve rutin kütüphanesinde en sık geçenler):
+   - Kaynak: `tools/idman-media/` (`rig.js` maskot + iki kemikli IK + ekipman, `exercises.js` pozlar, `main.js` sayfa). Üretim: `bash tools/idman-media/render.sh [id ...]` (Lemo-Opuscar kütüphanesi, Homebrew ffmpeg, Pillow).
+   - Çıktı: `frontend/public/idman-media/{clip,still}/<id>.{mp4,webp}` (360×360, beyaz zemin, döngü), liste `frontend/src/lib/idman-media-ids.json` betikle yeniden yazılır. 30 hareket ≈ 1,1 MB, üretim ≈ 1 dakika.
+   - `idman-media.test.js`: listedeki her hareketin iki dosyası da var ve katalogda.
+   - Sıradaki: daha çok hareket (aynı yöntemle), kadın figür seçeneği (isteğe bağlı), yüz ve el ayrıntıları.
 5. **Gelir** — reklam ve uygulama içi satın alma (Patron Kasabası altyapısı).
 6. **Yayın** — web (Cloudflare), Android, iOS; mağaza metinleri ve görselleri.
 

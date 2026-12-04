@@ -216,7 +216,8 @@ const GIF_BASE = IDMAN_MEDIA ? IDMAN_CLIP_BASE : (ENV.VITE_GIF_BASE || 'exercise
 // (VITE_CLIP_EXT=webp, staged from APP_MEDIA_DIR), shown as a plain image. The WebView's video
 // player stalled at every loop of these 3-second clips on real phones; an image decodes like the
 // GIFs the app had before and loops by itself.
-const CLIP_EXT = ENV.VITE_CLIP_EXT === 'webp' ? '.webp' : '.mp4'
+// İdman: our clips are always MP4 (tools/idman-media); VITE_CLIP_EXT is for Gym visual's release folders.
+const CLIP_EXT = !IDMAN_MEDIA && ENV.VITE_CLIP_EXT === 'webp' ? '.webp' : '.mp4'
 // About 940 exercises are drawn twice, on a male and on a female figure: `fv` names the female
 // drawing of a male exercise, `mv` the male drawing of a female one. Which figure shows is a
 // setting (figureOf); the exercise, its id and everything logged against it stay the same either

@@ -2,6 +2,8 @@
 import { describe, it, expect } from 'vitest'
 import { applyIdmanMedia, IDMAN_MEDIA_IDS } from './idman-media.js'
 import { EXDB } from './exercises-data.js'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 describe('applyIdmanMedia', () => {
   it('gives our files to the exercises we drew and strips every other picture', () => {
@@ -21,6 +23,15 @@ describe('applyIdmanMedia', () => {
     for (const ex of list) {
       if (IDMAN_MEDIA_IDS.has(ex.id)) expect(ex.gif).toBe(ex.id + '.mp4')
       else expect(ex.img ?? ex.gif ?? ex.fv ?? ex.mv).toBeUndefined()
+    }
+  })
+  it('ships a still and a clip for every listed exercise, and lists only catalogue exercises', () => {
+    const pub = fileURLToPath(new URL('../../public/idman-media/', import.meta.url)), known = new Set(EXDB.map(e => e.id))
+    expect(IDMAN_MEDIA_IDS.size).toBeGreaterThan(0)
+    for (const id of IDMAN_MEDIA_IDS) {
+      expect(known.has(id), id).toBe(true)
+      expect(existsSync(pub + 'still/' + id + '.webp'), id).toBe(true)
+      expect(existsSync(pub + 'clip/' + id + '.mp4'), id).toBe(true)
     }
   })
 })
