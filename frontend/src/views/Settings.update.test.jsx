@@ -3,6 +3,7 @@ import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Settings from './Settings.jsx'
+import { IDMAN_VERSION } from '../lib/brand.ts'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -223,7 +224,7 @@ describe('Settings — Report a problem', () => {
       const u = new URL(open.mock.calls.at(-1)[0])
       expect(u.pathname).toMatch(/\/issues\/new$/)
       expect(u.searchParams.get('template')).toBe('bug_report.yml')
-      expect(u.searchParams.get('version')).toBe(__APP_VERSION__ + ' (Google Play)')
+      expect(u.searchParams.get('version')).toBe(IDMAN_VERSION + ' (openGym ' + __APP_VERSION__ + ') (Google Play)')   // İdman: our version first, the openGym base after
       expect(u.searchParams.get('environment')).toMatch(/^openGym app/)
       expect([...u.searchParams.keys()].sort()).toEqual(['environment', 'template', 'version'])
     } finally { open.mockRestore() }

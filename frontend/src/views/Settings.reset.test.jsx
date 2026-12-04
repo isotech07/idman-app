@@ -154,9 +154,21 @@ describe('Settings — reset everything', () => {
 })
 
 describe('Settings — footer', () => {
-  it('links the source code to its home on GitHub, on About & updates', () => {
+  // İdman: the footer is the name, version and developer; the source, the licence and the openGym
+  // base are one row away, under Open-source licences (components/Licenses.jsx).
+  it('shows İdman, its version and developer, and the licences row that leads to the source', async () => {
     act(() => root.render(<Settings page="about" />))
-    const link = [...host.querySelectorAll('a')].find(a => a.textContent === 'Source code')
-    expect(link.getAttribute('href')).toBe('https://github.com/isotech07/openGym')   // İdman: kendi çatalımızın kaynağı (AGPL)
+    expect(host.querySelector('.sp-version').textContent).toMatch(/^İdman v\d+\.\d+\.\d+Developer: İsmail ÖZKAN$/)
+    expect(host.textContent).not.toMatch(/Gym visual/)
+    expect([...host.querySelectorAll('.lrow-t')].some(e => e.textContent === 'Open-source licences')).toBe(true)
+    const { LicensesSheet } = await import('../components/Licenses.jsx')
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null)
+    act(() => root.render(<LicensesSheet />))
+    expect(host.textContent).toMatch(/openGym/)
+    expect(host.textContent).toMatch(/AGPL v3/)
+    const row = [...host.querySelectorAll('.lrow')].find(e => /İdman source code/.test(e.textContent))
+    act(() => row.click())
+    expect(open).toHaveBeenCalledWith('https://github.com/isotech07/openGym', '_blank', 'noopener')
+    open.mockRestore()
   })
 })

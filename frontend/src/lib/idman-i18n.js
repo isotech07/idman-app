@@ -37,6 +37,15 @@ const S = {
   'pro.row.off': { tr: 'Gelişmiş istatistik, koç, senkron, temalar', en: 'Advanced stats, coach, sync, colours' },
   'pro.lock': { tr: 'Pro ile aç', en: 'Unlock with Pro' },
   'pro.lock.d': { tr: '{0} İdman Pro\'da.', en: '{0} is part of İdman Pro.' },
+  'about.dev': { tr: 'Geliştirici: {0}', en: 'Developer: {0}' },
+  'about.licenses': { tr: 'Açık kaynak lisansları', en: 'Open-source licences' },
+  'lic.title': { tr: 'Açık kaynak lisansları', en: 'Open-source licences' },
+  'lic.base': { tr: 'İdman, GNU Affero Genel Kamu Lisansı sürüm 3 (AGPL v3) ile lisanslanmış açık kaynak openGym projesi temel alınarak geliştirilmiştir ve aynı lisansla dağıtılır.', en: 'İdman is built on the open-source openGym project, licensed under the GNU Affero General Public License version 3 (AGPL v3), and is distributed under the same licence.' },
+  'lic.copy': { tr: 'openGym © Duarte Santos ve katkıda bulunanlar. İdman\'daki değişiklikler © 2026 {0}.', en: 'openGym © Duarte Santos and contributors. Changes in İdman © 2026 {0}.' },
+  'lic.warranty': { tr: 'Bu program HİÇBİR GARANTİ olmaksızın dağıtılır; ayrıntılar lisans metnindedir. Lisansın koşullarına uyarak programı kopyalayabilir, değiştirebilir ve dağıtabilirsin.', en: 'This program comes with ABSOLUTELY NO WARRANTY; see the licence for details. You may copy, change and share it under the terms of the licence.' },
+  'lic.text': { tr: 'Lisans metni (AGPL v3)', en: 'Licence text (AGPL v3)' },
+  'lic.source': { tr: 'İdman\'ın kaynak kodu', en: 'İdman source code' },
+  'lic.upstream': { tr: 'openGym projesi', en: 'The openGym project' },
 }
 
 const lang = () => (String(getLang?.() || '').toLowerCase().startsWith('tr') ? 'tr' : 'en')

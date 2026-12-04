@@ -27,3 +27,6 @@
 .pro-lock-m b{display:block}
 .pro-lock-m small{opacity:.75}
 .pro-route{padding:16px}
+/* İdman: Settings → About → Open-source licences (components/Licenses.jsx) */
+.licenses h3{margin:0 0 10px}
+.licenses p{margin:0 0 10px;line-height:1.45}

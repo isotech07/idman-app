@@ -5,12 +5,15 @@
 // Links stay untouched (github.com/DuarteSantos8/openGym, opengym.ch): only the bare word, not
 // part of a URL, a path or an identifier, becomes the app's name.
 //
-// The AGPL attribution (the app is based on openGym by Duarte Santos) is shown with
-// UPSTREAM_CREDIT, which deliberately does not go through rebrand().
+// The AGPL notices (the app is openGym by Duarte Santos, changed) are in Settings → About →
+// Open-source licences (components/Licenses.jsx), which do not go through rebrand().
 
 export const APP_NAME = 'İdman'
 export const UPSTREAM_CREDIT = 'İdman, Duarte Santos tarafından geliştirilen açık kaynak openGym projesine dayanır (GNU AGPL v3.0).'
 export const SOURCE_URL = 'https://github.com/isotech07/openGym'
+/** Shown in Settings and About; the openGym version it is built on stays internal (__APP_VERSION__). */
+export const IDMAN_VERSION = '1.0.0'
+export const DEVELOPER = 'İsmail ÖZKAN'
 
 // "openGym" as a word: not preceded by a slash, dot or word character (URLs, paths, identifiers)
 // and not followed by a word character, slash or a dot that starts a domain (opengym.ch).

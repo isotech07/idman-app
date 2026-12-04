@@ -43,7 +43,7 @@ describe('tap targets of small controls', () => {
     const jsx = readFileSync(fileURLToPath(new URL('./views/Settings.jsx', import.meta.url)), 'utf8')
     const block = jsx.slice(jsx.indexOf('sp-version'), jsx.indexOf('sp-version') + 1200)
     const links = block.match(/<a [^>]*>(.*?)<\/a>/g) || []
-    expect(links.length).toBe(4)   // İdman: kaynak, openGym atfı, Gym visual, NOTICE.md
+    expect(links.length).toBe(0)   // İdman: the footer is the name, version and developer; the links moved to Open-source licences (components/Licenses.jsx)
     for (const a of links) expect(a).toMatch(/><span>.*<\/span><\/a>$/)
   })
   it.each([

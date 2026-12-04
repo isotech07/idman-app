@@ -1,4 +1,6 @@
-import { APP_NAME, SOURCE_URL, UPSTREAM_CREDIT } from '../lib/brand.ts'
+import { APP_NAME, IDMAN_VERSION, DEVELOPER } from '../lib/brand.ts'
+import { ti } from '../lib/idman-i18n.js'
+import { openLicenses } from '../components/Licenses.jsx'
 import { showsDashboard } from '../lib/trainer-api.js'
 import { recordHintsOn } from '../lib/set-records.js'
 import { setRecoveryHint } from '../lib/recovery-hint.js'
@@ -520,7 +522,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     coach: () => (coachLocal?.mode === 'server' ? t('Your server') : coachLocal?.mode === 'byok' ? t('Your API key') : t('Off')),
     data: () => '',
     integrations: () => '',
-    about: () => 'v' + __APP_VERSION__,
+    about: () => 'v' + IDMAN_VERSION,
     watch: () => '',
     wear: () => '',
     garmin: () => '',
@@ -1325,7 +1327,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section footer={MOBILE ? (selfUpdate ? t('Releases are checked on GitHub. The download is verified against its checksum before the installer opens.') : offline ? t('openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.') : fdroid ? t('F-Droid installs the updates for this build.') : null) : t('The web app updates together with your server. The Android app installs its own updates from here.')}>
         {/* The sideloaded APK comes in three kinds that differ only in the animations built in
             (lib/apk-variant.js): which one this is, so nobody has to guess from the file size. */}
-        <Row icon="info" iconTint="var(--grey)" title={t('Version')} value={'v' + __APP_VERSION__}
+        <Row icon="info" iconTint="var(--grey)" title={t('Version')} value={'v' + IDMAN_VERSION}
           subtitle={MOBILE && selfUpdate ? t('{0} APK, animations at {1} px', VARIANT_NAMES[APK_VARIANT], BUILTIN_PX) : offline ? t('openGym Offline, no internet permission') : undefined} />
         {MOBILE
           ? selfUpdate && <Row icon="download" iconTint="var(--green)"
@@ -1345,7 +1347,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section footer={t('Opens the bug form on GitHub with your app version and device filled in. The app sends nothing itself.')}>
         <Row icon="flag" iconTint="var(--red)" title={t('Report a problem')} accessory="chevron"
           onClick={() => window.open(bugReportUrl({
-            version: __APP_VERSION__ + (MOBILE ? (ios ? ' (iPhone app)' : play ? ' (Google Play)' : fdroid ? ' (F-Droid)' : selfUpdate ? ' (APK)' : ' (Android app)') : ' (web app)'),
+            version: IDMAN_VERSION + ' (openGym ' + __APP_VERSION__ + ')' + (MOBILE ? (ios ? ' (iPhone app)' : play ? ' (Google Play)' : fdroid ? ' (F-Droid)' : selfUpdate ? ' (APK)' : ' (Android app)') : ' (web app)'),
             environment: environmentOf(typeof navigator !== 'undefined' ? navigator.userAgent : '', { app: MOBILE }),
           }), '_blank', 'noopener')} />
       </Section>
@@ -1383,15 +1385,15 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       {/* The version, where the support template tells people to look for it. On the phone
           build there is no address bar and no about box, so without this there is no way to tell
           which build you are running, or whether an update actually installed. */}
+      {/* İdman: the licence notices AGPL §5(d) asks the interface to offer (components/Licenses.jsx):
+          the openGym base, the copyright, no warranty, the licence text and the source. */}
+      <Section>
+        <Row icon="note" iconTint="var(--grey)" title={ti('about.licenses')} accessory="chevron" onClick={openLicenses} />
+      </Section>
+      {/* İdman: the app's own name, version and developer. The Gym visual line is gone with its media. */}
       <div className="dim small sp-version">
-        {APP_NAME} v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />
-        <a href={SOURCE_URL} target="_blank" rel="noopener"><span>{t('Source code')}</span></a><br />
-        {/* AGPL atfı: İdman, openGym'in değiştirilmiş bir sürümüdür (brand.ts UPSTREAM_CREDIT); rebrand'den geçmez. */}
-        {UPSTREAM_CREDIT} <a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener"><span>openGym</span></a><br />
-        {/* Attribution the media licence asks for word for word (agreement §8c), so it is not translated.
-            The spans keep each link's words above its neighbours' 44 px tap targets (index.css). */}
-        Exercise media © Aliaksandr Makatserchyk, <a href="https://gymvisual.com/" target="_blank" rel="noopener"><span>Gym visual</span></a>, gymvisual.com.
-        Media licensed for use in openGym only; see <a href="https://github.com/DuarteSantos8/openGym/blob/main/NOTICE.md" target="_blank" rel="noopener"><span>NOTICE.md</span></a>
+        {APP_NAME} v{IDMAN_VERSION}<br />
+        {ti('about.dev', DEVELOPER)}
       </div>
     </>,
 
@@ -1558,7 +1560,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
       ))}
-      <div className="dim small sp-version">openGym v{__APP_VERSION__}</div>
+      <div className="dim small sp-version">{APP_NAME} v{IDMAN_VERSION} · {ti('about.dev', DEVELOPER)}</div>
     </>}
   </div>
 }
