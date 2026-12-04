@@ -16,6 +16,8 @@ import { useSheetKeyboard } from '../lib/use-sheet-keyboard.js'
 import { useOfflineBuild } from '../lib/use-offline-build.js'
 import { serverConfig } from '../lib/api.js'
 import { oidcOn, oidcLabel } from '../lib/oidc.js'
+// İdman Pro: sync is part of the subscription.
+import { ProBadge, gated } from '../components/Paywall.jsx'
 
 // Whether the server being typed in offers sign-in with an identity provider, asked once the
 // address has been still for a moment. null while unknown or when it offers none.
@@ -200,7 +202,7 @@ export default function MobileOnboarding() {
       <div className="muted" style={{ marginBottom: 34 }}>{t('How do you want to use openGym?')}</div>
       <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Use on this device')}</Button>
       <div style={{ height: 10 }} />
-      <Button icon="cloud" onClick={() => useUI.getState().openSheet(close => <ConnectSheet close={close} />)}>{t('Connect to my server')}</Button>
+      <Button icon="cloud" onClick={gated('sync', () => useUI.getState().openSheet(close => <ConnectSheet close={close} />))}>{t('Connect to my server')}<ProBadge /></Button>
       <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>
         {t('Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.')}
       </div>

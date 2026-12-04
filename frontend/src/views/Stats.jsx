@@ -57,6 +57,8 @@ import { exView, exUnitOf, shownWeight } from '../lib/ex-unit.js'
 import { isOn } from '../lib/modules.js'
 import { activityStimuli } from '../lib/activities.js'
 import { isoRun } from '../lib/bidi.js'
+// İdman Pro: the advanced parts of Stats (components/Paywall.jsx, lib/pro.js).
+import { ProBadge, ProLock, gated } from '../components/Paywall.jsx'
 
 // Set 1 to 5 on the per-set chart — system colours, so each line keeps its hue in dark mode.
 const SET_COLORS = ['var(--blue)', 'var(--green)', 'var(--orange)', 'var(--purple)', 'var(--pink)']
@@ -920,14 +922,14 @@ export default function Stats() {
     // Also before the first workout wherever a photo can be filed under a day: else the gallery,
     // and its camera, could not be reached to add the very first one.
     keep('photos') && bodyOn && (workouts.length > 0 || dayPhotosOf(S).length > 0 || serverTakesDayPhotos(photoUser, photoConfig)) && <Row key="p" title={t('Progress photos')} accessory="chevron" className="stats-link" onClick={() => nav('/progress-photos')} />,
-    keep('balance') && workouts.length > 0 && <Row key="b" title={t('Structural balance')} subtitle={t('See which lift is holding back the rest.')} accessory="chevron" className="stats-link" onClick={() => nav('/structural-balance')} />,
+    keep('balance') && workouts.length > 0 && <Row key="b" title={<>{t('Structural balance')}<ProBadge /></>} subtitle={t('See which lift is holding back the rest.')} accessory="chevron" className="stats-link" onClick={gated('stats', () => nav('/structural-balance'))} />,
     // Every note in one feed (views/Journal.jsx): workouts, sets, exercises, check-ins, days off.
     keep('journal') && <Row key="j" title={t('Journal')} subtitle={t('Every note you wrote, in one place.')} accessory="chevron" className="stats-link" onClick={() => nav('/journal')} />,
     keep('tools') && <Row key="t" title={t('Tools')} subtitle={t('1RM table, RPE load, DOTS, BMI, body fat, pace.')} accessory="chevron" className="stats-link" onClick={() => nav('/tools')} />,
-    keep('month') && storyMonth && <Row key="month" title={t('Your month')} value={storyMonth === todayISO().slice(0, 7) ? t('So far') : monthLabel(storyMonth)} accessory="chevron"
-      className="stats-link month-story" onClick={() => openMonthStory(storyMonth)} />,
-    ...(keep('year') ? wrapped : []).map(y => <Row key={y} title={t('Your year')} value={y === thisYear ? t('So far') : String(y)} accessory="chevron"
-      className="stats-link" onClick={() => openWrapped(y)} />),
+    keep('month') && storyMonth && <Row key="month" title={<>{t('Your month')}<ProBadge /></>} value={storyMonth === todayISO().slice(0, 7) ? t('So far') : monthLabel(storyMonth)} accessory="chevron"
+      className="stats-link month-story" onClick={gated('stats', () => openMonthStory(storyMonth))} />,
+    ...(keep('year') ? wrapped : []).map(y => <Row key={y} title={<>{t('Your year')}<ProBadge /></>} value={y === thisYear ? t('So far') : String(y)} accessory="chevron"
+      className="stats-link" onClick={gated('stats', () => openWrapped(y))} />),
   ].filter(Boolean)
   const statsLinks = linkRows.length > 0 && <div>
     <h4 className="sec">{t('More')}</h4>
@@ -937,7 +939,7 @@ export default function Stats() {
   return <>
     <div className="hdr"><SeasonDeco spot="stats-hdr" /><div><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
       <div className="row" style={{ gap: 8 }}>
-        <button className="iconbtn" onClick={reportSheet} aria-label={t('Performance report')} title={t('Performance report')}><Icon name="note" /></button>
+        <button className="iconbtn" onClick={gated('stats', reportSheet)} aria-label={t('Performance report')} title={t('Performance report')}><Icon name="note" /></button>
         <button className="iconbtn" data-tour="stats-history" onClick={() => nav('/history')} aria-label={t('History')}><Icon name="history" /></button>
       </div></div>
 
@@ -1088,7 +1090,7 @@ export default function Stats() {
     </div> },
       { id: 'muscles', node: (workouts.length > 0 || Object.keys(loadOfWeeklyPlan(S)).length > 0) && <MusclesCard S={S} planFocus={planFocus} /> },
       // Beginner to Elite for the main lifts (lib/strength-level.js); hidden without a weigh-in.
-      { id: 'strength', node: workouts.length > 0 && on('strength') && <StrengthLevelsCard S={S} /> },
+      { id: 'strength', node: workouts.length > 0 && on('strength') && <ProLock feature="stats" title={t('Strength levels')}><StrengthLevelsCard S={S} /></ProLock> },
       { id: 'time', node: !effortOn && timeCard && <ExerciseTimeCard S={S} /> },
       { id: 'links', node: !bodyOn && statsLinks },
     ]} />
@@ -1097,7 +1099,7 @@ export default function Stats() {
     {hasEffortSect && <section className="stats-sect" id="stats-effort" data-stats-sect="effort" aria-labelledby="stats-h-effort">
       <h2 className="stats-sect-h" id="stats-h-effort">{t('Effort')}</h2>
     <Arranged page="stats" S={S} items={[
-      { id: 'effort', node: effortCard && <EffortCard S={S} /> },
+      { id: 'effort', node: effortCard && <ProLock feature="stats" title={t('Effort')}><EffortCard S={S} /></ProLock> },
       { id: 'time', node: timeCard && <ExerciseTimeCard S={S} /> },
     ]} />
     </section>}

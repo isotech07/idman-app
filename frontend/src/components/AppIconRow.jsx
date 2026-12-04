@@ -5,6 +5,7 @@ import { APP_ICON_VARIANTS, offeredIcons } from '../lib/app-icon-variants.js'
 import { seasonNow } from '../lib/season-clock.js'
 import { useUI } from '../store/useUI.js'
 import Icon from './Icon.jsx'
+import { requirePro } from '../lib/pro.js'
 
 /* Settings → Look & Home → App icon: the icon on this phone's home screen. The phone keeps the
    choice (lib/app-icon.js), so it is asked here and never synced. In a browser, or on a phone that
@@ -21,6 +22,8 @@ export default function AppIconRow({ prizes = [] }) {
 
   const pick = async id => {
     if (busy || id === state.name) return
+    // İdman Pro: the alternative icons are part of the subscription; the default one is free.
+    if (id !== APP_ICON_VARIANTS[0]?.id && !requirePro('looks')) return
     setBusy(true)
     try {
       const r = await setAppIcon(id)

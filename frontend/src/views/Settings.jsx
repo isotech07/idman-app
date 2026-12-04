@@ -128,6 +128,9 @@ import { offlineBuild } from '../lib/build-caps.js'
 import NetworkLogPage, { NetworkLogRow } from './NetworkLog.jsx'
 import ReminderSounds from '../components/ReminderSounds.jsx'
 import DisplayRows from '../components/DisplayRows.jsx'
+// İdman Pro: the subscription row, and the gates on sync and colours.
+import { ProBadge, ProSettingsRow, gated } from '../components/Paywall.jsx'
+import { requirePro } from '../lib/pro.js'
 
 /* Settings (v1.3.11). The root is one screen: an account card, a row per page under four headings
    (/settings/<page>), and a search over every row. Rare things live one level further down
@@ -1417,8 +1420,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {MOBILE ? <>
           <Row icon="lock" iconTint="var(--acc)" title={t('All data stays on this phone')} subtitle={t('No account, no cloud. Back it up anytime in Data & backup.')} />
           {/* openGym Offline cannot reach a server at all (lib/build-caps.js). */}
-          {!offline && <Row icon="cloud" iconTint="var(--indigo)" title={t('Connect to my server')} subtitle={t('Sync this device to your own self-hosted openGym instead.')} accessory="chevron"
-            onClick={connectServer} />}
+          {!offline && <Row icon="cloud" iconTint="var(--indigo)" title={<>{t('Connect to my server')}<ProBadge /></>} subtitle={t('Sync this device to your own self-hosted openGym instead.')} accessory="chevron"
+            onClick={gated('sync', connectServer)} />}
           <KeptChangesRows />
         </> : DEMO ? <>
           <Row icon="info" iconTint="var(--acc)" title={t('You’re in the demo')} subtitle={t('Example data, stored only in this browser. Go wild and change anything you like.')} />
@@ -1530,6 +1533,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
         <Row key={h.page + ':' + h.title} icon={h.icon} iconTint={h.tint} title={h.label} subtitle={h.trail} accessory="chevron" onClick={() => go(h)} />
       ))}
     </Section> : <div className="sp-empty">{t('No setting matches “{0}”.', q.trim())}</div>) : <>
+      <ProSettingsRow />
       <Section>
         <button className="lrow tap sp-acct" data-tour="settings-account" onClick={() => open('account')}>
           <AvatarFace name={faceName} />
@@ -1916,10 +1920,12 @@ function AccentSwatches({ S, update }) {
   const key = accentKey(S)
   const own = cleanHex(S.accentCustom)
   const onCustom = key === CUSTOM
-  const pickPreset = k => { update(s => { s.accent = k }); setRestAccent(k) }
+  // İdman Pro: İdman's own colour is free, every other one (and your own) is part of Pro.
+  const pickPreset = k => { if (k !== 'brand' && !requirePro('looks')) return; update(s => { s.accent = k }); setRestAccent(k) }
   const pickOwn = hex => {
     const c = cleanHex(hex)
     if (!c || (onCustom && c === own)) return
+    if (!requirePro('looks')) return
     update(s => { s.accent = CUSTOM; s.accentCustom = c })
     setRestAccent(c)
   }

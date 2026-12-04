@@ -16,6 +16,10 @@ import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
+// İdman Pro: the subscription's store, and the paywall the gates open (components/Paywall.jsx).
+import { startPro } from './lib/pro.js'
+import { platformNow } from './lib/platform-now.js'
+import './components/Paywall.jsx'
 
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.
@@ -39,6 +43,7 @@ const render = () => createRoot(document.getElementById('root')).render(
 // The phone app first asks which build it is (lib/build-caps.js): openGym Offline must never show
 // a sync button, not even for a frame. The answer is a few milliseconds; a shell that never
 // answers still gets its app after a moment.
+startPro({ platform: MOBILE ? platformNow() : null })
 if (MOBILE) Promise.race([initBuildCaps().catch(() => {}), new Promise(r => setTimeout(r, 700))]).then(render)
 else render()
 

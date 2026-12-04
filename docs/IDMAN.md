@@ -36,7 +36,9 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
    - `idman-media.test.js`: listedeki her hareketin iki dosyası da var ve katalogda.
    - Maskot: iri gözler ve parıltı, kulaklar, yanaklar, eldiven biçimli eller; kamera 45°.
    - Sıradaki: daha çok hareket (aynı yöntemle), kadın figür seçeneği (isteğe bağlı).
-5. **Gelir** — reklam ve uygulama içi satın alma (Patron Kasabası altyapısı).
+5. **Gelir** — ücretsiz uygulama + **İdman Pro** aboneliği (99,99 ₺/ay, 699,99 ₺/yıl, 7 gün deneme). Pro: gelişmiş istatistik, yapay zekâ koçu, bulut senkron, temalar ve ikonlar. Kod ve mağaza kurulumu: [IDMAN_PRO.md](IDMAN_PRO.md).
+   - [x] Kapı, satın alma ekranı, sahte mağaza, StoreKit 2 / Play Billing (`capacitor-plugin-cdv-purchase`), testler.
+   - [ ] Mağazalarda ürünler, gizlilik ve koşullar sayfaları, makbuz doğrulama (sunucuyla), koç ve senkron sunucusu.
 6. **Yayın** — web (Cloudflare), Android, iOS; mağaza metinleri ve görselleri.
 
 ## Bilinen
