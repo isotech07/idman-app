@@ -11,10 +11,10 @@ HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 LIB=${LIB:-$HOME/lemo-opuscar}; FF=${FF:-/opt/homebrew/bin/ffmpeg}; PY=${PY:-$LIB/.venv/bin/python}
 OUT=$ROOT/frontend/public/idman-media; TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT/clip" "$OUT/still"
-IDS=${*:-$(grep -oE "^  '[0-9]{4}'" "$HERE/exercises.js" | tr -d " '")}
+IDS=${*:-$(cat "$HERE"/exercises*.js | grep -oE "^  '[0-9]{4}'" | tr -d " '")}
 export LEMO_ANGLE=${LEMO_ANGLE:-metal}
 for id in $IDS; do
-  block=$(awk "/^  '$id'/{f=1} f&&/^  },/{print; exit} f" "$HERE/exercises.js")
+  block=$(cat "$HERE"/exercises*.js | awk "/^  '$id'/{f=1} f&&/(^  },|}, *$)/{print; exit} f")
   dur=$(echo "$block" | grep -oE "dur: [0-9.]+" | head -1 | grep -oE "[0-9.]+$" || true); dur=${dur:-2.4}
   still=$(echo "$block" | grep -oE "still: [0-9.]+" | head -1 | grep -oE "[0-9.]+$" || true); still=${still:-.5}
   (cd "$LIB" && node core/render/video.mjs "$HERE" --fps 30 --workers 2 --size 720x720 --q "ex=$id" --out "$TMP/$id.mp4" >/dev/null)

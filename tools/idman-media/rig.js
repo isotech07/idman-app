@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-export const L = { shin: .42, thigh: .44, torso: .55, upper: .30, fore: .28, neck: .07, hipW: .095, shW: .19 };
+export const L = { shin: .42, thigh: .44, torso: .55, upper: .30, fore: .28, neck: .045, hipW: .095, shW: .19 };
 export const COL = { shirt: '#f2c14e', shorts: '#2b3442', skin: '#e8c4a6', hair: '#4a3a30', shoe: '#2b3442', sock: '#f4f1ea', eye: '#22303f', metal: '#b9c0c9', dark: '#2f3742', plate: '#3a4452', pad: '#4d5e72', frame: '#5d6876', cable: '#22262c' };
 const mat = (c, r = .6, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 
@@ -32,16 +32,16 @@ export function mascot(scene) {
   const parts = {
     torso: new THREE.Mesh(new RoundedBoxGeometry(.24, 1, .36, 5, .1), m.shirt), shorts: new THREE.Mesh(new RoundedBoxGeometry(.25, .22, .36, 5, .08), m.shorts),
     head: ball(.135, m.skin), hair: new THREE.Mesh(new THREE.SphereGeometry(.142, 24, 12, 0, Math.PI * 2, 0, Math.PI * .55), m.hair), neck: cap(.05, m.skin),
-    eyes: [ball(.016, m.eye), ball(.016, m.eye)], nose: ball(.02, m.skin), smile: new THREE.Mesh(new THREE.TorusGeometry(.035, .007, 6, 14, Math.PI), m.eye),
+    eyes: [ball(.021, m.eye), ball(.021, m.eye)], shine: [ball(.0065, mat('#ffffff', .2)), ball(.0065, mat('#ffffff', .2))], ears: [ball(.034, m.skin), ball(.034, m.skin)], cheeks: [ball(.022, mat('#eaa58f', .8)), ball(.022, mat('#eaa58f', .8))], smile: new THREE.Mesh(new THREE.TorusGeometry(.032, .0065, 6, 14, Math.PI), m.eye),
   };
   for (const k of ['torso', 'shorts', 'hair']) { parts[k].castShadow = true; g.add(parts[k]); }
   g.add(parts.smile);
   const side = s => ({
-    upper: cap(.058, m.skin), sleeve: cap(.068, m.shirt), fore: cap(.05, m.skin), hand: ball(.058, m.skin),
+    upper: cap(.058, m.skin), sleeve: cap(.068, m.shirt), fore: cap(.05, m.skin), hand: new THREE.Mesh(new RoundedBoxGeometry(.085, .12, .1, 4, .04), m.skin),
     thigh: cap(.085, m.skin), short: cap(.095, m.shorts), shin: cap(.065, m.skin), sock: cap(.068, m.sock),
     foot: new THREE.Mesh(new RoundedBoxGeometry(1, .08, .11, 4, .035), m.shoe), s,
   });
-  const sides = [side(1), side(-1)]; for (const sd of sides) { sd.foot.castShadow = true; g.add(sd.foot); }
+  const sides = [side(1), side(-1)]; for (const sd of sides) { sd.foot.castShadow = true; g.add(sd.foot); sd.hand.castShadow = true; g.add(sd.hand); }
   const out = { g, joints: {} };
   out.set = (pose) => {
     const P = pose.P, S = pose.S, axis = S.clone().sub(P).normalize();
@@ -59,15 +59,20 @@ export function mascot(scene) {
     const hc = neckTop.clone().addScaledVector(hd, .115);
     parts.head.position.copy(hc);
     parts.hair.position.copy(hc).addScaledVector(hF, -.012).addScaledVector(hd, .012); parts.hair.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(hF, hd, R.clone().negate())); parts.hair.rotateX(0); parts.hair.rotateZ(.35);
-    parts.eyes.forEach((e, i) => e.position.copy(hc).addScaledVector(hF, .122).addScaledVector(hd, .025).addScaledVector(R, (i ? 1 : -1) * .05));
-    parts.nose.position.copy(hc).addScaledVector(hF, .135).addScaledVector(hd, -.01);
-    parts.smile.position.copy(hc).addScaledVector(hF, .124).addScaledVector(hd, -.045); parts.smile.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(R.clone().negate(), hd.clone().negate(), hF));
+    parts.eyes.forEach((e, i) => e.position.copy(hc).addScaledVector(hF, .118).addScaledVector(hd, .02).addScaledVector(R, (i ? 1 : -1) * .046));
+    // yüz: iri, hafif yassı gözler ve parıltı, kulaklar, yanaklar (burun yok: yandan bakışta gözlük gibi duruyordu)
+    const hq = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(hF, hd, R.clone().negate()));
+    parts.eyes.forEach((e, i) => { e.quaternion.copy(hq); e.scale.set(.55, 1.2, 1); });
+    parts.shine.forEach((e, i) => e.position.copy(parts.eyes[i].position).addScaledVector(hF, .011).addScaledVector(hd, .009).addScaledVector(R, -.006));
+    parts.ears.forEach((e, i) => { e.position.copy(hc).addScaledVector(R, (i ? 1 : -1) * .13).addScaledVector(hF, -.01); e.quaternion.copy(hq); e.scale.set(.8, 1, .55); });
+    parts.cheeks.forEach((e, i) => { e.position.copy(hc).addScaledVector(hF, .108).addScaledVector(hd, -.03).addScaledVector(R, (i ? 1 : -1) * .072); e.quaternion.copy(hq); e.scale.set(.4, .8, 1); });
+    parts.smile.position.copy(hc).addScaledVector(hF, .112).addScaledVector(hd, -.042); parts.smile.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(R.clone().negate(), hd.clone().negate(), hF));
     // kollar ve bacaklar
     sides.forEach((sd, i) => {
       const s = i ? 1 : -1, k = i ? 'R' : 'L';
       const sh = S.clone().addScaledVector(R, s * L.shW).addScaledVector(axis, -.05);
       const hand = pose.hand[k], arm = ik2(sh, hand, L.upper, L.fore, pose.elbowPole?.[k] || pose.elbowPole || F.clone().negate().add(V(0, -.6, 0)));
-      span(sd.upper, sh, arm.J); span(sd.sleeve, sh, sh.clone().lerp(arm.J, .45)); span(sd.fore, arm.J, arm.E); sd.hand.position.copy(arm.E);
+      span(sd.upper, sh, arm.J); span(sd.sleeve, sh, sh.clone().lerp(arm.J, .45)); span(sd.fore, arm.J, arm.E); { const fd = arm.E.clone().sub(arm.J).normalize(); sd.hand.position.copy(arm.E).addScaledVector(fd, .035); sd.hand.quaternion.setFromUnitVectors(UP, fd); }
       const hip = P.clone().addScaledVector(R, s * L.hipW).addScaledVector(axis, -.03);
       const ank = pose.ankle[k], leg = ik2(hip, ank, L.thigh, L.shin, pose.kneePole?.[k] || pose.kneePole || F);
       span(sd.thigh, hip, leg.J); span(sd.short, hip, hip.clone().lerp(leg.J, .42)); span(sd.shin, leg.J, leg.E); span(sd.sock, leg.E.clone().lerp(leg.J, .18), leg.E);

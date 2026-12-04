@@ -21,7 +21,7 @@ export const APP_ICON_VARIANTS = [
   // Christmas 2026: the advent calendar's present on 12 December 2026 (door 12, PRESENTS in the theme),
   // only for whoever opened that door, and theirs to keep all year (`prize`, S.prizes). One already
   // on the home screen stays offered. The native projects carry it in every build.
-  { id: 'christmas', name: 'Christmas', bg: '#070b16', fg: '#a3e635', art: 'resources/icons/christmas.svg', ios: 'AppIcon-Christmas', android: 'IconChristmas', prize: 'xmas-icon-2026' },
+  { id: 'christmas', name: 'Christmas', bg: '#070b16', fg: '#f2c14e', art: 'resources/icons/christmas.svg', ios: 'AppIcon-Christmas', android: 'IconChristmas', prize: 'xmas-icon-2026' },
 ]
 
 export const APP_ICON_IDS = APP_ICON_VARIANTS.map(v => v.id)

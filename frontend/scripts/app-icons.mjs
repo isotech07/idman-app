@@ -125,7 +125,11 @@ export function scene(svg) {
     if (!self) throw new Error(`app icon art: <${name}> must close itself`)
     if (name === 'rect') {
       const x = num(a, 'x'), y = num(a, 'y'), w = num(a, 'width'), h = num(a, 'height')
-      shapes.push({ box: [x, y, x + w, y + h], hit: (px, py) => px >= x && px < x + w && py >= y && py < y + h, color: paint(a.fill) })
+      // İdman: rounded corners (rx), as the glyph's rects have them.
+      const r = Math.min(a.rx !== undefined ? num(a, 'rx') : 0, w / 2, h / 2)
+      const inRect = (px, py) => px >= x && px < x + w && py >= y && py < y + h
+      const hit = r ? (px, py) => { if (!inRect(px, py)) return false; const dx = Math.max(x + r - px, 0, px - (x + w - r)), dy = Math.max(y + r - py, 0, py - (y + h - r)); return dx * dx + dy * dy <= r * r } : inRect
+      shapes.push({ box: [x, y, x + w, y + h], hit, color: paint(a.fill) })
     } else if (name === 'circle') {
       const cx = num(a, 'cx'), cy = num(a, 'cy'), r = num(a, 'r')
       shapes.push({ box: [cx - r, cy - r, cx + r, cy + r], hit: (px, py) => (px - cx) ** 2 + (py - cy) ** 2 <= r * r, color: paint(a.fill) })

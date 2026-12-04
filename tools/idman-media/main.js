@@ -20,7 +20,7 @@ const mat = new THREE.Mesh(new THREE.CircleGeometry(1.35, 64), new THREE.MeshSta
 mat.rotation.x = -Math.PI / 2; mat.position.y = .001; mat.receiveShadow = true; sc.add(mat);
 const m = mascot(sc);
 const props = ex.setup ? ex.setup(sc) : null;
-const c = ex.cam || {}, t0 = V(...(c.t || [0, 1.05, 0])), d = c.d || 4.6, az = (c.az ?? 35) * Math.PI / 180, el = (c.el ?? 10) * Math.PI / 180;
+const c = q.has('cam') ? (([x, y, z, dd, a, e]) => ({ t: [+x, +y, +z], d: +dd, az: +(a ?? 35), el: +(e ?? 10) }))(q.get('cam').split(',')) : ex.cam || {}, t0 = V(...(c.t || [0, 1.05, 0])), d = c.d || 4.6, az = (c.az ?? 45) * Math.PI / 180, el = (c.el ?? 10) * Math.PI / 180;
 const cam = new THREE.PerspectiveCamera(30, W / H, .1, 60);
 cam.position.copy(t0).add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d)); cam.lookAt(t0);
 mat.position.x = t0.x; mat.position.z = t0.z;

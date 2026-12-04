@@ -19,7 +19,7 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
    - [x] Varsayılan vurgu rengi: İdman sarısı #f2c14e (açık temada dolgu #e3ab2f, yazı #8a5a00); durum yeşili sistem yeşili kaldı. Yazdırma ve paylaşım logoları, widget/saat varsayılanı.
    - [x] Ana ikon: 3D sarı dambıl, yeşil zemin (`frontend/resources/idman-icon/`: `render.mjs` → full/fg.png, `make.py` → web, iOS, Android ve açılış ekranları).
    - [x] Alternatif ikonlar: yuvarlak hatlı dambıl (`resources/icon.svg`, `scripts/app-icons.mjs` artık rx destekliyor); Yeşil → Sarı.
-   - [ ] Cadılar Bayramı ve Noel ikonları (elle çizilmiş SVG, hâlâ openGym'in köşeli fıstık yeşili dambılı).
+   - [x] Cadılar Bayramı ve Noel ikonları İdman'ın yuvarlak dambılıyla yeniden çizildi (Noel: İdman sarısı); `app-icons.mjs` çizimlerde de rx destekliyor.
    - [x] İlk açılış ekranındaki dil düğmesi sağ üst köşede, belirgin; dil listesinde Türkçe ilk sırada.
    - [x] Ayarlar → Hakkında: kendi kaynağımız (isotech07/openGym) + openGym atfı; openGym'in bağış/puanlama satırları ve web'deki opengym.ch APK satırı kaldırıldı.
    - [x] Uygulama içi güncelleme denetimi kendi çatalımızın sürümlerine bakar (`frontend/.env.production`, VITE_UPDATE_REPO).
@@ -30,11 +30,12 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
    - `VITE_IDMAN_MEDIA=1` (`.env.production`, `.env.development`): `lib/idman-media.js` katalogu yüklenirken yeniden yazar; yalnızca `idman-media-ids.json`daki hareketler görsel taşır (`public/idman-media/{still,clip}/<id>.{webp,mp4}`), diğerleri hiç görsel istemez (dambıl kutucuğu).
    - Animasyon paketleri (Play/Apple) kapalı. `stage-media.mjs` İdman'da hiçbir şey kopyalamaz; `check-mobile-bundle.mjs` pakette `exercise-media/` bulursa başarısız olur.
    - Hakkında'daki Gym visual bildirimi şimdilik duruyor (depoda medya hâlâ var); web Docker imajı (`web/Dockerfile`) hâlâ `catalogue/media`yı kopyalar: İdman'ı Docker ile yayımlamıyoruz.
-4. **Kendi 3D hareket animasyonlarımız** — ilk 30 hareket tamam (başlangıç planlarında ve rutin kütüphanesinde en sık geçenler):
-   - Kaynak: `tools/idman-media/` (`rig.js` maskot + iki kemikli IK + ekipman, `exercises.js` pozlar, `main.js` sayfa). Üretim: `bash tools/idman-media/render.sh [id ...]` (Lemo-Opuscar kütüphanesi, Homebrew ffmpeg, Pillow).
-   - Çıktı: `frontend/public/idman-media/{clip,still}/<id>.{mp4,webp}` (360×360, beyaz zemin, döngü), liste `frontend/src/lib/idman-media-ids.json` betikle yeniden yazılır. 30 hareket ≈ 1,1 MB, üretim ≈ 1 dakika.
+4. **Kendi 3D hareket animasyonlarımız** — 82 hareket tamam (ilk 30: başlangıç planları ve rutin kütüphanesinde en sık geçenler; 52 daha: kalan rutin hareketleri ve en yaygın salon hareketleri):
+   - Kaynak: `tools/idman-media/` (`rig.js` maskot + iki kemikli IK + ekipman, `kit.js` ortak yardımcılar, `exercises.js` ilk 30, `exercises-50.js` sonraki 52, `main.js` sayfa; `?cam=x,y,z,uzaklık,az,el` ile yakın plan). Üretim: `bash tools/idman-media/render.sh [id ...]` (Lemo-Opuscar kütüphanesi, Homebrew ffmpeg, Pillow).
+   - Çıktı: `frontend/public/idman-media/{clip,still}/<id>.{mp4,webp}` (360×360, beyaz zemin, döngü), liste `frontend/src/lib/idman-media-ids.json` betikle yeniden yazılır. 82 hareket ≈ 3 MB, üretim ≈ 3 dakika.
    - `idman-media.test.js`: listedeki her hareketin iki dosyası da var ve katalogda.
-   - Sıradaki: daha çok hareket (aynı yöntemle), kadın figür seçeneği (isteğe bağlı), yüz ve el ayrıntıları.
+   - Maskot: iri gözler ve parıltı, kulaklar, yanaklar, eldiven biçimli eller; kamera 45°.
+   - Sıradaki: daha çok hareket (aynı yöntemle), kadın figür seçeneği (isteğe bağlı).
 5. **Gelir** — reklam ve uygulama içi satın alma (Patron Kasabası altyapısı).
 6. **Yayın** — web (Cloudflare), Android, iOS; mağaza metinleri ve görselleri.
 

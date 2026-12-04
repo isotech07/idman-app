@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- openGym app icon "halloween", drawn by hand (the only one not written by scripts/app-icons.mjs,
-       which renders it). The dumbbell is the glyph of resources/icon.svg in pumpkin orange; around
+  <!-- İdman app icon "halloween" (from openGym's), drawn by hand (the only one not written by scripts/app-icons.mjs,
+       which renders it). The dumbbell is İdman's rounded glyph (resources/icon.svg) in pumpkin orange; around
        it a purple night, a crescent moon, a cobweb near the corner and its spider. Only rect, circle,
        line, polyline, polygon and one radialGradient: what the script knows how to draw. -->
   <defs>
@@ -51,19 +51,19 @@
   </g>
   <!-- the dumbbell, pumpkin orange -->
   <g fill="#ff7a1a">
-    <rect x="80" y="242" width="352" height="28"/>
-    <rect x="80" y="199" width="36" height="114"/>
-    <rect x="131" y="169" width="47" height="174"/>
-    <rect x="334" y="169" width="47" height="174"/>
-    <rect x="396" y="199" width="36" height="114"/>
+    <rect x="124" y="243" width="264" height="26" rx="13"/>
+    <rect x="58" y="216" width="40" height="80" rx="15"/>
+    <rect x="93" y="190" width="53" height="132" rx="20"/>
+    <rect x="366" y="190" width="53" height="132" rx="20"/>
+    <rect x="414" y="216" width="40" height="80" rx="15"/>
   </g>
   <!-- the big plates carved like jack-o'-lanterns: two eyes and a grin each, lit from inside -->
   <g fill="#ffd166">
-    <polygon points="136,214 151,214 143.5,198"/>
-    <polygon points="158,214 173,214 165.5,198"/>
-    <polygon points="136,292 154.5,302 173,292 170,310 164,304 154.5,316 145,304 139,310"/>
-    <polygon points="339,214 354,214 346.5,198"/>
-    <polygon points="361,214 376,214 368.5,198"/>
-    <polygon points="339,292 357.5,302 376,292 373,310 367,304 357.5,316 348,304 342,310"/>
+    <polygon points="101,230 116,230 108.5,214"/>
+    <polygon points="123,230 138,230 130.5,214"/>
+    <polygon points="101,270 119.5,280 138,270 135,288 129,282 119.5,294 110,282 104,288"/>
+    <polygon points="374,230 389,230 381.5,214"/>
+    <polygon points="396,230 411,230 403.5,214"/>
+    <polygon points="374,270 392.5,280 411,270 408,288 402,282 392.5,294 383,282 377,288"/>
   </g>
 </svg>

@@ -101,13 +101,14 @@ describe('the Christmas icon', () => {
     expect(scene(read(v.art)).length).toBeGreaterThan(20)
   })
 
-  it('a lime dumbbell in a Santa hat, wrapped with a red ribbon, on a dark winter night', () => {
+  // İdman: redrawn on İdman's rounded dumbbell in İdman yellow; the points follow the new plates.
+  it('a yellow dumbbell in a Santa hat, wrapped with a red ribbon, on a dark winter night', () => {
     const shapes = scene(read(v.art))
     const at = (x, y) => shapes.find(s => s.hit(x, y)).color(x, y).map(Math.round)
-    expect(at(256, 256)).toEqual([163, 230, 53])    // the bar, openGym lime
-    expect(at(165, 140)).toEqual([230, 57, 70])     // the hat
-    expect(at(357, 300)).toEqual([230, 57, 70])     // the ribbon
-    expect(at(150, 164)).toEqual([248, 249, 250])   // the hat's brim
+    expect(at(256, 256)).toEqual([242, 193, 78])    // the bar, İdman yellow
+    expect(at(140, 165)).toEqual([230, 57, 70])     // the hat
+    expect(at(392, 300)).toEqual([230, 57, 70])     // the ribbon
+    expect(at(120, 185)).toEqual([248, 249, 250])   // the hat's brim
     expect(Math.max(...at(10, 500))).toBeLessThan(40)
   })
 

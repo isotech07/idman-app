@@ -2,40 +2,8 @@
 // isteğe bağlı setup(sahne) → (u, eklemler, p) ile ekipmanı yerleştiren işlev, dur (saniye), cam {t, d, az, el},
 // still: duruk resmin döngüdeki yeri (0–1; varsayılan .5, hareketin öbür ucu).
 // Koordinatlar: ayakta duran maskot +x'e bakar; sol kol ve bacak +z tarafında. Sırtüstü yatışta baş -x'te, yüzüstünde +x'te.
-import * as THREE from 'three';
-import { V, L, barbell, dumbbell, box, cyl, bench, cable, COL } from './rig.js';
-
-const D = Math.PI / 180, lerp = (a, b, u) => a + (b - a) * u, mix = (a, b, u) => a.clone().lerp(b, u);
-const clamp01 = x => Math.min(1, Math.max(0, x)), ss = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
-/** Sol/sağ çift: sol +z, sağ -z. */
-const both = (x, y, z) => ({ L: V(x, y, z), R: V(x, y, -z) });
-/** Gövde: pelvis P'den öne doğru deg derece eğik, uzunluğu L.torso. */
-const lean = (P, deg) => P.clone().add(V(Math.sin(deg * D), Math.cos(deg * D), 0).multiplyScalar(L.torso));
-const fwd = deg => V(Math.cos(deg * D), -Math.sin(deg * D), 0);
-const FEET = (x = 0, w = .13, out = .03) => ({ ankle: both(x, .08, w), toe: both(x + .17, .02, w + out) });
-const WIDE = { ankle: both(0, .08, .17), toe: both(.15, .02, .24) };
-/** Ayakta duran gövde: P, eğim, ayaklar; o ile her alan değişebilir. */
-const stand = (P, deg, o = {}) => ({ P, S: lean(P, deg), F: fwd(deg), ...FEET(), kneePole: V(1, 0, 0), ...o });
-
-// —— ekipman yardımcıları ——
-const mat = (c, r = .5, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-/** İki nokta arasında çubuk (kol, tutamak, ip). */
-function rod(sc, r, c, metal = 0) {
-  const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 14), mat(c, metal ? .3 : .6, metal)); o.castShadow = true; sc.add(o);
-  o.userData.place = (a, b) => { const d = b.clone().sub(a); o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); o.scale.set(1, d.length(), 1); };
-  return o;
-}
-const held = (bar, J) => bar.userData.place(J.L.hand, J.R.hand);
-/** Barı ellerin ortasından eksen boyunca tam boy yerleştirir. */
-const heldBar = (bar, J) => { const c = J.L.hand.clone().add(J.R.hand).multiplyScalar(.5), ax = J.L.hand.clone().sub(J.R.hand).normalize(); bar.userData.place(c.clone().addScaledVector(ax, -.01), c.clone().addScaledVector(ax, .01)); };
-const pair = (sc, o) => [dumbbell(sc, o), dumbbell(sc, o)];
-/** Kablo makinesi: kolon + makara + ağırlık yığını. */
-function station(sc, x, top, side = 1) {
-  box(sc, .09, 2.3, .26, '#8a95a3', [x + side * .1, 1.15, 0]);
-  cyl(sc, .05, .06, COL.dark, [x, top, 0], [Math.PI / 2, 0, 0]);
-}
-/** Barfiks ya da paralel bar iskeleti. */
-function rack(sc, x, h, w = .75) { for (const s of [-1, 1]) box(sc, .08, h + .05, .08, COL.frame, [x, (h + .05) / 2, s * w]); }
+import { D, lerp, mix, ss, FEET, WIDE, both, clamp01, fwd, held, heldBar, lean, mat, pair, rack, rod, stand, station, V, L, barbell, dumbbell, box, cyl, bench, cable, COL } from './kit.js';
+import { EX50 } from './exercises-50.js';
 
 export const EX = {
   // 1. Squat (halter): bar sırtta, kalça geri ve aşağı.
@@ -108,7 +76,7 @@ export const EX = {
   '0652': {
     cam: { t: [0, 1.45, 0], d: 5 },
     setup: sc => { rack(sc, .14, 2.35); cyl(sc, .02, 1.6, COL.metal, [.14, 2.35, 0], [Math.PI / 2, 0, 0], .6); return null; },
-    pose: u => { const S = V(lerp(-.03, -.1, u), lerp(1.8, 2.2, u), 0), P = S.clone().add(V(-.04, -.55, 0));
+    pose: u => { const S = V(lerp(-.03, -.1, u), lerp(1.8, 2.27, u), 0), P = S.clone().add(V(-.04, -.55, 0));
       return { P, S, F: V(1, 0, 0), hand: both(.14, 2.33, .4), elbowPole: both(0, -1, 1), ankle: both(P.x - .12, P.y - .82, .08), toe: both(P.x, P.y - .9, .09), kneePole: V(1, 0, 0), headPitch: .2 }; },
   },
   // 10. Şınav (push-up).
@@ -223,7 +191,7 @@ export const EX = {
   '1326': {
     cam: { t: [0, 1.45, 0], d: 5 },
     setup: sc => { rack(sc, .14, 2.35); cyl(sc, .02, 1.6, COL.metal, [.14, 2.35, 0], [Math.PI / 2, 0, 0], .6); return null; },
-    pose: u => { const S = V(lerp(-.03, -.1, u), lerp(1.8, 2.2, u), 0), P = S.clone().add(V(-.04, -.55, 0));
+    pose: u => { const S = V(lerp(-.03, -.1, u), lerp(1.8, 2.27, u), 0), P = S.clone().add(V(-.04, -.55, 0));
       return { P, S, F: V(1, 0, 0), hand: both(.14, 2.33, .17), elbowPole: both(.3, -1, .4), ankle: both(P.x - .12, P.y - .82, .08), toe: both(P.x, P.y - .9, .09), kneePole: V(1, 0, 0), headPitch: .2 }; },
   },
   // 27. Split squat: adımlı duruşta aşağı ve yukarı.
@@ -259,5 +227,5 @@ export const EX = {
   },
 };
 
-/** Kullanıcıya gösterilen kısa adlar (yalnızca araç içi; uygulama katalogdaki çevirileri kullanır). */
+Object.assign(EX, EX50);
 export const IDS = Object.keys(EX);
