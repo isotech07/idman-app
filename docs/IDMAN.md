@@ -57,3 +57,8 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
 - Sayfalar (`site/src`): tanıtım, gizlilik (TR/EN, KVKK), kullanım koşulları (abonelik koşullarıyla), destek (SSS), yardım (uygulamanın rehber bağlantıları `/yardim/#/docs/<AD>.md` ilgili bölüme açılır), `/r` ve `/nfc` (paylaşım ve NFC bağlantıları uygulama yokken buraya düşer), 404.
 - Yayın: `IDMAN_EPOSTA=adres sh site/deploy.sh` (Cloudflare Workers static assets, `site/wrangler.jsonc`, özel alan adı). Adres verilmeden yayınlanmaz.
 - Sonra: `/.well-known/assetlinks.json` (Play imza parmak izi) ve `apple-app-site-association` (Apple Team ID) — uygulama bağlantıları için; mağaza hesapları açılınca.
+
+## Telefon derlemeleri (5 Aralık 2026, doğrulandı)
+- Android: `cd frontend/android && JAVA_HOME=<JDK 21> ./gradlew :app:assemblePlayDebug` (Gradle 8.14 JDK 25 ile çalışmaz; ~/.gradle/jdks altındaki Temurin 21 kullanıldı). Öykünücüde açıldı: kimlik dev.ismailozkan.idman(.test), ad İdman. Wear OS modülü de derleniyor.
+- iOS: CocoaPods (brew) + `npx cap sync ios`; `xcodebuild -workspace App.xcworkspace -scheme App -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build` başarılı (dev.ismailozkan.idman, İdman, 1.0.0). Simülatörde çalışmaz: ML Kit barkod kütüphanesi Apple işlemcili simülatör için derlenmiyor (yalnızca x86_64); gerçek cihaz / TestFlight ile denenecek.
+- Mağaza sürümü: Android versionName 1.0.0 / versionCode 1, iOS MARKETING_VERSION 1.0.0 / build 1.

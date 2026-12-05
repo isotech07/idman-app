@@ -24,10 +24,11 @@ export function openPaywall(feature) {
 setPaywallOpener(openPaywall)
 
 export function PaywallSheet({ feature, close }) {
-  const { kind, busy, micros } = usePro()
+  const { kind, busy, micros, prices } = usePro()
   const [plan, setPlan] = useState('idman_pro_yearly')
   const store = platformNow() === 'ios' ? 'App Store' : 'Google Play'
-  const canBuy = kind === 'store' || kind === 'mock'
+  // A real store shows plans only once it has priced them (no products yet, or offline: say so).
+  const canBuy = kind === 'mock' || (kind === 'store' && Object.keys(prices || {}).length > 0)
   const save = yearlySaving({}, micros || {})
   const order = [FEATURES.find(f => f.id === feature), ...FEATURES.filter(f => f.id !== feature)].filter(Boolean)
   const buy = async () => {
