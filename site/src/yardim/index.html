@@ -1,0 +1,30 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/icon-180.png"><link rel="stylesheet" href="/assets/site.css"><title>İdman — Yardım</title></head><body><header class="top"><a href="/"><img src="/assets/icon-180.png" alt=""></a><b>İdman</b><nav><a href="/#ozellikler">Özellikler</a><a href="/#pro">Pro</a><a href="/destek/">Destek</a></nav></header>
+<main class="doc">
+<h1>Yardım</h1>
+<p>Uygulamadaki "rehber" bağlantıları bu sayfanın ilgili bölümüne açılır. Aradığını bulamazsan <a href="/destek/">Destek</a> sayfasından bize yaz.</p>
+<section class="sec" id="WEAR_OS"><h2>Wear OS saat</h2>
+<p>İdman'ın Wear OS uygulaması, telefondaki uygulamayla aynı Google Play kaydından saatine kurulur. Saatinde Play Store'u aç, "Telefonundaki uygulamalar" bölümünden İdman'ı kur. Telefonda Ayarlar → Saatler → Wear OS saat sayfası bağlantının durumunu gösterir. Antrenman telefonda başlayınca saatte de görünür; saatte kaydettiğin setler telefona gelir.</p></section>
+<section class="sec" id="APPLE_WATCH"><h2>Apple Watch</h2>
+<p>Apple Watch uygulaması iPhone uygulamasının içinde gelir. iPhone'da Watch uygulamasını aç, "Kullanılabilir Uygulamalar"da İdman'ı bulup Yükle'ye dokun.</p></section>
+<section class="sec" id="WEBDAV_BACKUP"><h2>WebDAV ile yedekleme</h2>
+<p>Nextcloud, ownCloud ya da başka bir WebDAV sunucun varsa İdman yedeklerini doğrudan oraya kaydedebilir: Ayarlar → Entegrasyonlar → WebDAV. Sunucu adresini, kullanıcı adını ve bir uygulama şifresini gir. Yedekler tarihli dosyalar olarak seçtiğin klasöre gider; bağlantı telefonla sunucun arasındadır, bize uğramaz.</p></section>
+<section class="sec" id="INTEGRATIONS"><h2>Entegrasyonlar</h2>
+<p>Ayarlar → Entegrasyonlar sayfasında Apple Sağlık ya da Health Connect, başka uygulamalardan içe aktarma (CSV, Hevy) ve yedekleme seçenekleri bulunur. Her bağlantı yalnızca senin açtığında çalışır.</p></section>
+<section class="sec" id="CALENDAR"><h2>Takvim aboneliği</h2>
+<p>Antrenman planını takvim uygulamana abonelik olarak ekleme, İdman Pro bulut senkronuyla birlikte gelecek.</p></section>
+<section class="sec" id="SELF_HOSTING"><h2>Cihazlar arası senkron</h2>
+<p>Verilerini birden fazla cihazda kullanmak, İdman Pro'nun bulut senkronuyla mümkün olacak. O zamana kadar verilerini yedek dosyasıyla taşıyabilirsin (<a href="/destek/">Destek</a> → verileri taşıma).</p></section>
+<section class="sec" id="MCP_REMOTE"><h2>Yapay zekâ asistanları</h2>
+<p>İdman'ı başka yapay zekâ asistanlarına bağlama özelliği hazırlanıyor. İdman Pro'daki yapay zekâ koçu uygulamanın içinde çalışır.</p></section>
+<section class="sec" id="GARMIN"><h2>Garmin</h2><p>Garmin saatleri için İdman uygulaması henüz yok; hazır olduğunda burada duyurulacak.</p></section>
+<section class="sec" id="ZEPP_OS"><h2>Zepp OS</h2><p>Zepp OS saatleri için İdman uygulaması henüz yok.</p></section>
+</main><footer>© 2026 İsmail ÖZKAN · <a href="/gizlilik/">Gizlilik</a><a href="/kosullar/">Kullanım koşulları</a><a href="/destek/">Destek</a><a href="/yardim/">Yardım</a></footer>
+<script>
+// Uygulamadaki bağlantılar /yardim/#/docs/WEAR_OS.md#installing biçiminde gelir: dosya adından bölümü bul.
+(function () {
+  var h = decodeURIComponent(location.hash || ''), m = h.match(/([A-Z_]+)(?:\.md)?/), alias = { SISTER_APPS: 'INTEGRATIONS', README: 'MCP_REMOTE', API_TOKENS: 'MCP_REMOTE' };
+  if (!m) return
+  var id = alias[m[1]] || m[1], el = document.getElementById(id)
+  if (el) { el.classList.add('hl'); el.scrollIntoView() }
+})()
+</script></body></html>

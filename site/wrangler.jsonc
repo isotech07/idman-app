@@ -1,0 +1,8 @@
+// İdman'ın sitesi (idman.ismailozkan.dev): Cloudflare Workers static assets.
+// Yayın: IDMAN_EPOSTA=adres sh site/deploy.sh (önce dist/ üretir, sonra yükler).
+{
+  "name": "idman-site",
+  "compatibility_date": "2026-12-05",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "idman.ismailozkan.dev", "custom_domain": true }]
+}
