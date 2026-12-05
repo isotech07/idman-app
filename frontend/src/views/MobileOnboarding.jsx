@@ -18,6 +18,8 @@ import { serverConfig } from '../lib/api.js'
 import { oidcOn, oidcLabel } from '../lib/oidc.js'
 // İdman Pro: sync is part of the subscription.
 import { ProBadge, gated } from '../components/Paywall.jsx'
+import { BRAND_ON } from '../lib/brand.ts'
+import { ti } from '../lib/idman-i18n.js'
 
 // Whether the server being typed in offers sign-in with an identity provider, asked once the
 // address has been still for a moment. null while unknown or when it offers none.
@@ -192,7 +194,14 @@ export default function MobileOnboarding() {
   return (
     <div className="narrow" style={wrap}>
       {head}
-      {offline ? <>
+      {/* İdman: the phone on its own, no server to pick yet (its own sync comes with İdman Pro). */}
+      {BRAND_ON && !offline ? <>
+        <div className="muted" style={{ marginBottom: 34 }}>{ti('onb.lead')}</div>
+        <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Let’s go')}</Button>
+        <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>
+          {t('Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.')}
+        </div>
+      </> : offline ? <>
         <div className="muted" style={{ marginBottom: 34 }}>{t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}</div>
         <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Let’s go')}</Button>
         <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>

@@ -1422,7 +1422,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {MOBILE ? <>
           <Row icon="lock" iconTint="var(--acc)" title={t('All data stays on this phone')} subtitle={t('No account, no cloud. Back it up anytime in Data & backup.')} />
           {/* openGym Offline cannot reach a server at all (lib/build-caps.js). */}
-          {!offline && <Row icon="cloud" iconTint="var(--indigo)" title={<>{t('Connect to my server')}<ProBadge /></>} subtitle={t('Sync this device to your own self-hosted openGym instead.')} accessory="chevron"
+          {!offline && !BRAND_ON && <Row icon="cloud" iconTint="var(--indigo)" title={<>{t('Connect to my server')}<ProBadge /></>} subtitle={t('Sync this device to your own self-hosted openGym instead.')} accessory="chevron"
             onClick={gated('sync', connectServer)} />}
           <KeptChangesRows />
         </> : DEMO ? <>

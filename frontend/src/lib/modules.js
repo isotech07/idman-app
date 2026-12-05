@@ -20,6 +20,9 @@
 // The core (logging, plans, history, the exercise library, the basic stats) is not a module.
 // Pure: no imports, so lib/ helpers such as history.js effortOf can use it without a cycle.
 
+// İdman: the one import, brand.ts, imports nothing itself (no cycle).
+import { BRAND_ON } from './brand.ts'
+
 /* `title` and `desc` are English keys, translated where they are shown. Order is the page's. */
 export const MODULES = [
   { id: 'effort', group: 'training', icon: 'gauge', tint: 'var(--purple)', title: 'Effort',
@@ -72,8 +75,10 @@ const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 // Modules this build cannot have at all (lib/build-caps.js: the Coach, Integrations and Community
 // in openGym Offline, which has no network). Off whatever S.modules says, and not offered on the
 // Modules page; the choice itself is kept, so the same profile on a normal build is unchanged.
-let unavailable = new Set()
-export function setUnavailableModules(ids) { unavailable = new Set(Array.isArray(ids) ? ids : []) }
+// İdman: no Coach until İdman runs its own server (docs/IDMAN_PRO.md).
+const BUILD_OFF = BRAND_ON ? ['coach'] : []
+let unavailable = new Set(BUILD_OFF)
+export function setUnavailableModules(ids) { unavailable = new Set([...BUILD_OFF, ...(Array.isArray(ids) ? ids : [])]) }
 /** Whether this build has module `id` at all. */
 export const moduleBuilt = id => !unavailable.has(id)
 

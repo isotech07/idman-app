@@ -3,18 +3,20 @@
 import { useState } from 'react'
 import { useUI } from '../store/useUI.js'
 import { ti } from '../lib/idman-i18n.js'
-import { usePro, PRODUCTS, priceOf, buyPro, restorePro, manageUrl, setPaywallOpener, yearlySaving, gatingOn, requirePro } from '../lib/pro.js'
+import { usePro, PRO_FEATURES, PRODUCTS, priceOf, buyPro, restorePro, manageUrl, setPaywallOpener, yearlySaving, gatingOn, requirePro } from '../lib/pro.js'
 import { platformNow } from '../lib/platform-now.js'
 import Icon from './Icon.jsx'
 import { Button, Row, Section } from './ui.jsx'
 import '../idman.css'
 
-const FEATURES = [
+// Only what Pro gives today (lib/pro.js PRO_FEATURES): a store paywall may not sell what is not there yet.
+const ALL_FEATURES = [
   { id: 'stats', icon: 'chartLine', tint: 'var(--teal)' },
   { id: 'coach', icon: 'sparkles', tint: 'var(--purple)' },
   { id: 'sync', icon: 'cloud', tint: 'var(--indigo)' },
   { id: 'looks', icon: 'palette', tint: 'var(--orange)' },
 ]
+const FEATURES = ALL_FEATURES.filter(f => PRO_FEATURES.includes(f.id))
 export const TERMS_URL = 'https://idman.ismailozkan.dev/kosullar'
 export const PRIVACY_URL = 'https://idman.ismailozkan.dev/gizlilik'
 

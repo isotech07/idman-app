@@ -1,6 +1,8 @@
 # İdman Pro: abonelik kurulumu
 
-İdman ücretsiz bir uygulamadır. **İdman Pro** aboneliği şunları açar:
+İdman ücretsiz bir uygulamadır. **İdman Pro** aboneliği şunları açar.
+
+**1.0 sürümünde Pro = gelişmiş istatistikler + temalar ve ikonlar** (`PRO_FEATURES`). Koç ve bulut senkron İdman'ın sunucusu kurulunca eklenecek; o zamana kadar koç modülü İdman derlemelerinde yok (`lib/modules.js` BUILD_OFF) ve "Sunucuma bağlan" gizli. Mağaza ekranı yalnızca çalışan özellikleri satar.
 
 | Özellik | Uygulamada nerede | Kod |
 | --- | --- | --- |

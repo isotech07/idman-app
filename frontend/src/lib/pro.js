@@ -20,7 +20,8 @@ let gating = PRO_GATING
 export const gatingOn = () => gating
 export const PRO_MOCK = ENV.VITE_PRO_MOCK === '1' || ENV.VITE_DEMO === '1'
 export const TRIAL_DAYS = 7
-export const PRO_FEATURES = ['stats', 'coach', 'sync', 'looks']
+// İdman 1.0: what works on the phone alone. The Coach and cloud sync join once İdman's server runs.
+export const PRO_FEATURES = ['stats', 'looks']
 /** As created in App Store Connect and the Play Console (docs/IDMAN_PRO.md): one subscription group. */
 export const PRODUCTS = [
   { id: 'idman_pro_yearly', plan: 'yearly', months: 12, mockPrice: '699,99 ₺', mockMicros: 699990000 },

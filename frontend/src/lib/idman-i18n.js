@@ -4,7 +4,7 @@ import { getLang } from './i18n-core.js'
 
 const S = {
   'pro.title': { tr: 'İdman Pro', en: 'İdman Pro' },
-  'pro.lead': { tr: 'Antrenmanının tamamını gör, koçunla planla, her cihazda devam et.', en: 'See all of your training, plan with your coach, carry on on every device.' },
+  'pro.lead': { tr: 'Antrenmanının tamamını gör, uygulamayı kendine göre renklendir.', en: 'See all of your training, and make the app your own.' },
   'pro.f.stats': { tr: 'Gelişmiş istatistikler', en: 'Advanced stats' },
   'pro.f.stats.d': { tr: 'Yapısal denge, güç seviyeleri, efor, performans raporu, ayın ve yılın özeti.', en: 'Structural balance, strength levels, effort, the performance report, your month and your year.' },
   'pro.f.coach': { tr: 'Yapay zekâ koçu', en: 'AI coach' },
@@ -34,7 +34,7 @@ const S = {
   'pro.active': { tr: 'Pro etkin', en: 'Pro is on' },
   'pro.manage': { tr: 'Aboneliği yönet', en: 'Manage subscription' },
   'pro.row': { tr: 'İdman Pro', en: 'İdman Pro' },
-  'pro.row.off': { tr: 'Gelişmiş istatistik, koç, senkron, temalar', en: 'Advanced stats, coach, sync, colours' },
+  'pro.row.off': { tr: 'Gelişmiş istatistikler, renkler ve ikonlar', en: 'Advanced stats, colours and icons' },
   'pro.lock': { tr: 'Pro ile aç', en: 'Unlock with Pro' },
   'pro.lock.d': { tr: '{0} İdman Pro\'da.', en: '{0} is part of İdman Pro.' },
   'new.title': { tr: 'İdman {0} yenilikleri', en: 'New in İdman {0}' },
@@ -42,7 +42,8 @@ const S = {
   'new.1.0.0.a': { tr: 'Türkçe öncelikli, İdman\'a özel tasarım ve sarı tema.', en: 'Turkish first, with İdman\'s own design and yellow theme.' },
   'new.1.0.0.b': { tr: '82 hareket için 3D maskot animasyonları.', en: '3D mascot animations for 82 exercises.' },
   'new.1.0.0.c': { tr: 'Plan, antrenman kaydı, dinlenme sayacı ve ilerleme takibi.', en: 'Plans, workout logging, the rest timer and progress tracking.' },
-  'new.1.0.0.d': { tr: 'İdman Pro: gelişmiş istatistik, yapay zekâ koçu, bulut senkron ve temalar.', en: 'İdman Pro: advanced stats, the AI coach, cloud sync and colours.' },
+  'new.1.0.0.d': { tr: 'İdman Pro: gelişmiş istatistikler, bütün renkler ve alternatif ikonlar.', en: 'İdman Pro: advanced stats, every colour and the alternative icons.' },
+  'onb.lead': { tr: 'Antrenmanların bu telefonda saklanır. Hesap gerekmez.', en: 'Your training stays on this phone. No account needed.' },
   'about.dev': { tr: 'Geliştirici: {0}', en: 'Developer: {0}' },
   'about.licenses': { tr: 'Açık kaynak lisansları', en: 'Open-source licences' },
   'lic.title': { tr: 'Açık kaynak lisansları', en: 'Open-source licences' },
