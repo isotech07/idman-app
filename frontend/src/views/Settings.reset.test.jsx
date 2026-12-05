@@ -169,7 +169,7 @@ describe('Settings — footer', () => {
     expect(host.textContent).toMatch(/AGPL v3/)
     const row = [...host.querySelectorAll('.lrow')].find(e => /İdman source code/.test(e.textContent))
     act(() => row.click())
-    expect(open).toHaveBeenCalledWith('https://github.com/isotech07/openGym', '_blank', 'noopener')
+    expect(open).toHaveBeenCalledWith('https://github.com/isotech07/idman-app', '_blank', 'noopener')
     open.mockRestore()
   })
 })

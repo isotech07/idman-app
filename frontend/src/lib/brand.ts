@@ -10,7 +10,7 @@
 
 export const APP_NAME = 'İdman'
 export const UPSTREAM_CREDIT = 'İdman, Duarte Santos tarafından geliştirilen açık kaynak openGym projesine dayanır (GNU AGPL v3.0).'
-export const SOURCE_URL = 'https://github.com/isotech07/openGym'
+export const SOURCE_URL = 'https://github.com/isotech07/idman-app'
 /** Shown in Settings and About; the openGym version it is built on stays internal (__APP_VERSION__). */
 export const IDMAN_VERSION = '1.0.0'
 export const DEVELOPER = 'İsmail ÖZKAN'

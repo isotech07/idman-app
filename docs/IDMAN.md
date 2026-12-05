@@ -1,7 +1,7 @@
 # İdman: openGym çatalı — yol haritası
 
 İdman, Duarte Santos'un açık kaynak openGym projesinin (GNU AGPL v3.0) markalaştırılmış Türkçe çatalıdır.
-Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstream` uzak deposu.
+Kaynak: https://github.com/isotech07/idman-app (dal: `idman`; eski adı isotech07/openGym, GitHub yönlendirir). Ana proje: `upstream` uzak deposu.
 
 ## Kurallar
 - Kod AGPL-3.0 kalır; değiştirilmiş kaynak herkese açık yayımlanır. "openGym tabanlıdır" bildirimi korunur (`src/lib/brand.ts` UPSTREAM_CREDIT).
@@ -21,7 +21,7 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
    - [x] Alternatif ikonlar: yuvarlak hatlı dambıl (`resources/icon.svg`, `scripts/app-icons.mjs` artık rx destekliyor); Yeşil → Sarı.
    - [x] Cadılar Bayramı ve Noel ikonları İdman'ın yuvarlak dambılıyla yeniden çizildi (Noel: İdman sarısı); `app-icons.mjs` çizimlerde de rx destekliyor.
    - [x] İlk açılış ekranındaki dil düğmesi sağ üst köşede, belirgin; dil listesinde Türkçe ilk sırada.
-   - [x] Ayarlar → Hakkında: kendi kaynağımız (isotech07/openGym) + openGym atfı; openGym'in bağış/puanlama satırları ve web'deki opengym.ch APK satırı kaldırıldı.
+   - [x] Ayarlar → Hakkında: kendi kaynağımız (isotech07/idman-app) + openGym atfı; openGym'in bağış/puanlama satırları ve web'deki opengym.ch APK satırı kaldırıldı.
    - [x] Uygulama içi güncelleme denetimi kendi çatalımızın sürümlerine bakar (`frontend/.env.production`, VITE_UPDATE_REPO).
    - [x] Dil: sunucusuz telefonda hiç dil seçmemiş kopya telefonun diliyle açılır (Türkçe telefonda Türkçe; `default-lang.js`).
    - [x] "Sorun bildir" ve "Bu hareket için düzeltme öner" yayın derlemesinde kendi çatalımızın Issues'una gider (GitHub'da çatalda Issues açılmalı).
@@ -51,7 +51,7 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
 - Dosya ve klasör adları: yedekler `idman-backup-…json`, klasör `Belgeler/İdman` (eski adlı yedekler ve bağlantılar yine okunur).
 - Hakkında: İdman v1.0.0 · Geliştirici: İsmail ÖZKAN; lisans sayfası temel yazılımın hak sahibini adıyla anar (AGPL §5(d)), proje adını anmaz. Yenilikler: İdman'ın kendi notları.
 - Rehber bağlantıları: `https://idman.ismailozkan.dev/yardim/…` (sayfalar sitede hazırlanacak).
-- Kalan: GitHub depo adı (`isotech07/openGym`) kaynak kodu ve hata bildirimi adreslerinde görünüyor; depo yeniden adlandırılınca `brand.ts` SOURCE_URL ve `VITE_UPDATE_REPO` güncellenecek.
+- GitHub deposu `isotech07/idman-app` olarak yeniden adlandırıldı (5 Aralık 2026); `brand.ts` SOURCE_URL ve `VITE_UPDATE_REPO` güncel.
 
 ## Site: idman.ismailozkan.dev (`site/`)
 - Sayfalar (`site/src`): tanıtım, gizlilik (TR/EN, KVKK), kullanım koşulları (abonelik koşullarıyla), destek (SSS), yardım (uygulamanın rehber bağlantıları `/yardim/#/docs/<AD>.md` ilgili bölüme açılır), `/r` ve `/nfc` (paylaşım ve NFC bağlantıları uygulama yokken buraya düşer), 404.
