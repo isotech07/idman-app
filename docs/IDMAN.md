@@ -67,3 +67,9 @@ Kaynak: https://github.com/isotech07/idman-app (dal: `idman`; eski adı isotech0
 ## Türkçe içerik (5 Aralık 2026)
 - Animasyonlu 185 hareketin kısa açıklaması Türkçe: `tools/idman-i18n/desc-tr.json` → `catalogue/i18n/tr.json` (`description`) → `node scripts/catalogue/build.mjs` → `frontend/src/exercise-desc/tr.js`. Yeni animasyon eklenince açıklaması da buraya yazılır.
 - Başlangıç planlarının rutinleri Türkçe telefonda Türkçe adla oluşur (`lib/starter.js` starterName, TR_NAMES; test `starter.idman.test.js`).
+
+## Android yayın paketi (5 Aralık 2026)
+- `scripts/android/idman-release.sh [çıktı]` → `~/idman-releases/idman-<sürüm>-<kod>.aab` (telefon, Play) ve `idman-wear-…aab` (Wear OS), ikisi de imzalı ve doğrulanmış (~1 dk).
+- Yükleme anahtarı **depo dışında**: `~/idman-keys/` (`idman-upload.jks`, `store-password.txt`, `alias.txt` = idman-upload). RSA 4096, 10000 gün. SHA-256: `A0:6B:8C:81:DC:18:11:05:BA:5B:AE:81:86:16:2C:7C:09:32:17:21:89:2B:D1:CD:E6:EF:E0:F2:D2:CD:18:ED`.
+- Play Console'da **Play App Signing** açık olmalı (Google uygulamayı kendi anahtarıyla imzalar; bu anahtar yükleme anahtarıdır). `assetlinks.json` için Play Console → Uygulama bütünlüğü'ndeki **uygulama imzalama** parmak izi kullanılır.
+- Her yeni sürümde `android/app/build.gradle` versionCode bir artırılır (Wear: +10000 kendiliğinden).
