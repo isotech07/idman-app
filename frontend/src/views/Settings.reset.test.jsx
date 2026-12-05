@@ -164,7 +164,8 @@ describe('Settings — footer', () => {
     const { LicensesSheet } = await import('../components/Licenses.jsx')
     const open = vi.spyOn(window, 'open').mockImplementation(() => null)
     act(() => root.render(<LicensesSheet />))
-    expect(host.textContent).toMatch(/openGym/)
+    expect(host.textContent).not.toMatch(/openGym/)   // İdman: the base project is not named on screen
+    expect(host.textContent).toMatch(/Duarte Santos/)   // its copyright holder is (AGPL §5(d))
     expect(host.textContent).toMatch(/AGPL v3/)
     const row = [...host.querySelectorAll('.lrow')].find(e => /İdman source code/.test(e.textContent))
     act(() => row.click())

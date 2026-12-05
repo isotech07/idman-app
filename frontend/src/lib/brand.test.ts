@@ -6,9 +6,13 @@ describe('rebrand', () => {
     expect(rebrand('Your year in openGym')).toBe(`Your year in ${APP_NAME}`)
     expect(rebrand('openGym is ready.')).toBe(`${APP_NAME} is ready.`)
   })
-  it('leaves links, domains and identifiers alone', () => {
+  it('leaves links and identifiers alone, and names the site and the backup folder as İdman does', () => {
     expect(rebrand('https://github.com/DuarteSantos8/openGym')).toBe('https://github.com/DuarteSantos8/openGym')
-    expect(rebrand('see openGym.ch')).toBe('see openGym.ch')
+    expect(rebrand('see openGym.ch')).toBe('see idman.ismailozkan.dev')
+    expect(rebrand('Saves a copy to Documents/openGym after a workout')).toBe('Saves a copy to Documents/İdman after a workout')
+    expect(rebrand('Mentsd a „Dokumente/openGym” mappába')).toBe('Mentsd a „Dokumente/İdman” mappába')
+    expect(rebrand('Nyisd meg az openGymet')).toBe('Nyisd meg az İdmanet')
+    expect(rebrand('opengym.ch-s')).toBe('idman.ismailozkan.dev-s')
     expect(rebrand('openGymPlus')).toBe('openGymPlus')
     expect(rebrand('@openGym')).toBe('@openGym')
   })

@@ -21,10 +21,11 @@ import { offlineBuild } from './build-caps.js'
 import { MOBILE } from './mobile.js'
 import { getLang } from './i18n.js'
 import { nativeFetch } from './capacitor-fetch.js'
+import { BRAND_ON, SITE } from './brand.ts'
 
 export const NOMINATIM = 'https://nominatim.openstreetmap.org/search'
 export const PHOTON = 'https://photon.komoot.io'
-export const USER_AGENT = 'openGym/' + (typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev') + ' (gym reminder; +https://opengym.ch)'
+export const USER_AGENT = (BRAND_ON ? 'Idman/' : 'openGym/') + (typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev') + ' (gym reminder; +https://' + SITE + ')'
 export const TILES = Object.freeze({
   url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   maxZoom: 19,

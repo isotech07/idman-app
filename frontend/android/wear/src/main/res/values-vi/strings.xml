@@ -86,12 +86,12 @@
     <string name="no_sets_yet">Chưa có hiệp nào</string>
     <string name="no_workout">Không có buổi tập nào đang chạy</string>
     <string name="none">Không</string>
-    <string name="not_a_watch_body">Ứng dụng này chỉ chạy trên đồng hồ Wear OS. Đừng gỡ vội: gỡ sẽ xóa các buổi tập trên điện thoại này. Cách lấy lại ứng dụng cho điện thoại: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Ứng dụng này chỉ chạy trên đồng hồ Wear OS. Đừng gỡ vội: gỡ sẽ xóa các buổi tập trên điện thoại này. Cách lấy lại ứng dụng cho điện thoại: idman.ismailozkan.dev/destek</string>
     <string name="not_a_watch_title">Đây là ứng dụng cho đồng hồ</string>
     <string name="not_now">Để sau</string>
     <string name="not_synced">Chưa đồng bộ</string>
     <string name="notif_running">Đang tập. Chạm để quay lại.</string>
-    <string name="open_phone_once">Mở openGym trên điện thoại một lần là các bài tập của bạn sẽ hiện ở đây.</string>
+    <string name="open_phone_once">Mở İdman trên điện thoại một lần là các bài tập của bạn sẽ hiện ở đây.</string>
     <string name="overview">Tổng quan</string>
     <string name="personal_records">PR</string>
     <string name="phone_away">Điện thoại ngoài tầm. Các hiệp của bạn chờ ở đây.</string>

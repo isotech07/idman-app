@@ -25,9 +25,10 @@ import { EXIDX, isCustomEx } from './exercises.js'
 import { buildPlanBundle, parsePlan, mergePlan } from './plan-share.js'
 import { t } from './i18n-core.js'
 import { appBase } from './app-base.js'
+import { FILE_PREFIX, FOLDER, SITE, OLD_SITE } from './brand.ts'
 
 export const LINK_FMT = 1
-export const LINK_BASE = 'https://opengym.ch/r'
+export const LINK_BASE = `https://${SITE}/r`
 // Past this a link starts breaking in chat apps and SMS: the share falls back to a plan file.
 export const MAX_LINK = 2000
 // What a link may hold at all, before and after inflating: far past any real routine.
@@ -175,7 +176,7 @@ export function ownServer(loc = globalThis.location, { mobile = false, demo = fa
   try {
     const u = new URL(loc.href)
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return ''
-    if (u.hostname.toLowerCase().replace(/^www\./, '') === 'opengym.ch') return ''
+    if ([SITE, OLD_SITE].includes(u.hostname.toLowerCase().replace(/^www\./, ''))) return ''
     return u.origin + appBase(u)
   } catch { return '' }
 }
@@ -212,7 +213,7 @@ export function routinePayloadFromUrl(raw) {
   if (route) return ok(route[1])
   if (proto === 'https:' || proto === 'http:') {
     const host = u.hostname.toLowerCase().replace(/^www\./, '')
-    if (host !== 'opengym.ch') return null
+    if (host !== SITE && host !== OLD_SITE) return null
     if (u.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') !== '/r') return null
     return ok(hash)
   }

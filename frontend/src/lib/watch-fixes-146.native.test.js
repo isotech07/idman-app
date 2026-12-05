@@ -166,7 +166,7 @@ describe('the Wear OS APK on a phone (#1359)', () => {
     for (const lang of ['values', 'values-de', 'values-pt-rBR', 'values-zh-rTW', 'values-in', 'values-da']) {
       const xml = read(`../../android/wear/src/main/res/${lang}/strings.xml`)
       expect(xml, lang).toMatch(/name="not_a_watch_title"/)
-      expect(xml, lang).toMatch(/name="not_a_watch_body">[^<]*issues\/1359</)
+      expect(xml, lang).toMatch(/name="not_a_watch_body">[^<]*idman\.ismailozkan\.dev\/destek</)   // İdman: its own help page
     }
   })
   it('the release names the APK for the watch only', () => {

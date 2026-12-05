@@ -273,7 +273,7 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// The clips already on their way for each workout, by exercise.
     private var clipsSent: [String: Set<String>] = [:]
-    private let clipQueue = DispatchQueue(label: "ch.opengym.watch-clips", qos: .utility)
+    private let clipQueue = DispatchQueue(label: "dev.ismailozkan.idman.watch-clips", qos: .utility)
 
     @objc func sendClips(_ call: CAPPluginCall) {
         guard let wid = call.getString("wid"), WCSession.isSupported() else { call.resolve(["sent": 0]); return }
@@ -393,7 +393,7 @@ final class WatchLink: NSObject, WCSessionDelegate {
     static let eventStored = Notification.Name("OpenGymWatchEventStored")
     /// The page's plugin, once it loaded: told of new events and of the link changing.
     weak var plugin: WatchBridgePlugin?
-    let queue = DispatchQueue(label: "ch.opengym.watch-events")
+    let queue = DispatchQueue(label: "dev.ismailozkan.idman.watch-events")
 
     func start() {
         guard WCSession.isSupported() else { return }

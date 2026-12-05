@@ -9,9 +9,10 @@
 // signing key. So the watch app has to come from where the phone app came from: Google Play for
 // the Play app, the Wear OS APK of the same release for the APK from opengym.ch. A watch with the
 // other one looks exactly like a watch without the app, which is why the two "get it" lines differ.
+import { DOCS_BASE } from './brand.ts'
 
 // How to put the watch app on a watch next to the sideloaded phone APK.
-export const WEAR_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/WEAR_OS.md#installing'
+export const WEAR_DOCS = DOCS_BASE + '/docs/WEAR_OS.md#installing'
 
 /**
  * The page's one line about the link, as a key (the page has the words), what it offers

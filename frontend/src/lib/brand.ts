@@ -34,11 +34,31 @@ function harmonise(suffix: string): string {
 // untouched keeps upstream merges free of conflicts. brand.test.ts checks brandText() directly.
 const ACTIVE = (import.meta as unknown as { env?: { MODE?: string } }).env?.MODE !== 'test'
 
+// Names the user can see outside the app's screens: files in Documents and the Files app, the
+// backup folder, the links the app writes and shares. openGym's in its own tests (ACTIVE off).
+export const BRAND_ON = ACTIVE
+export const FILE_PREFIX = ACTIVE ? 'idman' : 'opengym'
+export const FOLDER = ACTIVE ? APP_NAME : 'openGym'
+export const SITE = ACTIVE ? 'idman.ismailozkan.dev' : 'opengym.ch'
+/** Links written before the rename still open. */
+export const OLD_SITE = 'opengym.ch'
+/** Guides the app links to (self-hosting, MCP, Garmin, Wear OS, WebDAV …): İdman's help pages on its
+ * own site (they come with the site); openGym's docs in its own tests. Paths keep the docs' file names. */
+export const DOCS_BASE = ACTIVE ? `https://${SITE}/yardim` : 'https://github.com/DuarteSantos8/openGym/blob/main'
+
 export function rebrand(s: string): string {
   return ACTIVE ? brandText(s) : s
 }
 
 export function brandText(s: string): string {
-  if (typeof s !== 'string' || s.indexOf('openGym') === -1) return s
+  if (typeof s !== 'string' || !/opengym/i.test(s)) return s
   return s.replace(SUFFIX, (_m, ap, suf) => APP_NAME + ap + (suf === 's' ? suf : harmonise(suf))).replace(WORD, APP_NAME)
+    // a suffix written straight on (Hungarian openGymet, Swedish openGyms): the name, the suffix kept
+    .replace(/(?<![\w./@-])openGym(?=\p{Ll})/gu, APP_NAME)
+    // the backup folder, in any language's Documents (Dokumente/openGym), never inside a link
+    .replace(/(^|[\s«»„“"'(])([^\s/.:]+)\/openGym(?![\w/])/gu, (_m, pre, dir) => pre + dir + '/' + APP_NAME)
+    // the name in lower case inside other scripts (Japanese: Watchにopengymが)
+    .replace(/(?<![\w./@:-])opengym(?![\w./:-])/gi, APP_NAME)
+    // the site, as the app now names it
+    .replace(/(?<![\w.-])opengym\.ch(?!\w)/gi, 'idman.ismailozkan.dev')
 }

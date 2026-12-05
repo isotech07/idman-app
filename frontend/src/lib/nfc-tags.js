@@ -17,8 +17,9 @@
 // Only our own stickers: nothing here reads, copies or emulates a gym's access card.
 import { effectiveRoutineIds, effectiveRoutines } from './history.js'
 import { canonicalExId } from './exercises.js'
+import { FILE_PREFIX, FOLDER, SITE, OLD_SITE } from './brand.ts'
 
-export const TAG_HOST = 'opengym.ch'
+export const TAG_HOST = SITE   // İdman: idman.ismailozkan.dev (lib/brand.ts)
 export const TAG_PATH = '/nfc'
 export const SCHEME = 'opengym'
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/
@@ -61,7 +62,7 @@ export function parseTagUrl(raw) {
   const proto = u.protocol.toLowerCase()
   if (proto === 'https:' || proto === 'http:') {
     const host = u.hostname.toLowerCase().replace(/^www\./, '')
-    if (host !== TAG_HOST) return null
+    if (host !== TAG_HOST && host !== OLD_SITE) return null
     if (u.pathname.replace(/\.html$/, '').replace(/\/+$/, '') !== TAG_PATH) return null
     return fromQuery(u.searchParams)
   }

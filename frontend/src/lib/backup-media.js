@@ -27,11 +27,13 @@ import { setVideosOf } from './set-videos.js'
 import { DEFAULT_LIMITS, MB } from './media-limits.js'
 import { t } from './i18n-core.js'
 import { sanitizeAvatar } from './avatar.js'
+import { FILE_PREFIX, FOLDER, SITE, OLD_SITE } from './brand.ts'
 
 // The server's default cap for a sound of one's own (api/media.js MEDIA_AUDIO_MAX_MB).
 const AUDIO_MB = 2
 
-export const BACKUP_JSON = 'opengym-backup.json'
+export const BACKUP_JSON = `${FILE_PREFIX}-backup.json`
+const OLD_BACKUP_JSON = 'opengym-backup.json'   // İdman: archives made before the rename still import
 // .wav: a sound of one's own (lib/user-sounds.js), exported since v1.4.5 but read back only now.
 const MEDIA_ENTRY = /^media\/([0-9a-f]{64})\.(jpg|png|webp|gif|mp4|mov|webm|wav)$/
 
@@ -124,7 +126,7 @@ export async function readBackupFile(file) {
   const zip = await looksLikeZip(file)
   if (zip) {
     const entries = await readZip(file)
-    const json = entries.find(e => e.name === BACKUP_JSON)
+    const json = entries.find(e => e.name === BACKUP_JSON) || entries.find(e => e.name === OLD_BACKUP_JSON)
     if (!json) throw notBackup()
     state = JSON.parse(await json.blob.text())
     if (!isBackup(state)) throw notBackup()

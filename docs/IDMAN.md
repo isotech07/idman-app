@@ -44,3 +44,11 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
 ## Bilinen
 - Ana projenin kendi kodunda `src/views/settings-pages.test.jsx` içinde 5 test bu makinede (Node 26) başarısız; değişikliklerimizden bağımsız.
 - Paylaşım kartlarındaki site adresi `idman.ismailozkan.dev` (henüz yayında değil; 6. aşamada).
+
+## openGym adı uygulamada görünmez (5 Aralık 2026)
+- Ekran metinleri: `lib/brand.ts` brandText (kesmeli ve bitişik ekler, yerel "Belgeler/…" klasör yolları, küçük harfli ad, opengym.ch → idman.ismailozkan.dev). Tarama: bütün sayfalar TR/EN, 26 dil paketi.
+- Telefon projeleri: `python3 tools/idman-brand/rebrand-native.py` (ana projeden güncelleme alındıktan sonra yeniden çalıştırılır): iOS paket kimlikleri `dev.ismailozkan.idman` (uzantılar, saat, App Group), Android applicationId `dev.ismailozkan.idman`, uygulama bağlantıları `idman.ismailozkan.dev`, izin metinleri, widget/Kısayol/bildirim metinleri, galeri klasörü, yazdırma adı. Ses komutu tablosu: `node frontend/ios/ci/voice-strings.mjs`.
+- Dosya ve klasör adları: yedekler `idman-backup-…json`, klasör `Belgeler/İdman` (eski adlı yedekler ve bağlantılar yine okunur).
+- Hakkında: İdman v1.0.0 · Geliştirici: İsmail ÖZKAN; lisans sayfası temel yazılımın hak sahibini adıyla anar (AGPL §5(d)), proje adını anmaz. Yenilikler: İdman'ın kendi notları.
+- Rehber bağlantıları: `https://idman.ismailozkan.dev/yardim/…` (sayfalar sitede hazırlanacak).
+- Kalan: GitHub depo adı (`isotech07/openGym`) kaynak kodu ve hata bildirimi adreslerinde görünüyor; depo yeniden adlandırılınca `brand.ts` SOURCE_URL ve `VITE_UPDATE_REPO` güncellenecek.

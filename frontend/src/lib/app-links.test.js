@@ -49,7 +49,7 @@ function simpleGlob(pattern, s) {
 const httpsFilters = [...manifest.matchAll(/<intent-filter android:autoVerify="true">([\s\S]*?)<\/intent-filter>/g)].map(m => m[1])
 const androidClaims = path => httpsFilters.some(f => [...f.matchAll(/<data ([^>]*)\/>/g)].some(([, attrs]) => {
   const a = Object.fromEntries([...attrs.matchAll(/android:(\w+)="([^"]*)"/g)].map(x => [x[1], x[2]]))
-  if (a.scheme !== 'https' || a.host !== 'opengym.ch') return false
+  if (a.scheme !== 'https' || a.host !== 'idman.ismailozkan.dev') return false   // İdman: the apps claim İdman's own domain (tools/idman-brand)
   if (a.path) return a.path === path
   if (a.pathPrefix) return path.startsWith(a.pathPrefix)
   if (a.pathPattern) return simpleGlob(a.pathPattern.replace(/\\\\/g, '\\'), path)

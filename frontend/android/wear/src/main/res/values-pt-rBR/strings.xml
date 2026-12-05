@@ -86,12 +86,12 @@
     <string name="no_sets_yet">Nenhuma série ainda</string>
     <string name="no_workout">Nenhum treino em andamento</string>
     <string name="none">Nenhum</string>
-    <string name="not_a_watch_body">Ele só funciona em um relógio Wear OS. Deixe instalado por enquanto: desinstalar apaga os treinos deste celular. Como recuperar o app do celular: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Ele só funciona em um relógio Wear OS. Deixe instalado por enquanto: desinstalar apaga os treinos deste celular. Como recuperar o app do celular: idman.ismailozkan.dev/destek</string>
     <string name="not_a_watch_title">Este é o app do relógio</string>
     <string name="not_now">Agora não</string>
     <string name="not_synced">Ainda não sincronizado</string>
     <string name="notif_running">Treino em andamento. Toque para voltar.</string>
-    <string name="open_phone_once">Abra o openGym uma vez no celular e suas rotinas aparecem aqui.</string>
+    <string name="open_phone_once">Abra o İdman uma vez no celular e suas rotinas aparecem aqui.</string>
     <string name="overview">Visão geral</string>
     <string name="personal_records">Recordes</string>
     <string name="phone_away">Celular fora de alcance. Suas séries esperam aqui.</string>

@@ -86,12 +86,12 @@
     <string name="no_sets_yet">Jeszcze bez serii</string>
     <string name="no_workout">Żaden trening nie trwa</string>
     <string name="none">Brak</string>
-    <string name="not_a_watch_body">Działa tylko na zegarku z Wear OS. Na razie jej nie odinstalowuj: to usunie treningi z tego telefonu. Jak odzyskać aplikację na telefon: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Działa tylko na zegarku z Wear OS. Na razie jej nie odinstalowuj: to usunie treningi z tego telefonu. Jak odzyskać aplikację na telefon: idman.ismailozkan.dev/destek</string>
     <string name="not_a_watch_title">To aplikacja na zegarek</string>
     <string name="not_now">Nie teraz</string>
     <string name="not_synced">Jeszcze nie zsynchronizowano</string>
     <string name="notif_running">Trening trwa. Stuknij, by wrócić.</string>
-    <string name="open_phone_once">Otwórz raz openGym na telefonie, a twoje plany pojawią się tutaj.</string>
+    <string name="open_phone_once">Otwórz raz İdman na telefonie, a twoje plany pojawią się tutaj.</string>
     <string name="overview">Przegląd</string>
     <string name="personal_records">Rekordy</string>
     <string name="phone_away">Telefon poza zasięgiem. Twoje serie czekają tutaj.</string>

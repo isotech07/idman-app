@@ -1,3 +1,4 @@
+import { FILE_PREFIX, FOLDER, SITE, OLD_SITE } from './brand.ts'
 // Backup to WebDAV (#582, idea by @Mahaveer1013): the JSON backup of Settings → Data & backup,
 // written to a folder on a WebDAV server of your own (Nextcloud, ownCloud, a NAS, Apache or nginx
 // with WebDAV, Koofr, …) once a day and whenever you tap Back up now, and read back from there
@@ -23,7 +24,7 @@
 
 export const CONFIG_KEY = 'gym_webdav_v1'
 export const SECRET_KEY = 'webdav.password'
-export const INDEX_NAME = 'opengym-backups.json'
+export const INDEX_NAME = `${FILE_PREFIX}-backups.json`
 export const KEEP = 14
 export const DAY_MS = 86400000
 // A daily backup is due once the last good one is this old (a little under a day, so one taken at
@@ -113,7 +114,7 @@ export function basicAuth(user, pass) {
 export const backupName = (day = new Date()) => {
   const d = day instanceof Date ? day : new Date(day)
   const p = n => String(n).padStart(2, '0')
-  return `opengym-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`
+  return `${FILE_PREFIX}-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`
 }
 
 /** An index as stored: our file names only, newest first, no repeats. */
@@ -216,7 +217,7 @@ export async function backupTo(client, S, { now = Date.now() } = {}) {
   const name = backupName(new Date(now))
   await client.put(name, text)
   const { list, drop } = nextIndex(await client.index(), { name, at: now, size: text.length, workouts: countOf(S) })
-  await client.put(INDEX_NAME, JSON.stringify({ v: 1, app: 'openGym', backups: list }, null, 1))
+  await client.put(INDEX_NAME, JSON.stringify({ v: 1, app: FOLDER, backups: list }, null, 1))
   for (const old of drop) { try { await client.del(old) } catch { /* next time */ } }
   return { name, size: text.length, at: now }
 }
