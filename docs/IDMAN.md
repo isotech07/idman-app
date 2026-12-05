@@ -55,6 +55,7 @@ Kaynak: https://github.com/isotech07/openGym (dal: `idman`). Ana proje: `upstrea
 
 ## Site: idman.ismailozkan.dev (`site/`)
 - Sayfalar (`site/src`): tanıtım, gizlilik (TR/EN, KVKK), kullanım koşulları (abonelik koşullarıyla), destek (SSS), yardım (uygulamanın rehber bağlantıları `/yardim/#/docs/<AD>.md` ilgili bölüme açılır), `/r` ve `/nfc` (paylaşım ve NFC bağlantıları uygulama yokken buraya düşer), 404.
+- **Yayında (5 Aralık 2026):** https://idman.ismailozkan.dev, iletişim isotechbilisim@gmail.com. Güncelleme: `IDMAN_EPOSTA=isotechbilisim@gmail.com sh site/deploy.sh`.
 - Yayın: `IDMAN_EPOSTA=adres sh site/deploy.sh` (Cloudflare Workers static assets, `site/wrangler.jsonc`, özel alan adı). Adres verilmeden yayınlanmaz.
 - Sonra: `/.well-known/assetlinks.json` (Play imza parmak izi) ve `apple-app-site-association` (Apple Team ID) — uygulama bağlantıları için; mağaza hesapları açılınca.
 
