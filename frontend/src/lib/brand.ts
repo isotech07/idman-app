@@ -44,7 +44,7 @@ export const SITE = ACTIVE ? 'idman.ismailozkan.dev' : 'opengym.ch'
 export const OLD_SITE = 'opengym.ch'
 /** Guides the app links to (self-hosting, MCP, Garmin, Wear OS, WebDAV …): İdman's help pages on its
  * own site (they come with the site); openGym's docs in its own tests. Paths keep the docs' file names. */
-export const DOCS_BASE = ACTIVE ? `https://${SITE}/yardim` : 'https://github.com/DuarteSantos8/openGym/blob/main'
+export const DOCS_BASE = ACTIVE ? `https://${SITE}/yardim/#` : 'https://github.com/DuarteSantos8/openGym/blob/main'
 
 export function rebrand(s: string): string {
   return ACTIVE ? brandText(s) : s

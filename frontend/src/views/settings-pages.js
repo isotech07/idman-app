@@ -10,6 +10,7 @@ import { ACCENT_NAMES } from '../lib/format.js'
 import { MODULES } from '../lib/modules.js'
 import { OFFLINE_OFF_MODULES } from '../lib/build-caps.js'
 import { available, shownThemes } from '../lib/seasonal.js'
+import { BRAND_ON } from '../lib/brand.ts'
 
 // `mod`: the module (lib/modules.js) a page belongs to; with it off the page and its rows are gone,
 // from the root and from the search alike (pageVisible, searchSettings).
@@ -82,6 +83,8 @@ export const onRoot = (page, ctx) => pageVisible(page, ctx) && !(page === 'zepp'
  * runs on the server, set up by its admin).
  */
 export function pageVisible(page, ctx) {
+  // İdman: no Garmin or Zepp watch app of its own yet (those in their stores are openGym's).
+  if (BRAND_ON && (page === 'garmin' || page === 'zepp')) return false
   // A page of a module that is off (ctx.mod answers isOn for this profile; absent: all on).
   if (PAGES[page]?.mod && ctx.mod && !ctx.mod(PAGES[page].mod)) return false
   if (page === 'reminders') return !!(ctx.user || ctx.mobile)

@@ -1,4 +1,4 @@
-import { APP_NAME, IDMAN_VERSION, DEVELOPER } from '../lib/brand.ts'
+import { APP_NAME, IDMAN_VERSION, DEVELOPER, BRAND_ON } from '../lib/brand.ts'
 import { ti } from '../lib/idman-i18n.js'
 import { openLicenses } from '../components/Licenses.jsx'
 import { showsDashboard } from '../lib/trainer-api.js'
@@ -1556,7 +1556,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
             value={t('Admin')} accessory="chevron" onClick={() => nav('/admin', { state: { section: 'coach' } })} className="sp-root-row" />}
           {/* Claude, ChatGPT or Gemini on the plan people already pay for, with openGym as their
               connector (views/Assistants.jsx). Everywhere but the offline build and the demo. */}
-          {g.title === 'Connections' && !DEMO && !ctx.offline && <Row icon="chat" iconTint="var(--acc)" title={t('Use your subscription')}
+          {g.title === 'Connections' && !DEMO && !ctx.offline && !BRAND_ON && <Row icon="chat" iconTint="var(--acc)" title={t('Use your subscription')}
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
       ))}

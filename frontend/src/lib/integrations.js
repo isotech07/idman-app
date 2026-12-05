@@ -8,6 +8,7 @@
 //
 // Names of services are names, not translated. Everything else is an English key for t().
 import { OFFLINE_OFF_CARDS } from './build-caps.js'
+import { BRAND_ON } from './brand.ts'
 
 export const CATEGORIES = [
   { id: 'health', title: 'Health & devices' },
@@ -200,6 +201,8 @@ export const CARD_MODULE = { 'apple-health': 'health', 'health-connect': 'health
 export function directory(ctx) {
   // openGym Offline (lib/build-caps.js): only what works without a network (the health store, files).
   const net = new Set(ctx.offline ? OFFLINE_OFF_CARDS : [])
+  // İdman: no sister apps, and no assistant connector until İdman runs its own server.
+  if (BRAND_ON) { net.add('opennutrition'); net.add('mcp') }
   return CATEGORIES.map(cat => ({
     ...cat,
     cards: CARDS.filter(c => c.cat === cat.id && !net.has(c.id) && !(CARD_MODULE[c.id] && ctx.mod && !ctx.mod(CARD_MODULE[c.id]))).map(c => ({ ...c, state: cardState(c.id, ctx) })).filter(c => c.state),

@@ -6,6 +6,7 @@ import { builtinIndex, normalizeIndex, searchRoutines, compactEntry, entryToBund
 import { validatePlan } from '../../../api/coach/core/validate.js'
 import { nativeFetch } from './capacitor-fetch.js'
 import { useStore } from '../store/useStore.js'
+import { BRAND_ON } from './brand.ts'
 
 const CACHE = 'og_routines_index_v1'
 const TTL_MS = 24 * 3600000
@@ -15,7 +16,8 @@ let memo = null
 export function indexUrl(config = useStore.getState().config) {
   const set = config?.coach?.routinesUrl
   if (set === 'off' || set === '') return null
-  return typeof set === 'string' && /^https:\/\//.test(set) ? set : DEFAULT_INDEX_URL
+  // İdman: no community index of its own yet, and never openGym's; the built-in routines stay.
+  return typeof set === 'string' && /^https:\/\//.test(set) ? set : BRAND_ON ? null : DEFAULT_INDEX_URL
 }
 
 const store = () => { try { return globalThis.localStorage || null } catch { return null } }
