@@ -28,7 +28,9 @@ setPaywallOpener(openPaywall)
 export function PaywallSheet({ feature, close }) {
   const { kind, busy, micros, prices } = usePro()
   const [plan, setPlan] = useState('idman_pro_yearly')
-  const store = platformNow() === 'ios' ? 'App Store' : 'Google Play'
+  // The phone app knows its shell; in a browser, an iPhone's means the App Store.
+  const apple = platformNow() === 'ios' || (!platformNow() && /iPhone|iPad|iPod/.test(globalThis.navigator?.userAgent || ''))
+  const store = apple ? 'App Store' : 'Google Play'
   // A real store shows plans only once it has priced them (no products yet, or offline: say so).
   const canBuy = kind === 'mock' || (kind === 'store' && Object.keys(prices || {}).length > 0)
   const save = yearlySaving({}, micros || {})
