@@ -11,6 +11,13 @@ import { EXIDX } from './exercises.js'
 import { eqAvailable, ALL_EQUIPMENT } from './equipment.js'
 import { defaultConfig } from './history.js'
 import { STARTER_PLANS, AWAY_PLANS } from '../../../api/coach/core/starter-plans.js'
+// İdman: the starter routines get Turkish names on a Turkish phone (upstream keeps them English).
+import { BRAND_ON } from './brand.ts'
+import { getLang } from './i18n-core.js'
+export const TR_NAMES = { 'Push Day': 'İtme Günü', 'Pull Day': 'Çekme Günü', 'Leg Day': 'Bacak Günü', 'Upper A': 'Üst Vücut A', 'Upper B': 'Üst Vücut B',
+  'Lower A': 'Alt Vücut A', 'Lower B': 'Alt Vücut B', 'Full Body A': 'Tüm Vücut A', 'Full Body B': 'Tüm Vücut B', 'Full Body C': 'Tüm Vücut C',
+  'Bands A': 'Bant A', 'Bands B': 'Bant B', 'Bodyweight A': 'Vücut Ağırlığı A', 'Bodyweight B': 'Vücut Ağırlığı B', 'Dumbbells A': 'Dambıl A', 'Dumbbells B': 'Dambıl B', 'Hotel room': 'Otel odası' }
+export const starterName = (name, lang = getLang(), brand = BRAND_ON) => (brand && String(lang || '').startsWith('tr') && TR_NAMES[name]) || name
 export { AWAY_PLANS }
 
 // The plans themselves live with the Coach's core (api/coach/core/starter-plans.js), which reads
@@ -25,7 +32,7 @@ export function starterEntry([id, sets, amount, mode]) {
 }
 
 const build = routines =>
-  routines.map(([, name, emoji, list]) => ({ id: uid(), name, emoji, ex: list.map(starterEntry) }))
+  routines.map(([, name, emoji, list]) => ({ id: uid(), name: starterName(name), emoji, ex: list.map(starterEntry) }))
 
 // Fresh routine objects (new ids) — [push, pull, legs]. The demo build seeds a history on
 // top of exactly these three, so this entry point keeps its shape.

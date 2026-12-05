@@ -47,7 +47,9 @@ export function makeEX100(EX) {
     // —— rutinler ve merdivenler ——
     '0348': { cam: { t: [0, .65, 0], d: 4.4, az: 35, el: 16 }, setup: sc => { bench(sc, { x: .05, len: 1.25, h: .45 }); return dbs(sc, V(1, 0, 0)); },
       pose: u => ({ P: V(-.12, .62, 0), S: V(.43, .63, 0), F: V(0, -1, 0), hand: both(.4, lerp(.12, .6, u), lerp(.22, .76, u)), elbowPole: both(-.2, .4, 1), ankle: both(-.98, .34, .1), toe: both(-1.08, .22, .1), kneePole: V(0, -1, 0), headPitch: .2 }) },
-    '0814': { cam: { t: [0, 1.15, 0], d: 5 }, setup: dipBars, pose: dipPose(2, 6) },
+    '0814': { cam: { t: [.15, .5, 0], d: 4.4, az: 40 }, setup: sc => { box(sc, .45, .45, 1.1, COL.pad, [-.42, .225, 0]); return null; },
+      pose: u => { const S = mix(V(-.2, 1.02, 0), V(-.16, .72, 0), u), P = S.clone().add(V(.04, -.55, 0));
+        return { P, S, F: V(1, 0, 0), hand: both(-.34, .46, .2), elbowPole: both(-1, 0, .1), ankle: both(.86, .1, .12), toe: both(.92, .25, .13), kneePole: V(0, 1, 0) }; } },
     '0294': like('0313', { setup: sc => { const d = pair(sc); return (u, J) => { d[0].userData.place(J.L.hand, V(0, 0, 1)); d[1].userData.place(J.R.hand, V(0, 0, 1)); }; } }),
     '1762': { setup: sc => { cyl(sc, .025, 1.5, COL.metal, [.5, .75, 0], [0, 0, 0], .6); return null; }, pose: pistol(true) },
     '3419': { cam: FLOOR_CAM, pose: u => { const P = V(0, lerp(.16, .2, u), 0), S = P.clone().add(V(-.02, .55, 0));
@@ -90,7 +92,7 @@ export function makeEX100(EX) {
     '2960': like('0781', { setup: sc => dbs(sc), pose: u => { const p = EX['0781'].pose(u); return { ...p, hand: hang(p.P), elbowPole: both(-1, 0, 0) }; } }),
     '4742': tweak('1060', p => p, { setup: sc => { box(sc, .4, .42, 1.2, COL.pad, [-.62, .21, 0]); return oneDb(V(0, 0, 1))(sc); } }),
     // bantlar
-    '1004': tweak('1197', p => ({ ...p, hand: both(p.S.x + .12, p.S.y - .03, .2), elbowPole: both(.5, -1, .5) }), { setup: bandTo(underFoot) }),
+    '1004': like('1197', { setup: sc => { const r = rod(sc, .02, BAND); return (u, J) => r.userData.place(J.L.knee.clone().add(V(0, .05, 0)), J.R.knee.clone().add(V(0, .05, 0))); } }),
     '0915': tweak('0662', p => p, { setup: sc => { const r = [rod(sc, .011, BAND), rod(sc, .011, BAND), rod(sc, .011, BAND)]; return (u, J) => { const a = J.L.sh.clone().add(V(0, .1, 0)), b = J.R.sh.clone().add(V(0, .1, 0)); r[0].userData.place(J.L.hand, a); r[1].userData.place(a, b); r[2].userData.place(b, J.R.hand); }; } }),
     '3896': { cam: FLOOR_CAM, setup: bandTo((J, k) => J[k].ankle.clone().add(V(.14, .06, 0))), pose: u => { const P = V(0, .13, 0), deg = lerp(8, -10, u), S = lean(P, deg);
       return { P, S, F: fwd(deg), ankle: both(.86, .1, .12), toe: both(.95, .22, .12), kneePole: V(0, 1, 0), hand: both(lerp(.58, .12, u), lerp(.42, .55, u), lerp(.12, .18, u)), elbowPole: both(-1, 0, .3) }; } },
@@ -174,8 +176,9 @@ export function makeEX100(EX) {
       pose: u => { const P = V(0, .93, 0), S = lean(P, 18); return stand(P, 18, { hand: both(...armArc(S, lerp(150, 25, u), .2).toArray().slice(0, 2), .2), elbowPole: both(-1, .2, 0), kneePole: both(1, 0, .1) }); } },
     '1204': like('2330', { setup: sc => { box(sc, .42, .08, .42, COL.pad, [0, .45, 0]); cyl(sc, .07, .42, COL.pad, [.32, .72, 0], [Math.PI / 2, 0, 0]); box(sc, .15, 2.6, .5, COL.frame, [-.4, 1.3, 0]); const c = cable(sc); return (u, J) => c.userData.place(V(.08, 2.55, .1), J.L.hand); },
       pose: u => { const p = EX['2330'].pose(u); return { ...p, hand: { L: V(lerp(.1, .12, u), lerp(2.05, 1.4, u), lerp(.2, .3, u)), R: V(.3, .76, -.22) } }; } }),
-    '0860': { cam: { t: [0, 1.0, 0], d: 4.8, az: 12 }, setup: sc => { station(sc, .6, .15); const c = cable(sc); return (u, J) => c.userData.place(V(.6, .15, -.12), J.R.ankle); },
-      pose: u => { const P = V(0, .95, 0), S = lean(P, 25); return stand(P, 25, { hand: both(.55, 1.15, .2), elbowPole: both(0, -1, .3), ankle: { L: V(0, .08, .13), R: V(lerp(-.05, -.55, u), lerp(.1, .42, u), -.12) }, toe: { L: V(.17, .02, .15), R: V(lerp(.12, -.5, u), lerp(.04, .28, u), -.13) }, kneePole: { L: V(1, 0, 0), R: V(1, 0, 0) } }); } },
+    '0860': { cam: { t: [.1, .95, 0], d: 4.8, az: 30 }, setup: sc => { station(sc, .75, .15); const c = cable(sc); return (u, J) => c.userData.place(V(.75, .15, .1), J.L.hand); },
+      pose: u => { const P = V(-.05, .86, 0), deg = 55, S = lean(P, deg), sh = S.clone().addScaledVector(V(Math.sin(deg * D), Math.cos(deg * D), 0), -.05), E = sh.clone().add(V(-.27, -.13, .02)), a = lerp(0, 105, u) * D;
+        return stand(P, deg, { ankle: { L: V(.15, .08, .12), R: V(-.2, .08, -.12) }, toe: { L: V(.32, .02, .13), R: V(-.03, .02, -.13) }, hand: { L: V(E.x - Math.sin(a) * .28, E.y - Math.cos(a) * .28 + Math.sin(a) * .06, .21), R: V(.38, .5, -.14) }, elbowPole: { L: V(0, 1, 0), R: V(-1, 0, -.3) }, kneePole: both(1, 0, .1), headPitch: .5 }); } },
     '0188': { cam: { t: [.1, 1.2, 0], d: 5.2, az: 55 },
       setup: sc => { for (const s of [-1, 1]) { box(sc, .09, 2.3, .26, '#8a95a3', [.05, 1.15, s * 1.0]); cyl(sc, .05, .06, COL.dark, [.05, 1.35, s * .92], [0, 0, Math.PI / 2]); }
         const c = [cable(sc), cable(sc)]; return (u, J) => { c[0].userData.place(V(.05, 1.35, .92), J.L.hand); c[1].userData.place(V(.05, 1.35, -.92), J.R.hand); }; },

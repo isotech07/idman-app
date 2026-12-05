@@ -43,6 +43,7 @@
   },
   "1004": {
     "name": "direnç bandı squat",
+    "description": "Bant dizlerin üstündeyken squat. Kalça ve uylukları çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, bant dizlerinizin hemen üzerine gelecek şekilde ayakta durun.",
       "Göğsünüzü yukarıda ve göbek bölgenizi meşgul tutarak kalçalarınızı geriye doğru itin ve dizlerinizi bükerek çömelme pozisyonuna gelin.",
@@ -227,7 +228,8 @@
     "name": "makine paralel göğüs press"
   },
   "1030": {
-    "name": "makine pec deck fly"
+    "name": "makine pec deck fly",
+    "description": "Kolların önünde birleştiği makine fly; göğsü izole eder."
   },
   "1031": {
     "name": "makine ayakta kalça ekstansiyonu"
@@ -296,7 +298,8 @@
     "name": "sabit bar sırt esneme"
   },
   "1053": {
-    "name": "diz üstü kalça fleksörü esneme"
+    "name": "diz üstü kalça fleksörü esneme",
+    "description": "Tek diz üzerinde, kalçanın önünü uzatan lunge benzeri esneme. Uzun oturmanın yarattığı gerginliğe iyi gelir."
   },
   "1054": {
     "name": "lunge pozisyonunda düz bacak baldır esneme"
@@ -311,10 +314,12 @@
     "name": "ayakta ön bacak esneme"
   },
   "1060": {
-    "name": "halter hip thrust"
+    "name": "halter hip thrust",
+    "description": "Sırtın sehpaya dayalı, halter kalçanın üstündeyken köprü. Güçlü kalçalar için temel hareket."
   },
   "1061": {
-    "name": "halter tek bacak hip thrust"
+    "name": "halter tek bacak hip thrust",
+    "description": "Halterle hip thrust'ın tek bacaklı hâli; her tarafta daha fazla denge ve kalça gücü ister."
   },
   "1062": {
     "name": "ağırlıklı tek bacak hip thrust"
@@ -591,6 +596,7 @@
   },
   "1160": {
     "name": "burpee",
+    "description": "Tüm vücut hareketi: çömel, plank'a sıçra, şınav çek, yukarı zıpla. Dayanıklılık ve güç kazandırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde ayakta durma pozisyonunda başlayın.",
       "Dizlerinizi bükerek ve ellerinizi önünüzde yere koyarak vücudunuzu çömelme pozisyonuna indirin.",
@@ -605,7 +611,8 @@
     "name": "kürek çekme (kürek makinesiyle)"
   },
   "1162": {
-    "name": "halter ayakta military press"
+    "name": "halter ayakta military press",
+    "description": "Ayakta halterle katı omuz presi. Omuz ve arka kol gücünü geliştirir."
   },
   "1163": {
     "name": "yatarak bacak kaldırış"
@@ -712,7 +719,8 @@
     "name": "dambıl dönüşümlü biceps curl v. 2"
   },
   "1197": {
-    "name": "squat"
+    "name": "squat",
+    "description": "Temel vücut ağırlığı squat'ı. Uyluk ve kalçayı çalıştırır, alt vücut tekniğini öğretir."
   },
   "1198": {
     "name": "sıçrayarak barfiks"
@@ -743,13 +751,15 @@
     "name": "kablo tek kol iç biceps curl"
   },
   "1204": {
-    "name": "kablo tek kol lat pulldown"
+    "name": "kablo tek kol lat pulldown",
+    "description": "Yüksek kabloda tek kolla aşağı çekiş. Kanat kaslarının her tarafını ayrı çalıştırır."
   },
   "1205": {
     "name": "kablo tek kol twist oturarak row"
   },
   "1206": {
-    "name": "kablo pull-through"
+    "name": "kablo pull-through",
+    "description": "Alçak kabloya sırtın dönükken kalçadan eğilme. Kalça ve arka bacağı geliştirir, doğru eğilmeyi öğretir."
   },
   "1207": {
     "name": "kablo twist (aşağıdan yukarı)"
@@ -839,7 +849,8 @@
     "name": "kablo oturarak row (kıvrık bar)"
   },
   "1241": {
-    "name": "bird dog"
+    "name": "bird dog",
+    "description": "Dört ayak üstündeyken çapraz kol ve bacağı uzatırsın. Gövde kontrolü ve sırt dengesini geliştirir."
   },
   "1242": {
     "name": "crunch (bosu topu üzerinde)"
@@ -854,7 +865,8 @@
     "name": "yatarak bacak kaldırış ve bekleme"
   },
   "1246": {
-    "name": "hollow hold"
+    "name": "hollow hold",
+    "description": "Omuzların ve bacakların yerden kalkıkken jimnastik tarzı duruş. Derin gövde gücü kazandırır."
   },
   "1247": {
     "name": "russian twist (medisin topuyla)"
@@ -1606,6 +1618,7 @@
   },
   "1323": {
     "name": "kablo ip oturarak row",
+    "description": "Kablo istasyonunda ip ile oturarak kürek. Nötr tutuş üst sırt, kanat kasları ve ön kolu çalıştırır.",
     "instructions": [
       "Ayaklarınız ayaklıkların üzerinde düz ve dizleriniz hafifçe bükülmüş şekilde kürek makinesine oturun.",
       "Kablo halatlarını avuçlarınız birbirine bakacak şekilde üstten kavrayın.",
@@ -1633,6 +1646,7 @@
   },
   "1326": {
     "name": "chin-up",
+    "description": "Avuçlar sana bakarken bara asılıp çeneni barın üstüne çekersin. Kanat kasları ve ön kol için klasik hareket.",
     "instructions": [
       "Avuç içleriniz size doğru bakacak ve elleriniz omuz genişliğinde açık olacak şekilde barfiks barına asın.",
       "Merkez bölgenizi devreye sokun ve vücudunuzu göğsünüzle birlikte bara doğru yukarı çekin.",
@@ -1869,6 +1883,7 @@
   },
   "1350": {
     "name": "makine oturarak row",
+    "description": "Göğüs destekli makinede oturarak kürek. Beli az yorarak üst sırt ve kanat kaslarını çalıştırır.",
     "instructions": [
       "Koltuk yüksekliğini ve ayak dayama yerlerini rahat bir konuma ayarlayın.",
       "Göğsünüz yastığa dayalı ve ayaklarınız ayaklıkların üzerinde olacak şekilde makineye oturun.",
@@ -2099,6 +2114,7 @@
   },
   "1373": {
     "name": "vücut ağırlığı ayakta baldır kaldırış",
+    "description": "Yalnızca vücut ağırlığınla ayakta baldır kaldırma. Baldır ve ayak bileğini güçlendirir, ekipman gerekmez.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, ayak parmaklarınız ileriyi gösterecek şekilde ayakta durun.",
       "Denge için ellerinizi bir duvara veya sabit bir yüzeye koyun.",
@@ -2444,6 +2460,7 @@
   },
   "1409": {
     "name": "halter glute bridge",
+    "description": "Sırtüstü yatarken halter kalçandayken kalçanı yükseğe kaldırırsın. Kalça ve uyluk arkasını geliştirir.",
     "instructions": [
       "Dizleriniz bükülmüş ve ayaklarınız yere düz basacak şekilde yere sırt üstü uzanarak başlayın.",
       "Kalçalarınızın üzerine bir halter yerleştirin ve iki elinizle güvenli bir şekilde tutun.",
@@ -2869,6 +2886,7 @@
   },
   "1459": {
     "name": "dambıl romanian deadlift",
+    "description": "Sırtın düzken dambılları bacaklarının önünden indirdiğin kalça hareketi. Arka bacak ve kalçayı çalıştırır.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın, her iki elinizde de birer dambıl tutun ve üstten kavrayın.",
       "Sırtınızı düz ve merkez bölgenizi meşgul tutarak, kalçalarınıza yaslanın ve dambılları yere doğru indirerek dizlerinizin hafifçe bükülmesine izin verin.",
@@ -2878,6 +2896,7 @@
   },
   "1460": {
     "name": "yürüyerek lunge",
+    "description": "Odanın bir ucundan diğerine art arda öne lunge adımları. Ön bacak ve kalçayı çalıştırır, dengeyi zorlar.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde ayakta durun.",
       "Sağ bacağınızla öne doğru bir adım atın, vücudunuzu hamle pozisyonuna indirin.",
@@ -2978,6 +2997,7 @@
   },
   "1471": {
     "name": "inchworm",
+    "description": "Ayaktan ellerinle plank'a yürüyüp geri dönersin. Arka bacak, omuz ve gövdeyi tek seferde ısıtır.",
     "instructions": [
       "Ayaklarınız kalça genişliğinde açık olacak şekilde ayakta durma pozisyonuna başlayın.",
       "Belinizden öne doğru eğilin ve ellerinizi önünüzde yere koyun.",
@@ -3141,7 +3161,8 @@
     "name": "bant pushdown"
   },
   "1503": {
-    "name": "bant pull apart"
+    "name": "bant pull apart",
+    "description": "Önündeki bandı kollarını açarak gerdiğin basit hareket. Üst sırt ve arka omzu güçlendirir, duruşa iyi gelir."
   },
   "1504": {
     "name": "bant skull crusher"
@@ -3381,7 +3402,8 @@
     "name": "kettlebell açık avuç clean"
   },
   "1568": {
-    "name": "kettlebell tek kol swing"
+    "name": "kettlebell tek kol swing",
+    "description": "Kalçadan güç alan tek kolla kettlebell swing. Arka zinciri ve kondisyonu geliştirir."
   },
   "1569": {
     "name": "kettlebell tek bacak deadlift"
@@ -4908,6 +4930,7 @@
   },
   "1757": {
     "name": "dambıl tek bacak deadlift",
+    "description": "Dambılla tek bacakta kalçadan eğilme. Kalça ve arka bacağı çalıştırır, dengeyi geliştirir.",
     "instructions": [
       "Ayaklarınızı kalça genişliğinde açın ve sağ elinizde bir dambıl tutun.",
       "Ağırlığınızı sol bacağınıza verin ve sağ ayağınızı hafifçe yerden kaldırın.",
@@ -4931,6 +4954,7 @@
   },
   "1759": {
     "name": "tek bacak squat (pistol) erkek",
+    "description": "Diğer bacak önde uzanmışken derin tek bacak squat (pistol). Bacak gücü, denge ve hareketlilik kazandırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve kollarınız önünüzde uzatılmış şekilde ayakta durun.",
       "Sağ ayağınızı yerden kaldırın ve öne doğru uzatın.",
@@ -4943,6 +4967,7 @@
   },
   "1760": {
     "name": "dambıl goblet squat",
+    "description": "Tek dambılı göğsünde tutarak squat. Gövdeni dik tutarken ön bacak ve kalçayı çalıştırır.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve iki elinizle dambılı göğsünüze dik olarak tutun.",
       "Göğsünüzü yukarıda ve göbek bölgenizi meşgul tutarak, kalçalarınızı geriye doğru iterek ve dizlerinizi bükerek vücudunuzu çömelme pozisyonuna indirin.",
@@ -4962,7 +4987,8 @@
     ]
   },
   "1762": {
-    "name": "destekli tek bacak squat (pistol)"
+    "name": "destekli tek bacak squat (pistol)",
+    "description": "Dengeye yardım için bir desteğe tutunarak pistol squat. Desteksiz pistole hazırlanırken tek bacak gücü ve kontrol kazandırır."
   },
   "1763": {
     "name": "omuz genişliği kavrama barfiks",
@@ -5714,10 +5740,12 @@
     "name": "kızak tam hack squat"
   },
   "2071": {
-    "name": "tek bacak hip thrust"
+    "name": "tek bacak hip thrust",
+    "description": "Kalçayı yoğun çalıştıran, denge ve kalça sağlamlığını zorlayan tek bacak hip thrust."
   },
   "2072": {
-    "name": "hip thrust"
+    "name": "hip thrust",
+    "description": "Üst sırt sehpadayken kalçayı kaldırdığın, kalçaya odaklı köprü."
   },
   "2087": {
     "name": "omuz addüktör protraktör ve elevatör esneme"
@@ -5877,6 +5905,7 @@
   },
   "2137": {
     "name": "dambıl arnold press",
+    "description": "Kaldırırken avuçları sana bakmaktan öne bakmaya çevirdiğin oturarak dambıl pres (Arnold pres). Omzun üç başını da çalıştırır.",
     "instructions": [
       "Sırt desteği olan bir bankta oturun ve her iki elinizde de omuz hizasında birer dambıl tutun, avuçlarınız vücudunuza dönük ve dirsekleriniz bükülü olsun.",
       "Kollarınız tamamen uzayıncaya ve avuçlarınız öne bakana kadar dambılları yukarı doğru bastırın.",
@@ -6038,6 +6067,7 @@
   },
   "2188": {
     "name": "dambıl oturarak triceps ekstansiyon",
+    "description": "Tek dambılı iki elinle tutarak oturup baş üstü arka kol açışı. Üst kolun arkasını geliştirir.",
     "instructions": [
       "Sırtınız dik ve ayaklarınız yere düz basacak şekilde bir bankta oturun.",
       "İki elinizle bir dambılı tutun ve kollarınızı yukarıya doğru uzatın.",
@@ -6275,7 +6305,8 @@
     ]
   },
   "2290": {
-    "name": "dambıl bulgar split squat"
+    "name": "dambıl bulgar split squat",
+    "description": "Arka ayak yükseltideyken tek bacak squat (Bulgar squat). Bacak gücü ve denge kazandırır."
   },
   "2291": {
     "name": "kablo geniş kavrama lat pulldown"
@@ -6487,6 +6518,7 @@
   },
   "2330": {
     "name": "kablo lat pulldown tam hareket açıklığı",
+    "description": "Tam hareket açısıyla kabloda aşağı çekiş. Kanat kasları ve üst sırtı geliştirir.",
     "instructions": [
       "Dizleriniz pedlerin altına gelecek şekilde lat pulldown makinesine oturun.",
       "Kablo çubuğunu omuz genişliğinden biraz daha geniş olacak şekilde üstten kavrayın.",
@@ -6945,7 +6977,8 @@
     ]
   },
   "2471": {
-    "name": "glute bridge iki bacak yerde"
+    "name": "glute bridge iki bacak yerde",
+    "description": "İki ayak yerdeyken kalça köprüsü; kalça ve arka bacağı güçlendirir."
   },
   "2473": {
     "name": "glute bridge tek bacak bench üzerinde"
@@ -6954,7 +6987,8 @@
     "name": "glute bridge tek bacak yerde (düz bacak)"
   },
   "2475": {
-    "name": "glute bridge tek bacak yerde (bükük diz)"
+    "name": "glute bridge tek bacak yerde (bükük diz)",
+    "description": "Serbest diz göğsüne doğru bükülüyken tek bacak köprü."
   },
   "2485": {
     "name": "dambıl çekiç curl v. 3"
@@ -7555,7 +7589,8 @@
     "name": "power sled arka lunge"
   },
   "2831": {
-    "name": "pike şınav (bench üzerinde)"
+    "name": "pike şınav (bench üzerinde)",
+    "description": "Ayaklar sehpadayken pike şınav; yükü daha çok omuzlara verir. Omuz presine vücut ağırlığıyla bir alternatif."
   },
   "2834": {
     "name": "askılı ağırlıklı ters row"
@@ -7780,7 +7815,8 @@
     "name": "vücut ağırlığı tek bacak deadlift kol ve bacak uzatılmış"
   },
   "2921": {
-    "name": "pike şınav"
+    "name": "pike şınav",
+    "description": "Kalça yüksekteyken, daha çok yukarı ittiğin şınav. Yalnızca vücut ağırlığıyla omuz gücü kazandırır."
   },
   "2922": {
     "name": "vücut ağırlığı ayakta biceps curl"
@@ -7882,7 +7918,8 @@
     "name": "dambıl split squat ön ayak yükseltilmiş"
   },
   "2960": {
-    "name": "dambıl split squat"
+    "name": "dambıl split squat",
+    "description": "Dambıllar yanlarındayken yerinde lunge. Bacakları tek tek, özellikle ön bacak ve kalçayı güçlendirir."
   },
   "2961": {
     "name": "plank şınav row"
@@ -7932,10 +7969,12 @@
     "name": "dambıl renegade row"
   },
   "2982": {
-    "name": "dambıl dönüşümlü yer press"
+    "name": "dambıl dönüşümlü yer press",
+    "description": "Yerde dambılları sırayla ittiğin pres. Omuzları kısıtlı bir açıda tutarak göğüs ve arka kolu çalıştırır."
   },
   "2984": {
-    "name": "kutuya pistol squat"
+    "name": "kutuya pistol squat",
+    "description": "Bir kutuya inen tek bacak squat. Kutu, güç kazanırken derinlik için hedef olur."
   },
   "2986": {
     "name": "ağırlıklı çekiç kavrama barfiks dips kafesinde"
@@ -8060,6 +8099,7 @@
   },
   "3017": {
     "name": "halter pendlay row",
+    "description": "Her tekrarda yerden başlayan Pendlay kürek; barı üst karnına çekersin. Üst sırt ve kanat kaslarını geliştirir.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve dizleriniz hafifçe bükülü şekilde ayakta durun.",
       "Sırtınızı düz ve göğsünüzü yukarıda tutarak kalçalarınızdan öne doğru eğin.",
@@ -8100,7 +8140,8 @@
     "name": "bükük bacak yan tekme (diz üstü)"
   },
   "3037": {
-    "name": "butt kicks"
+    "name": "butt kicks",
+    "description": "Topuklarını kalçana vurduğun koşu hareketi. Arka bacağı ısıtır, nabzı yükseltir."
   },
   "3040": {
     "name": "kablo bar yüksek makara baş üstü triceps ekstansiyon"
@@ -8133,7 +8174,8 @@
     "name": "yüksek diz squat"
   },
   "3094": {
-    "name": "jumping jack"
+    "name": "jumping jack",
+    "description": "Kollar ve bacakların açılıp kapandığı klasik zıplama. Nabzı hızla yükselten basit bir tüm vücut ısınması."
   },
   "3095": {
     "name": "yan sıçrama"
@@ -8520,6 +8562,7 @@
   },
   "3211": {
     "name": "diz üstü şınav (erkek)",
+    "description": "Dizler yerdeyken yeni başlayanlara uygun şınav. Normal şınavdan daha az yükle göğüs, omuz ve arka kol gücü kazandırır.",
     "instructions": [
       "Elleriniz omuz genişliğinde açık, parmaklarınız ileriyi gösterecek şekilde yere diz çökerek başlayın.",
       "Vücudunuz baştan topuklara kadar düz bir çizgi oluşturacak şekilde ayak parmaklarınızın ucuna yaslanarak bacaklarınızı arkanıza doğru uzatın.",
@@ -8882,6 +8925,7 @@
   },
   "3288": {
     "name": "korean dips",
+    "description": "Paralel barda farklı el ve gövde konumuyla yapılan derin dips (Kore dips). Göğüs ve arka kolu çalıştırır.",
     "instructions": [
       "Kollarınız uzatılmış ve vücut ağırlığınızı destekleyecek şekilde kendinizi iki paralel çubuğun arasına konumlandırın.",
       "Üst kollarınız yere paralel oluncaya kadar dirseklerinizi bükerek vücudunuzu indirin.",
@@ -8925,6 +8969,7 @@
   },
   "3293": {
     "name": "archer barfiks",
+    "description": "Bir kol düz kalırken diğer ele doğru çektiğin geniş barfiks (okçu barfiks). Tek kol barfikse giden yolda kanat kası gücü kazandırır.",
     "instructions": [
       "Omuz genişliğinden biraz daha geniş, üstten tutuşla bir barfiks barına asılarak başlayın.",
       "Merkez bölgenizi devreye sokun ve kürek kemiklerinizi aşağı ve geriye doğru çekin.",
@@ -8936,6 +8981,7 @@
   },
   "3294": {
     "name": "archer şınav",
+    "description": "Bir kol düz kalırken ağırlığı diğer kola aktardığın geniş şınav (okçu şınav). Tek kol şınava giden yolda göğüs ve arka kolu çalıştırır.",
     "instructions": [
       "Elleriniz omuz genişliğinden biraz daha geniş olacak şekilde şınav pozisyonuna başlayın.",
       "Bir kolunuzu yere paralel olarak yana doğru uzatın.",
@@ -9007,6 +9053,7 @@
   },
   "3302": {
     "name": "amut",
+    "description": "Vücut baş aşağıyken eller üzerinde denge; başlangıçta genelde duvara dayanarak yapılır. Omuz, arka kol ve gövdeyi çalıştırır.",
     "instructions": [
       "Amuda kalkmak için yeterli alana sahip açık bir alan bulun.",
       "Ellerinizi omuz genişliğinde, parmaklarınız ileriyi gösterecek şekilde yere koyun.",
@@ -9133,7 +9180,8 @@
     "name": "direnç bandı arka fly"
   },
   "3322": {
-    "name": "kettlebell deadlift"
+    "name": "kettlebell deadlift",
+    "description": "Kettlebell ayaklarının arasındayken yeni başlayanlara uygun deadlift. Kalçadan eğilmeyi öğretir, kalça ve arka bacağı geliştirir."
   },
   "3323": {
     "name": "kettlebell yarım turkish get-up"
@@ -9254,6 +9302,7 @@
   },
   "3360": {
     "name": "ayı yürüyüşü",
+    "description": "Dizler yerden hafifçe kalkıkken eller ve ayaklar üzerinde yürüme (ayı yürüyüşü). Omuz, gövde ve bacakları birlikte çalıştırır.",
     "instructions": [
       "Elleriniz doğrudan omuzlarınızın altında ve dizleriniz doğrudan kalçalarınızın altında olacak şekilde dört ayak üzerinde başlayın.",
       "Dizlerinizi yerden hafifçe kaldırın, sırtınızı düz ve merkez bölgenizi meşgul tutun.",
@@ -9265,6 +9314,7 @@
   },
   "3361": {
     "name": "patenci sıçrama",
+    "description": "Sürat patencisi gibi tek ayağa konarak sağa sola sıçrama. Bacak gücü ve denge kazandırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde ayakta durun.",
       "Dizlerinizi hafifçe bükün ve sağa doğru atlayarak sağ ayağınızın üzerine inin.",
@@ -9333,7 +9383,8 @@
     "name": "battle rope alçak dalga"
   },
   "3381": {
-    "name": "masa altında ters row"
+    "name": "masa altında ters row",
+    "description": "Sağlam bir masanın altında göğsünü masaya çekerek sırt ve kolları kendi ağırlığınla çalıştırırsın."
   },
   "3382": {
     "name": "masa altında bükük diz ters row"
@@ -9351,7 +9402,8 @@
     "name": "makine oturarak bacak ekstansiyonu v. 2"
   },
   "3387": {
-    "name": "sandalyeler arasında dips"
+    "name": "sandalyeler arasında dips",
+    "description": "İki sağlam sandalye arasında vücut ağırlığıyla dips; arka kol ve göğsü çalıştırır."
   },
   "3388": {
     "name": "sandalyeler arasında ters row"
@@ -9453,6 +9505,7 @@
   },
   "3419": {
     "name": "yerde l-sit",
+    "description": "Eller kalçanın yanında yerdeyken bacakları düz öne kaldırarak oturma duruşu (L-sit). Karın, kalça bükücüleri ve arka kolu çalıştırır.",
     "instructions": [
       "Bacaklarınız önünüzde uzatılmış halde yere oturun.",
       "Ellerinizi kalçalarınızın yanına, parmaklarınız ileriyi gösterecek şekilde yere koyun.",
@@ -9493,7 +9546,8 @@
     "name": "tek bacak kalça köprü (düz bacak)"
   },
   "3436": {
-    "name": "superman"
+    "name": "superman",
+    "description": "Yüzüstü yatarken kol ve bacakları kaldırarak beli güçlendiren hareket (süpermen)."
   },
   "3438": {
     "name": "negatif eğimli bacak kalça kaldırış"
@@ -9902,7 +9956,8 @@
     "name": "power push away"
   },
   "3556": {
-    "name": "yüksek diz koşusu"
+    "name": "yüksek diz koşusu",
+    "description": "Dizleri yükseğe kaldırarak yerinde koşu. Nabzı yükseltir."
   },
   "3557": {
     "name": "diz üstü geniş el şınav"
@@ -10495,7 +10550,8 @@
     "name": "çift sıçrama squat"
   },
   "3705": {
-    "name": "squat thrust"
+    "name": "squat thrust",
+    "description": "Şınavsız ve zıplamasız burpee. Plank'a inip ayağa sıçrayarak dengeli bir kondisyon hareketi yaparsın."
   },
   "3706": {
     "name": "squat tuck jump"
@@ -10573,7 +10629,8 @@
     "name": "halter sumo romanian deadlift"
   },
   "3732": {
-    "name": "kettlebell goblet curtsey lunge"
+    "name": "kettlebell goblet curtsey lunge",
+    "description": "Kettlebell göğsündeyken arka bacağı çaprazdan geçirdiğin lunge (curtsey lunge). Kalça ve dış kalçayı hedefler."
   },
   "3733": {
     "name": "kettlebell düz bacak deadlift"
@@ -10606,7 +10663,8 @@
     "name": "yerde havluyla kayarak bacak curl v. 2"
   },
   "3743": {
-    "name": "sandalyeyle bulgarian split squat"
+    "name": "sandalyeyle bulgarian split squat",
+    "description": "Arka ayak sandalyedeyken tek bacak squat; güç ve denge kazandırır."
   },
   "3744": {
     "name": "çarşafla arka omuz fly"
@@ -11008,7 +11066,8 @@
     "name": "dambıl düz bacak deadlift v. 3"
   },
   "3896": {
-    "name": "direnç bandı oturarak row"
+    "name": "direnç bandı oturarak row",
+    "description": "Bantla oturarak kürek; orta sırt ve kanat kaslarını çalıştırır."
   },
   "3899": {
     "name": "direnç bandı öne eğik row"
@@ -11407,7 +11466,8 @@
     "name": "denge topuyla dead bug"
   },
   "4057": {
-    "name": "kettlebell turkish get up ele kadar"
+    "name": "kettlebell turkish get up ele kadar",
+    "description": "Türk kalkışının ilk bölümü: kettlebell başının üstündeyken yerden elinin üstünde oturur konuma yükselirsin."
   },
   "4058": {
     "name": "bacak kaldırış dragon flag"
@@ -11425,7 +11485,8 @@
     "name": "makine yatarak bantlı t bar row"
   },
   "4063": {
-    "name": "direnç bandı biceps curl"
+    "name": "direnç bandı biceps curl",
+    "description": "Bant ayaklarının altındayken ayakta curl. Artan gerginlikle ön kolu geliştirir."
   },
   "4064": {
     "name": "zincirli halter squat"
@@ -11665,7 +11726,8 @@
     "name": "direnç bandı yatarak ters kavrama pressdown"
   },
   "4143": {
-    "name": "direnç bandı triceps kickback"
+    "name": "direnç bandı triceps kickback",
+    "description": "Bantla arka kol için kickback."
   },
   "4144": {
     "name": "direnç bandı öne eğik lat pulldown"
@@ -12685,7 +12747,8 @@
     "name": "çapraz lunge"
   },
   "4553": {
-    "name": "torasik köprü"
+    "name": "torasik köprü",
+    "description": "Omurgayı döndürürken üst sırt ve omuzları açan köprü benzeri hareket."
   },
   "4554": {
     "name": "oturarak kalça esneme v. 2"
@@ -12874,7 +12937,8 @@
     "name": "tek kol şınav (duvar destekli)"
   },
   "4618": {
-    "name": "direnç bandı deadlift"
+    "name": "direnç bandı deadlift",
+    "description": "Bant ayaklarının altındayken artan gerginlikle kalçadan eğilme; kalça ve arka bacağı çalıştırır."
   },
   "4619": {
     "name": "direnç bandı ayakta çekiç curl"
@@ -13132,7 +13196,8 @@
     "name": "dambıl baş destekli row"
   },
   "4742": {
-    "name": "dambıl hip thrust"
+    "name": "dambıl hip thrust",
+    "description": "Dambıl kalçanın üstündeyken hip thrust. Kalçayı doğrudan geliştirir."
   },
   "4743": {
     "name": "dambıl eğimli biceps curl v. 3"
@@ -13390,7 +13455,8 @@
     "name": "dambıl ters kavrama sıkma bench press"
   },
   "4837": {
-    "name": "dambıl tek kol öne eğik row"
+    "name": "dambıl tek kol öne eğik row",
+    "description": "Öne eğilerek tek kolla kürek. Kanat kasları ve üst sırtı tek tek geliştirir."
   },
   "4838": {
     "name": "kablo tek kol biceps curl"
@@ -14276,7 +14342,8 @@
     "name": "squat pozisyonunda çapraz yumruk"
   },
   "5234": {
-    "name": "duvar yürüyüşü"
+    "name": "duvar yürüyüşü",
+    "description": "Ayaklarınla duvara tırmanarak amuda yakın konuma gelir, sonra geri inersin. Omuz gücü ve gövde kontrolü kazandırır."
   },
   "5236": {
     "name": "bükük kol chin-up"
@@ -14714,7 +14781,8 @@
     "name": "bant ayakta göğüs press v. 2"
   },
   "5609": {
-    "name": "kablo ayakta face pull"
+    "name": "kablo ayakta face pull",
+    "description": "Arka omuzu geliştirmek ve üst sırtı güçlendirmek için kabloda yüze çekiş (face pull)."
   },
   "5623": {
     "name": "biceps curl ön step"
@@ -15491,7 +15559,8 @@
     "name": "dirsekten dize yan plank crunch (sol)"
   },
   "6211": {
-    "name": "bisiklet crunch"
+    "name": "bisiklet crunch",
+    "description": "Her dirseği karşı dize götürdüğün pedal çevirir gibi mekik (bisiklet mekiği). Karın ve yan karnı çalıştırır."
   },
   "6214": {
     "name": "yatarak makas çapraz"
@@ -16559,7 +16628,8 @@
     "name": "ayakta supine kavrama face pull (havluyla)"
   },
   "7746": {
-    "name": "nordic hamstring curl"
+    "name": "nordic hamstring curl",
+    "description": "Ayakların sabitken diz çöküp vücudunu yavaşça öne indirirsin (Nordic curl). Zorlu bir arka bacak güçlendiricisi."
   },
   "7747": {
     "name": "dambıl yüzüstü w kaldırış"
@@ -17330,7 +17400,8 @@
     "name": "ayakta tibialis kaldırış duvar destekli"
   },
   "9819": {
-    "name": "asılarak diz kaldırış"
+    "name": "asılarak diz kaldırış",
+    "description": "Asılıyken dizlerini göğsüne doğru çekip alt karnı çalıştırırsın."
   },
   "9821": {
     "name": "plank bacak kaldırış mountain climber"
@@ -17609,7 +17680,8 @@
     "name": "vücut ağırlığı kutu squat"
   },
   "10182": {
-    "name": "dambılın üzerinden burpee"
+    "name": "dambılın üzerinden burpee",
+    "description": "Her tekrarda bir dambılın üstünden yana atladığın burpee; nabzı yükseltir, tüm vücudu çalıştırır."
   },
   "10183": {
     "name": "dambıl ayakta ön kaldırış twist"
@@ -18708,6 +18780,7 @@
   },
   "0001": {
     "name": "3/4 mekik",
+    "description": "Yaklaşık 45 dereceye kadar kalkılan kısa mekik; karın kasları baştan sona gergin kalır.",
     "instructions": [
       "Dizleriniz bükülü ve ayaklarınız yere düz basacak şekilde sırt üstü yatın.",
       "Ellerinizi başınızın arkasına, dirsekleriniz dışarı bakacak şekilde yerleştirin.",
@@ -18841,6 +18914,7 @@
   },
   "0017": {
     "name": "destekli barfiks",
+    "description": "Ağırlığının bir kısmını taşıyan makinede barfiks. Tam barfikse adım adım hazırlar.",
     "instructions": [
       "Makineyi istediğiniz ağırlık ve boy ayarlarına ayarlayın.",
       "Tutamaçları omuz genişliğinden biraz daha geniş olacak şekilde üstten kavrayın.",
@@ -18917,6 +18991,7 @@
   },
   "0025": {
     "name": "halter bench press",
+    "description": "Klasik düz bench press. Barı göğsüne indirip yukarı itersin; göğüs, omuz ve arka kolu geliştirir.",
     "instructions": [
       "Ayaklarınız yere düz basacak ve sırtınız banka yaslanacak şekilde bir bankın üzerine düz bir şekilde uzanın.",
       "Halteri omuz genişliğinden biraz daha geniş olacak şekilde üstten kavrayın.",
@@ -18942,6 +19017,7 @@
   },
   "0027": {
     "name": "halter öne eğik row",
+    "description": "Kalçadan öne eğilip barı alt göğsüne çektiğin kürek. Üst sırt ve kanat kasları için temel hareket.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve dizleriniz hafifçe bükülü şekilde ayakta durun.",
       "Sırtınızı düz ve göğsünüzü yukarıda tutarak kalçalarınızdan öne doğru eğin.",
@@ -18976,6 +19052,7 @@
   },
   "0030": {
     "name": "halter dar kavrama bench press",
+    "description": "Dar tutuşlu bench press. Göğsü çalıştırırken yükün daha fazlasını arka kola verir.",
     "instructions": [
       "Ayaklarınız yere düz basacak ve sırtınız banka yaslanacak şekilde bir bankın üzerine düz bir şekilde uzanın.",
       "Halteri omuz genişliğinden biraz daha dar olacak şekilde yakın bir tutuşla kavrayın.",
@@ -18987,6 +19064,7 @@
   },
   "0031": {
     "name": "halter curl",
+    "description": "Ayakta klasik halter curl. Ön kolu geliştirmenin basit ve etkili yolu.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde dik durun ve halteri avuç içleriniz öne bakacak şekilde alttan kavrayarak tutun.",
       "Dirseklerinizi gövdenize yakın tutun ve bicepslerinizi kasarken ağırlıkları kıvırırken nefes verin.",
@@ -18998,6 +19076,7 @@
   },
   "0032": {
     "name": "halter deadlift",
+    "description": "Barı kalça ve bacaklarla iterek yerden kaldırıp dik durursun. Kalça, arka bacak ve sırtı çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve halter önünüzde yerde olacak şekilde ayakta durun.",
       "Dizlerinizi bükün ve kalçalarınızı menteşeleyerek gövdenizi indirin ve halteri üstten kavrayarak, eller omuz genişliğinden biraz daha geniş olacak şekilde kavrayın.",
@@ -19009,6 +19088,7 @@
   },
   "0033": {
     "name": "halter negatif eğimli bench press",
+    "description": "Ters eğimli sehpada bench press; göğsün alt kısmını öne çıkarır.",
     "instructions": [
       "Ayaklarınız sabitlenmiş ve başınız kalçalarınızdan aşağıda olacak şekilde bir iniş bankına uzanın.",
       "Halteri omuz genişliğinden biraz daha geniş olacak şekilde üstten kavrayın.",
@@ -19058,6 +19138,7 @@
   },
   "0038": {
     "name": "halter drag curl",
+    "description": "Barı gövdene sürterek yukarı çektiğin, dirseklerin geriye gittiği curl. Ön kolu hedefler.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve halteri avuç içleriniz yukarı bakacak şekilde alttan kavrayarak tutun.",
       "Halterin uyluklarınızın önünde kol uzunluğunda asılı kalmasına izin verin.",
@@ -19090,6 +19171,7 @@
   },
   "0041": {
     "name": "halter ön kaldırış",
+    "description": "Barı düz kollarla önünde omuz hizasına kaldırırsın. Ön omzu hedefler.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve halteri üstten kavrayarak uyluklarınızın önünde tutun.",
       "Kollarınızı düz tutun ve halteri omuz hizasına gelene kadar ileri ve yukarı doğru kaldırın.",
@@ -19099,6 +19181,7 @@
   },
   "0042": {
     "name": "halter ön squat",
+    "description": "Bar omuzların önündeyken yapılan front squat. Ön bacak ve gövdeyi yoğun çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, ayak parmaklarınız hafifçe dışa dönük olacak şekilde ayakta durmaya başlayın.",
       "Halteri omuzlarınızın önünde tutun, köprücük kemiğinize ve omuzlarınıza yaslayın.",
@@ -19110,6 +19193,7 @@
   },
   "0043": {
     "name": "halter tam squat",
+    "description": "Bar üst sırttayken yapılan derin squat. Ön bacak, kalça ve genel bacak gücünü geliştirir.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, ayak parmaklarınız hafifçe dışa dönük olacak şekilde ayakta durun.",
       "Halterinizi sırtınızın üst kısmında tutun ve trapezlerinize veya arka deltalarınıza dayayın.",
@@ -19123,6 +19207,7 @@
   },
   "0044": {
     "name": "halter good morning",
+    "description": "Bar sırtındayken kalçadan öne eğilip kalçayı ileri iterek doğrulursun. Arka bacak ve kalçayı çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve halter sırtınızın üst kısmına dayanacak şekilde ayakta durarak başlayın.",
       "Sırtınızı düz ve merkez bölgenizi meşgul tutarak, kalçalarınızı öne doğru menteşeleyin, sanki arkanızdaki duvara kalça kaslarınızla dokunmaya çalışıyormuşsunuz gibi kalçalarınızı geriye doğru itin.",
@@ -19155,6 +19240,7 @@
   },
   "0047": {
     "name": "halter eğimli bench press",
+    "description": "Eğimli sehpada halterle pres; üst göğsü ve ön omzu öne çıkarır.",
     "instructions": [
       "45 derecelik bir açıyla eğimli bir tezgah kurun.",
       "Ayaklarınız yere düz basacak şekilde bankta uzanın.",
@@ -19231,6 +19317,7 @@
   },
   "0054": {
     "name": "halter lunge",
+    "description": "Bar üst sırttayken yapılan lunge. Kalça ve ön bacakları tek tek çalıştırır.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açarak ve sırtınızın üst kısmına bir halter koyarak başlayın.",
       "Gövdenizi dik tutarak sağ ayağınızla öne doğru bir adım atın.",
@@ -19296,6 +19383,7 @@
   },
   "0061": {
     "name": "halter yatarak triceps ekstansiyon",
+    "description": "Sırtüstü yatarak, yalnızca dirsekten bükülen arka kol açışı (skull crusher). Arka kol için temel hareket.",
     "instructions": [
       "Ayaklarınız yere düz basacak ve başınız sehpanın ucunda olacak şekilde bir bankın üzerine düz bir şekilde uzanın.",
       "Halteri üstten kavrayarak tutun, ellerinizi omuz genişliğinde açın ve kollarınızı göğsünüzün üzerine doğru uzatın.",
@@ -19384,6 +19472,7 @@
   },
   "0070": {
     "name": "halter preacher curl",
+    "description": "Üst kollar preacher sehpasına dayalıyken yapılan curl; yük ön kolda kalır.",
     "instructions": [
       "Üst kollarınız yastığa ve göğsünüz desteğe dayanacak şekilde bir vaiz bankına oturun.",
       "Halteri omuz genişliğinden biraz daha geniş olacak şekilde alttan kavrayın.",
@@ -19450,6 +19539,7 @@
   },
   "0076": {
     "name": "halter arka omuz row",
+    "description": "Geniş tutuşla eğilerek kürek; arka omuz ve üst sırtı öne çıkarır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve dizleriniz hafifçe bükülü şekilde ayakta durun.",
       "Halteri üstten kavrayarak tutun, eller omuz genişliğinden biraz daha geniş olsun.",
@@ -19492,6 +19582,7 @@
   },
   "0080": {
     "name": "halter ters curl",
+    "description": "Avuçlar aşağı bakarken yapılan ters curl. Ön kol, brakiyalis ve bilek kaslarını çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde dik durun ve halteri avuçlarınız aşağıya bakacak şekilde üstten kavrayarak tutun.",
       "Üst kollarınızı sabit tutun ve halteri yukarı doğru kıvırırken bicepslerinizi kasarken nefes verin.",
@@ -19545,6 +19636,7 @@
   },
   "0085": {
     "name": "halter romanian deadlift",
+    "description": "Bar bacaklarına yakınken kalçadan eğilip arka bacakta gerginliği hisseder, sonra dik durursun. Arka bacak ve kalçayı çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık ve ayak parmaklarınız ileriyi gösterecek şekilde ayakta durun.",
       "Halteri üstten kavrayarak tutun, eller omuz genişliğinden biraz daha açık olsun.",
@@ -19610,6 +19702,7 @@
   },
   "0091": {
     "name": "halter oturarak omuz press",
+    "description": "Oturarak halterle omuz presi. Omuz ve arka kolu geliştirir.",
     "instructions": [
       "Sırtınız dik ve ayaklarınız yere düz basacak şekilde bir bankta oturun.",
       "Halteri omuz genişliğinden biraz daha geniş olacak şekilde üstten kavrayarak tutun.",
@@ -19645,6 +19738,7 @@
   },
   "0095": {
     "name": "halter shrug",
+    "description": "Barı tutarken omuzlarını kulaklarına doğru kaldırırsın. Üst trapezi geliştirir.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve halteri üstten kavrayarak önünüzde tutun.",
       "Egzersiz boyunca kollarınızı düz ve sırtınızı düz tutun.",
@@ -19878,6 +19972,7 @@
   },
   "0117": {
     "name": "halter sumo deadlift",
+    "description": "Geniş duruş ve dar tutuşla deadlift. Kalça, arka bacak ve iç bacağı çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinden daha geniş, ayak parmaklarınız dışarı bakacak şekilde ayakta durun.",
       "Önünüzde yere, ayaklarınızın arasına ortalanmış bir halter yerleştirin.",
@@ -19903,6 +19998,7 @@
   },
   "0120": {
     "name": "halter dik row",
+    "description": "Barı çeneye doğru çektiğin dik kürek. Omuz ve trapezi çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde ayakta durun ve halteri üstten kavrayarak tutun, eller omuz genişliğinden biraz daha açık olsun.",
       "Halterin uyluklarınızın önünde asılı kalmasına izin verin, kollarınız tamamen uzatılmış olsun.",
@@ -19944,6 +20040,7 @@
   },
   "0124": {
     "name": "halter geniş squat",
+    "description": "Geniş duruşlu squat. Ön bacak, kalça ve iç bacak kaslarını çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinden daha geniş, ayak parmaklarınız hafifçe dışarı bakacak şekilde ayakta durun.",
       "Halterinizi sırtınızın üst kısmında tutun ve trapezlerinize veya arka deltalarınıza dayayın.",
@@ -19997,6 +20094,7 @@
   },
   "0129": {
     "name": "bench dips (bükük diz)",
+    "description": "Dizler bükülüyken sehpada dips. Arka kolu çalıştırmanın kolay yolu.",
     "instructions": [
       "Elleriniz kalçalarınızın yanındaki kenarı kavrayarak bir bankın veya sandalyenin kenarına oturun.",
       "Kıçınızı benchten kaydırın ve topuklarınızı yerde tutarak bacaklarınızı önünüzde düzleştirin.",
@@ -20154,6 +20252,7 @@
   },
   "0155": {
     "name": "kablo çapraz varyasyon",
+    "description": "Göğüs için kablo crossover çeşidi.",
     "instructions": [
       "Kablo makaralarını göğüs yüksekliğine ayarlayın.",
       "Bir ayağınız diğerinin önünde olacak şekilde kablo makinesinin ortasında durun.",
@@ -20339,6 +20438,7 @@
   },
   "0175": {
     "name": "kablo diz üstü crunch",
+    "description": "Diz çökerek, ip başının arkasındayken kabloda mekik. Makaraya karşı aşağı kıvrılmak karnı sürekli yükler.",
     "instructions": [
       "Yüksek bir makaraya bir halat sapı takın ve makineden uzağa bakacak şekilde diz çökün.",
       "İpin sapını iki elinizle tutun ve dirseklerinizi yanlara doğru uzatarak başınızın arkasına yerleştirin.",
@@ -20373,6 +20473,7 @@
   },
   "0178": {
     "name": "kablo yan kaldırış",
+    "description": "Ayakta kabloda yana açış: kol, sabit kablo gerginliğine karşı yana kalkar. Yan omzu hedefler, omuzları genişletir.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve kablo tutamaklarını üstten kavrayın.",
       "Kollarınızı düz ve merkez bölgenizi meşgul tutun.",
@@ -20460,6 +20561,7 @@
   },
   "0188": {
     "name": "kablo orta fly",
+    "description": "Göğüs hizasında ayakta kablo fly. Tutamakları önünde birleştirip göğsü sıkarsın.",
     "instructions": [
       "Kabloları kablo makinesinin her iki tarafına göğüs hizasında bağlayın.",
       "Bir ayağınız diğerinin biraz önünde olacak şekilde makinenin ortasında durun.",
@@ -20527,6 +20629,7 @@
   },
   "0194": {
     "name": "kablo baş üstü triceps ekstansiyon (ip aparatı)",
+    "description": "Kabloda ip ile baş üstü arka kol açışı. Kolları kabloya karşı uzatmak arka kolu geniş bir açıda yükler.",
     "instructions": [
       "Yüksek konumdaki bir kablo makinesine bir halat bağlayın.",
       "Ayaklarınız omuz genişliğinde açık olacak şekilde, yüzünüz makineden uzakta durun.",
@@ -20594,6 +20697,7 @@
   },
   "0200": {
     "name": "kablo pushdown (iple aparatı)",
+    "description": "İp ile triceps pushdown. Altta ipi ayırmak arka kolu güçlü biçimde sıkar.",
     "instructions": [
       "Bir kablo makinesindeki yüksek makaraya bir halat eklentisi takın.",
       "Ayaklarınız omuz genişliğinde açık ve dizleriniz hafif bükülü olacak şekilde makineye dönük olarak ayakta durun.",
@@ -20994,6 +21098,7 @@
   },
   "0238": {
     "name": "kablo düz kol pulldown",
+    "description": "Yüksek makarada düz kolla bar çekişi. Barı uyluklara indirmek kanat kaslarını izole eder.",
     "instructions": [
       "Bir kablo makinesinin yüksek makarasına düz bir çubuk takın.",
       "Ayaklarınız omuz genişliğinde açık olacak şekilde makineye dönük durun.",
@@ -21026,6 +21131,7 @@
   },
   "0241": {
     "name": "kablo triceps pushdown (v-bar)",
+    "description": "Yüksek makarada V-bar ile triceps pushdown. Açılı tutuş arka kolu güçlü sıkmanı sağlar.",
     "instructions": [
       "Kablo makinesine en yüksek ayarda bir v-bar eklentisi takın.",
       "Ayaklarınız omuz genişliğinde açık olacak şekilde kablo makinesine dönük durun.",
@@ -21122,6 +21228,7 @@
   },
   "0251": {
     "name": "göğüs dips",
+    "description": "Paralel barda öne eğilerek dips. Göğsün alt kısmını, arka kolu ve omzu hedefler.",
     "instructions": [
       "Kollarınız tamamen uzatılmış ve vücudunuz düz olacak şekilde kendinizi paralel çubukların üzerinde konumlandırın.",
       "Omuzlarınız dirseklerinizin altına gelinceye kadar dirseklerinizi bükerek vücudunuzu indirin.",
@@ -21247,6 +21354,7 @@
   },
   "0274": {
     "name": "crunch yer",
+    "description": "Yerde temel mekik. Omuzlarını yerden kaldırarak üst karnı çalıştırırsın.",
     "instructions": [
       "Dizleriniz bükülü ve ayaklarınız yere düz basacak şekilde sırt üstü yatın.",
       "Ellerinizi başınızın arkasına, dirsekleriniz dışarı bakacak şekilde yerleştirin.",
@@ -21260,6 +21368,7 @@
   },
   "0276": {
     "name": "dead bug",
+    "description": "Bel yere bastırılı kalırken çapraz kol ve bacağı uzattığın karın egzersizi. Gövde dengesini geliştirir.",
     "instructions": [
       "Kollarınız tavana doğru uzatılmış halde sırt üstü yatın.",
       "Dizlerinizi bükün ve bacaklarınızı yerden kaldırın, kalçalarınız ve dizleriniz arasında 90 derecelik bir açı oluşturun.",
@@ -21285,6 +21394,7 @@
   },
   "0279": {
     "name": "negatif eğimli şınav",
+    "description": "Ayaklar yükseltideyken şınav. Eğim üst göğse ve omuzlara daha fazla yük verir.",
     "instructions": [
       "Ellerinizi omuz genişliğinden biraz daha geniş bir şekilde yere koyun, ayaklarınız sabit bir yüzey üzerinde yüksekte olsun.",
       "Vücudunuzu tepeden tırnağa düz bir çizgide tutarak çekirdek kaslarınızı çalıştırın.",
@@ -21308,6 +21418,7 @@
   },
   "0283": {
     "name": "elmas şınav",
+    "description": "Eller göğsün altında elmas şekli oluştururken şınav. Arka kola yoğun yüklenir.",
     "instructions": [
       "Elleriniz birbirine yakın, başparmaklarınız ve işaret parmaklarınızla elmas şekli oluşturacak şekilde yüksek plank pozisyonunda başlayın.",
       "Vücudunuzu tepeden tırnağa düz bir çizgide tutun, merkez bölgenizi ve kalça kaslarınızı harekete geçirin.",
@@ -21368,6 +21479,7 @@
   },
   "0289": {
     "name": "dambıl bench press",
+    "description": "Düz sehpada klasik dambıl pres. Geniş hareket açısıyla göğüs, omuz ve arka kolu geliştirir.",
     "instructions": [
       "Ayaklarınız yere düz basacak ve sırtınız banka yaslanacak şekilde bir bankın üzerine düz bir şekilde uzanın.",
       "Avuç içleriniz öne bakacak ve kollarınız göğsünüzün üzerine uzatılacak şekilde her iki elinize de birer dambıl tutun.",
@@ -21409,6 +21521,7 @@
   },
   "0293": {
     "name": "dambıl öne eğik row",
+    "description": "Öne eğilerek iki kolla dambıl kürek. Ağırlıkları göğse çekip üst sırtı geliştirirsin.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın, dizlerinizi hafifçe bükün ve avuçlarınız vücudunuza bakacak şekilde her iki elinizde birer dambıl tutun.",
       "Kalçalarınızı öne doğru eğin, sırtınızı düz ve merkez bölgenizi meşgul tutun.",
@@ -21420,6 +21533,7 @@
   },
   "0294": {
     "name": "dambıl biceps curl",
+    "description": "Ayakta klasik dambıl curl. Üst kollar sabitken iki ağırlığı yukarı kıvırırsın.",
     "instructions": [
       "Her iki elinizde de birer dambıl olacak şekilde dik durun, avuçlarınız öne doğru baksın ve kollarınız tamamen uzatılsın.",
       "Üst kollarınızı sabit tutarak, bicepslerinizi kasarken ağırlıkları nefes verin ve kıvırın.",
@@ -21454,6 +21568,7 @@
   },
   "0297": {
     "name": "dambıl konsantrasyon curl",
+    "description": "Dirsek iç uyluğa dayalıyken oturarak tek kol curl. Destek hile yapmayı önler, yük ön kolda kalır.",
     "instructions": [
       "Bacaklarınızı birbirinden ayırıp bir elinizde dambıl olacak şekilde bir bankta oturun, dirseğinizi uyluğunuzun iç kısmına dayayın.",
       "Kolunuzu tamamen uzatın ve dambılı alttan kavrayarak tutun.",
@@ -21498,6 +21613,7 @@
   },
   "0301": {
     "name": "dambıl negatif eğimli bench press",
+    "description": "Ters eğimli sehpada dambıl pres. Açı göğsün alt kısmını öne çıkarır.",
     "instructions": [
       "Ayaklarınız sabitlenmiş ve başınız kalçalarınızdan aşağıda olacak şekilde bir iniş bankına uzanın.",
       "Her iki elinize de birer dambıl tutun ve kollarınızı avuçlarınız öne bakacak şekilde göğsünüzün üzerine doğru uzatın.",
@@ -21571,6 +21687,7 @@
   },
   "0308": {
     "name": "dambıl fly",
+    "description": "Düz sehpada klasik dambıl fly. Kollar yay çizerek açılır, göğsü esnetip sıkar.",
     "instructions": [
       "Her iki elinizde birer dambıl olacak şekilde, avuçlarınız birbirine bakacak şekilde bir bankın üzerine düz bir şekilde uzanın.",
       "Dirseklerinizi hafif bükerek kollarınızı göğsünüzün üzerine doğru uzatın.",
@@ -21591,6 +21708,7 @@
   },
   "0310": {
     "name": "dambıl ön kaldırış",
+    "description": "Ayakta dambıl ön kaldırış. Ağırlıkları omuz hizasına kaldırıp ön omzu çalıştırırsın.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın, avuçlarınız uyluklarınıza bakacak şekilde her iki elinizde birer dambıl tutun.",
       "Kollarınızı düz tutarak nefes verin ve önünüzdeki dambılları omuz hizasına gelene kadar kaldırın.",
@@ -21623,6 +21741,7 @@
   },
   "0313": {
     "name": "dambıl çekiç curl",
+    "description": "Avuçlar içe bakarken klasik hammer curl. Brakiyalis, ön kol ve bilek kaslarını çalıştırır.",
     "instructions": [
       "Her iki elinizde de birer dambıl olacak şekilde dik durun, avuçlarınız gövdenize bakacak şekilde.",
       "Dirseklerinizi gövdenize yakın tutun ve avuçlarınızı öne bakana kadar döndürün.",
@@ -21636,6 +21755,7 @@
   },
   "0314": {
     "name": "dambıl eğimli bench press",
+    "description": "Eğimli sehpada dambıl pres. Yükselen sehpa işi üst göğse kaydırır.",
     "instructions": [
       "45 derecelik bir açıyla eğimli bir tezgah kurun.",
       "Ayaklarınız yere düz basacak ve sırtınız bankta sıkıca bastırılacak şekilde bankta oturun.",
@@ -21672,6 +21792,7 @@
   },
   "0318": {
     "name": "dambıl eğimli curl",
+    "description": "Eğimli sehpada dambıl curl. Geriye yaslanıp kıvırırsın; başlangıçta ön kol esner.",
     "instructions": [
       "Eğimli bir bench’i 45 derecelik bir açıya ayarlayın ve her iki elinizde birer dambıl olacak şekilde, avuçlarınız öne bakacak şekilde üzerine oturun.",
       "Üst kollarınızı eğimli bankın üzerine koyun ve dirseklerinizin aşağı sarkmasına izin vererek kollarınızı tamamen uzatın.",
@@ -21684,6 +21805,7 @@
   },
   "0319": {
     "name": "dambıl eğimli fly",
+    "description": "Eğimli sehpada dambıl fly. Kollar yay çizerek açılır, üst göğsü çalıştırır.",
     "instructions": [
       "Eğimli bir bankı 45 derecelik bir açıya ayarlayın.",
       "Her iki elinizde birer dambıl, avuçlarınız birbirine bakacak şekilde bankta oturun.",
@@ -21765,6 +21887,7 @@
   },
   "0327": {
     "name": "dambıl eğimli row",
+    "description": "Eğimli sehpada göğüs destekli dambıl kürek. Destek beli hareketin dışında tutar.",
     "instructions": [
       "45 derecelik bir açıyla eğimli bir tezgah kurun.",
       "Her elinize birer dambıl alın ve göğsünüz eğime dönük olacak şekilde bankta oturun.",
@@ -21827,6 +21950,7 @@
   },
   "0333": {
     "name": "dambıl kickback",
+    "description": "Öne eğilerek dambıl kickback. Kolları geriye uzatıp arka kolu izole edersin.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve her iki elinize de birer dambıl alın.",
       "Dizlerinizi hafifçe bükün ve sırtınızı düz tutarak kalçalarınızdan öne doğru eğilin.",
@@ -21838,6 +21962,7 @@
   },
   "0334": {
     "name": "dambıl yan kaldırış",
+    "description": "Ayakta klasik dambıl yana açış. Kolları yana kaldırmak yan omzu geliştirir.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve avuçlarınız vücudunuza bakacak şekilde her iki elinizde bir dambıl tutun.",
       "Sırtınızı düz tutun ve çekirdeğinizi meşgul edin.",
@@ -21860,6 +21985,7 @@
   },
   "0336": {
     "name": "dambıl lunge",
+    "description": "Sırayla her bacakla öne adım atılan dambıl lunge. Kalça, ön ve arka bacağı çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, her iki elinizde de birer dambıl tutarak ayakta durun.",
       "Sağ ayağınızla öne doğru bir adım atın ve vücudunuzu hamle pozisyonuna indirin.",
@@ -21978,6 +22104,7 @@
   },
   "0348": {
     "name": "dambıl yatarak arka yan kaldırış",
+    "description": "Göğsün sehpaya yaslıyken dambılları yana kaldırırsın. Arka omuz ve üst sırt kaslarını hedefler.",
     "instructions": [
       "Her iki elinizde birer dambıl, avuçlarınız birbirine bakacak şekilde düz bir bankta yüzüstü uzanın.",
       "Dirseklerinizi hafif bükerek kollarınızı yere doğru düz bir şekilde uzatın.",
@@ -22249,6 +22376,7 @@
   },
   "0375": {
     "name": "dambıl pullover",
+    "description": "Sehpada yatarken tek dambılı başının arkasına indirip göğsünün üstüne geri çekersin. Göğüs ve kanat kaslarını derin bir esnemeyle çalıştırır.",
     "instructions": [
       "Başınız bir ucunda ve ayaklarınız yerde olacak şekilde bir bankın üzerine düz bir şekilde uzanın.",
       "İki elinizle bir dambılı tutun ve kollarınızı göğsünüzün üzerine düz bir şekilde uzatın.",
@@ -22333,6 +22461,7 @@
   },
   "0383": {
     "name": "dambıl ters fly",
+    "description": "Öne eğilerek dambıllarla kollarını geniş açarsın. Arka omuz ve üst sırtı hedefler.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve her iki elinize de birer dambıl alın.",
       "Dizlerinizi hafifçe bükün ve sırtınızı düz tutarak kalçalarınızdan öne doğru eğilin.",
@@ -22550,6 +22679,7 @@
   },
   "0405": {
     "name": "dambıl oturarak omuz press",
+    "description": "Sırt destekli oturarak dambılları omuz hizasından başının üstüne itersin. Omuz ve arka kolu geliştirir.",
     "instructions": [
       "Her iki elinizde birer dambıl olacak şekilde bir bankta oturun ve kalçalarınıza yaslanın.",
       "Dambılları omuz hizasına kadar kaldırın, avuç içleriniz öne baksın.",
@@ -22560,6 +22690,7 @@
   },
   "0406": {
     "name": "dambıl shrug",
+    "description": "Dambıllar yanlarındayken dik durup omuzlarını kulaklarına doğru kaldırırsın. Üst trapezi ve kavrama gücünü geliştirir.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve avuçlarınız vücudunuza bakacak şekilde her iki elinizde birer dambıl tutun.",
       "Kollarınızı düz tutun ve dambılların yanlarınızda asılı kalmasına izin verin.",
@@ -22570,6 +22701,7 @@
   },
   "0407": {
     "name": "dambıl yan eğilme",
+    "description": "Tek elde dambılla ayakta yana eğilip doğrulursun. Yan karın kaslarını çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde dik durun ve bir elinizde bir dambıl tutun, yanınıza sarkmasına izin verin.",
       "Sırtınızı düz ve merkez bölgenizi meşgul tutarak, yavaşça dambılın karşı tarafına doğru belinizi yanlara doğru bükün ve ağırlığı rahatça yapabildiğiniz kadar indirin.",
@@ -22666,6 +22798,7 @@
   },
   "0417": {
     "name": "dambıl ayakta baldır kaldırış",
+    "description": "Dambıllarla parmak uçlarına yükselip yavaşça inersin. Baldır kaslarını geliştirir.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, her iki elinizde de birer dambıl tutarak ayakta durun.",
       "Baldırlarınızı kullanarak topuklarınızı yerden mümkün olduğunca yükseğe kaldırın.",
@@ -22750,6 +22883,7 @@
   },
   "0426": {
     "name": "dambıl ayakta omuz press",
+    "description": "Ayakta dambılları omuzlarından başının üstüne itersin. Omuz, arka kol ve gövde dengesini geliştirir.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık durun, avuçlarınız öne bakacak şekilde her iki elinizde de omuz hizasında birer dambıl tutun.",
       "Kollarınız başınızın üzerine tamamen uzatılıncaya kadar dambılları yukarıya doğru bastırın.",
@@ -22793,6 +22927,7 @@
   },
   "0431": {
     "name": "dambıl step-up",
+    "description": "Dambıllarla sehpa ya da kutuya çıkıp inersin. Kalça ve uylukları tek tek geliştirir.",
     "instructions": [
       "Bir bankın önünde durun veya her iki elinizde birer dambıl olacak şekilde, avuçlarınız vücudunuza bakacak şekilde bir adım atın.",
       "Sağ ayağınızı bankın veya basamağın üzerine yerleştirin ve ayağınızın tamamının yüzeyle temas ettiğinden emin olun.",
@@ -22804,6 +22939,7 @@
   },
   "0432": {
     "name": "dambıl düz bacak deadlift",
+    "description": "Dizler hafif bükülüyken dambılları bacaklarının önünden indirip doğrulursun. Arka bacak, kalça ve beli çalıştırır.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın, her iki elinizde de birer dambıl tutun ve üstten kavrayın.",
       "Sırtınızı düz ve merkez bölgenizi meşgul tutarak, kalçalarınızı destekleyin ve dambılları yere doğru indirerek dizlerinizin hafifçe bükülmesine izin verin.",
@@ -22865,6 +23001,7 @@
   },
   "0439": {
     "name": "dambıl zottman curl",
+    "description": "Avuçlar yukarıyken kıvırır, avuçları aşağı çevirip yavaşça indirirsin. Çıkışta ön kolu, inişte bilek kaslarını çalıştırır.",
     "instructions": [
       "Her iki elinizde de birer dambıl olacak şekilde dik durun, avuçlarınız vücudunuza dönük olsun.",
       "Dirseklerinizi gövdenize yakın tutun ve avuçlarınızı öne bakacak şekilde çevirin.",
@@ -23036,6 +23173,7 @@
   },
   "0459": {
     "name": "flutter kick",
+    "description": "Sırtüstü yatıp bacaklarını küçük, sıralı hareketlerle aşağı yukarı sallarsın. Alt karın ve kalça bükücüleri çalıştırır.",
     "instructions": [
       "Bacaklarınız uzatılmış ve elleriniz yanlarınızda olacak şekilde sırt üstü yatın.",
       "Merkez bölgenizi devreye sokun ve bacaklarınızı yerden yaklaşık 6 inç kaldırın.",
@@ -23050,7 +23188,8 @@
     "name": "ön ve arka boyun esneme"
   },
   "0463": {
-    "name": "ön plank"
+    "name": "ön plank",
+    "description": "Klasik önkol plankı. Baştan topuklara düz bir çizgi tutmak gövde dayanıklılığını ve dengesini geliştirir."
   },
   "0464": {
     "name": "ön plank ile twist",
@@ -23104,6 +23243,7 @@
   },
   "0471": {
     "name": "amut şınav",
+    "description": "Duvara dayalı amuttayken vücudunu yukarı itersin. Omuz ve arka kolu geliştirir.",
     "instructions": [
       "Bir duvar bulun ve ondan uzaklaşıp birkaç metre uzakta durun.",
       "Ellerinizi omuz genişliğinde yere koyun ve ayaklarınızı duvara yaslayarak amuda kalkma pozisyonuna gelin.",
@@ -23114,6 +23254,7 @@
   },
   "0472": {
     "name": "asılarak bacak kaldırış",
+    "description": "Bardan asılıyken bacaklarını önüne kaldırırsın. Alt karın ve kalça bükücüleri çalıştırır.",
     "instructions": [
       "Kollarınız tamamen uzatılmış ve avuçlarınız sizden uzağa bakacak şekilde barfiks barına asın.",
       "Merkez bölgenizi devreye sokun ve bacaklarınızı düz tutarak önünüze kaldırın.",
@@ -23246,6 +23387,7 @@
   },
   "0493": {
     "name": "eğimli şınav",
+    "description": "Eller yükseltideyken şınav. Şınavı kolaylaştırır; göğüs, omuz ve arka kolu çalıştırır.",
     "instructions": [
       "Ellerinizi omuz genişliğinden biraz daha geniş, bank veya basamak gibi yüksek bir yüzeye yerleştirin.",
       "Bacaklarınızı arkanızda uzatın, ayak parmaklarınızın ucuna yaslanın, başınızdan topuklarınıza kadar düz bir çizgi oluşturun.",
@@ -23305,6 +23447,7 @@
   },
   "0499": {
     "name": "ters row",
+    "description": "Bir barın altında vücudun düzken göğsünü bara çekersin. Üst sırt ve ön kolu geliştirir.",
     "instructions": [
       "Bel yüksekliğinde bir bar kurun veya bir süspansiyon antrenörü kullanın.",
       "Ayaklarınız omuz genişliğinde açık olacak şekilde çubuğa veya süspansiyon antrenörüne dönük olarak ayakta durun.",
@@ -23376,6 +23519,7 @@
   },
   "0514": {
     "name": "sıçrama squat",
+    "description": "Patlayıcı bir sıçramayla biten vücut ağırlığı squat'ı. Bacak gücü ve kondisyon kazandırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde ayakta durun.",
       "Dizlerinizi bükerek ve kalçalarınızı geriye doğru iterek vücudunuzu çömelme pozisyonuna indirin.",
@@ -23570,6 +23714,7 @@
   },
   "0534": {
     "name": "kettlebell goblet squat",
+    "description": "Kettlebell'i göğsüne yakın tutup kalçaların arasına çömelirsin. Bacak, kalça ve gövde için kolay bir squat çeşidi.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve kettlebell'i iki elinizle göğsünüze yakın tutun.",
       "Göğsünüzü yukarıda ve göbek bölgenizi kapalı tutarak, dizlerinizi ve kalçalarınızı bükerek vücudunuzu çömelme pozisyonuna indirin.",
@@ -23635,6 +23780,7 @@
   },
   "0540": {
     "name": "kettlebell tek kol push press",
+    "description": "Küçük bir diz bükme ve itişle tek kettlebell'i başının üstüne kaldırırsın. Katı presten fazla ağırlık kaldırırsın; omuz, arka kol ve bacakları çalıştırır.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, bir elinizde kettlebell'i omuz hizasında tutarak ayakta durun.",
       "Dizlerinizi hafifçe bükün ve çekirdeğinizi çalıştırın.",
@@ -23645,6 +23791,7 @@
   },
   "0541": {
     "name": "kettlebell tek kol row",
+    "description": "Öne eğilip tek kolla kettlebell'i kalçana çekersin. Gövden seni sabit tutarken kanat kasları ve üst sırt çalışır.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve bir elinizde kettlebell'i üstten kavrayarak tutun.",
       "Dizlerinizi hafifçe bükün ve kalçalarınızdan öne doğru eğilin, sırtınızı düz ve merkez bölgenizi meşgul tutun.",
@@ -23727,6 +23874,7 @@
   },
   "0549": {
     "name": "kettlebell swing",
+    "description": "Kalçanı kullanarak kettlebell'i göğüs hizasına savurduğun kalça hareketi. Kalça, arka bacak ve arka zincir gücü için harika.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık, ayak parmaklarınız hafifçe dışarı dönük olacak şekilde ayakta durun.",
       "Kettlebell'i iki elinizle vücudunuzun önünde, kollarınız uzatılmış şekilde tutun.",
@@ -23782,6 +23930,7 @@
   },
   "0554": {
     "name": "kettlebell windmill",
+    "description": "Kettlebell başının üstündeyken kalçanı yana itip ayağına doğru uzanırsın. Omuz dengesi, esneklik ve gövde gücü kazandırır.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve sağ elinizde bir kettlebell'i başınızın üstünde tutun.",
       "Sol ayağınızı yaklaşık 45 derece dışarı doğru döndürün ve sağ ayağınızı ileriyi gösterecek şekilde tutun.",
@@ -23920,6 +24069,7 @@
   },
   "0577": {
     "name": "makine göğüs press",
+    "description": "Tutamakları göğsünden öne ittiğin makine presi. Göğüs, ön omuz ve arka kolu çalıştırır.",
     "instructions": [
       "Koltuk yüksekliğini ayarlayın ve sırtınız yastığa yaslanacak şekilde kendinizi makinenin üzerine konumlandırın.",
       "Tutma yerlerini üstten kavrayın ve dirseklerinizi 90 derecelik bir açıyla konumlandırın.",
@@ -23999,6 +24149,7 @@
   },
   "0585": {
     "name": "makine bacak ekstansiyon",
+    "description": "Makinede oturarak bacaklarını bir pede karşı uzatırsın. Ön bacak için basit bir hareket.",
     "instructions": [
       "Makinenin koltuk yüksekliğini ve sırtlığını vücudunuza göre ayarlayın.",
       "Sırtınız koltuk arkalığına dayalı ve ayaklarınız ayak tabanının üzerinde olacak şekilde makinenin üzerine oturun.",
@@ -24010,6 +24161,7 @@
   },
   "0586": {
     "name": "makine yatarak bacak curl",
+    "description": "Makinede yüzüstü yatarak topuklarını kalçana doğru kıvırırsın. Arka bacağı izole eder.",
     "instructions": [
       "Makineyi vücudunuza göre ayarlayın ve istediğiniz ağırlığı seçin.",
       "Bacaklarınız düz ve topuklarınız yastıklı kola dayanacak şekilde makinenin üzerine yüzüstü yatın.",
@@ -24092,6 +24244,7 @@
   },
   "0594": {
     "name": "makine oturarak baldır kaldırış",
+    "description": "Makinede oturarak ayak tabanlarının önünden itip topuklarını kaldırırsın. Baldırları, özellikle soleus kasını izole eder.",
     "instructions": [
       "Koltuk yüksekliğini, dizleriniz hafifçe bükülü ve ayaklarınız taban plakası üzerinde düz olacak şekilde ayarlayın.",
       "Topuklarınız kenardan sarkacak şekilde ayak parmaklarınızı taban plakasının üzerine yerleştirin.",
@@ -24126,6 +24279,7 @@
   },
   "0597": {
     "name": "makine oturarak kalça abdüksiyonu",
+    "description": "Makinede oturarak dizlerini pedlere karşı dışa açarsın. Dış kalça ve kalça kaslarını çalıştırır.",
     "instructions": [
       "Koltuk yüksekliğini dizleriniz 90 derecelik bir açıda olacak şekilde ayarlayın.",
       "Sırtınız koltuk arkalığına dayalı ve ayaklarınız ayaklıkların üzerinde olacak şekilde makineye oturun.",
@@ -24137,6 +24291,7 @@
   },
   "0598": {
     "name": "makine oturarak kalça addüksiyonu",
+    "description": "Makinede oturarak dizlerini pedlere karşı birleştirirsin. İç bacağı çalıştırır.",
     "instructions": [
       "Koltuk yüksekliğini ayarlayın ve sırtınızı koltuk arkalığına yaslayacak şekilde kendinizi makinenin üzerine konumlandırın.",
       "Ayaklarınızı ayaklıkların üzerine yerleştirin ve dengeyi sağlamak için tutma yerlerini kavrayın.",
@@ -24147,6 +24302,7 @@
   },
   "0599": {
     "name": "makine oturarak bacak curl",
+    "description": "Makinede oturarak bacaklarını bir pede karşı geriye ve aşağı kıvırırsın. Arka bacağı izole eder.",
     "instructions": [
       "Makineyi vücudunuza uyacak şekilde ayarlayın ve sırtınızı koltuk arkalığına yaslayacak şekilde üzerine oturun.",
       "Alt bacaklarınızı ayak bileklerinizin hemen üzerindeki yastıklı kolun altına yerleştirin.",
@@ -24189,6 +24345,7 @@
   },
   "0603": {
     "name": "makine omuz press",
+    "description": "Makinede oturarak tutamakları başının üstüne itersin. Omuz ve arka kolu geliştirir.",
     "instructions": [
       "Koltuk yüksekliğini ayarlayın ve sırtınızı koltuk arkalığına yaslayacak şekilde kendinizi makinenin üzerine konumlandırın.",
       "Tutma yerlerini üstten kavrayın ve ellerinizi omuz hizasında konumlandırın.",
@@ -24209,6 +24366,7 @@
   },
   "0605": {
     "name": "makine ayakta baldır kaldırış",
+    "description": "Omuzlarında pedlerle ayakta parmak uçlarına yükselip inersin. Baldırları izole eder.",
     "instructions": [
       "Makineyi boyunuza göre ayarlayın ve ayaklarınız omuz genişliğinde açık olacak şekilde ayakta durun.",
       "Omuzlarınızı yastıkların altına yerleştirin ve stabilite için tutma yerlerinden tutun.",
@@ -24252,7 +24410,8 @@
     "name": "lunge şınav"
   },
   "0612": {
-    "name": "lunge"
+    "name": "lunge",
+    "description": "Bacaklar için klasik öne adım ve çömelme. Ön bacak ve kalçayı geliştirir, dengeyi iyileştirir."
   },
   "0613": {
     "name": "yatarak (yan) ön bacak esneme",
@@ -24281,6 +24440,7 @@
   },
   "0620": {
     "name": "yatarak bacak kaldırış düz bench",
+    "description": "Düz sehpada yatarken düz bacaklarını kaldırıp indirirsin. Alt karın ve kalça bükücüleri çalıştırır.",
     "instructions": [
       "Düz bir bankın üzerine sırtınızı bastırarak düz bir şekilde uzanın.",
       "Destek için ellerinizi kalça kaslarınızın altına yerleştirin.",
@@ -24337,6 +24497,7 @@
   },
   "0630": {
     "name": "mountain climber",
+    "description": "Yüksek plank pozisyonunda dizlerini sırayla göğsüne çekersin. Gövde ve omuzları çalıştırır, nabzı yükseltir.",
     "instructions": [
       "Elleriniz doğrudan omuzlarınızın altında ve vücudunuz düz bir çizgide olacak şekilde yüksek bir plank pozisyonuyla başlayın.",
       "Merkez bölgenizi devreye sokun ve sağ dizinizi göğsünüze doğru getirin, ardından hızla geçiş yapın ve sol dizinizi göğsünüze doğru getirin.",
@@ -24508,6 +24669,7 @@
   },
   "0652": {
     "name": "barfiks",
+    "description": "Avuçlar öne bakarken bara asılıp çeneni barın üstüne çekersin. Kanat kasları ve üst sırt için klasik hareket.",
     "instructions": [
       "Avuç içleriniz sizden uzağa bakacak şekilde ve kollarınız tamamen uzatılmış halde barfiks barına asın.",
       "Merkez bölgenizi devreye sokun ve kürek kemiklerinizi birbirine doğru sıkın.",
@@ -24566,6 +24728,7 @@
   },
   "0659": {
     "name": "şınav (duvar)",
+    "description": "Duvara karşı şınav; yeni başlayanlar için nazik bir çeşit. Göğüs, omuz ve arka kolu çalıştırır.",
     "instructions": [
       "Yüzünüz bir duvara dönük, yaklaşık kol boyu uzakta durun.",
       "Ellerinizi omuz hizasında, omuz genişliğinden biraz daha geniş olacak şekilde duvara dayayın.",
@@ -24597,6 +24760,7 @@
   },
   "0662": {
     "name": "şınav",
+    "description": "Yüksek plank pozisyonundan klasik şınav. Göğüs, omuz, arka kol ve gövdeyi tek harekette çalıştırır.",
     "instructions": [
       "Elleriniz omuz genişliğinden biraz daha açık ve ayaklarınız bitişik olacak şekilde yüksek bir plank pozisyonuyla başlayın.",
       "Gövdenizi düz bir çizgide tutarak dirseklerinizi bükerek gövdenizi yere doğru indirin.",
@@ -24718,6 +24882,7 @@
   },
   "0677": {
     "name": "halka dips",
+    "description": "Jimnastik halkalarında dips. Sallanan halkalar göğüs, arka kol ve omuz dengesini çalıştırır.",
     "instructions": [
       "Kollarınız tamamen uzatılmış ve vücudunuz düz olacak şekilde halkalardan sarkmaya başlayın.",
       "Omuzlarınız dirseklerinizin altına gelinceye kadar dirseklerinizi bükerek vücudunuzu indirin.",
@@ -24783,6 +24948,7 @@
   },
   "0687": {
     "name": "russian twist",
+    "description": "Oturup geriye yaslanarak gövdeni sağa sola döndürürsün. Yan karın ve karın kaslarını çalıştırır.",
     "instructions": [
       "Dizleriniz bükülü ve ayaklarınız yere düz basacak şekilde yere oturun.",
       "Sırtınızı düz ve merkez bölgenizi meşgul ederken hafifçe geriye yaslanın.",
@@ -24875,7 +25041,8 @@
     "name": "yan köprü (diz çekme)"
   },
   "0703": {
-    "name": "yan köprü kalça abdüksiyonu (yıldız)"
+    "name": "yan köprü kalça abdüksiyonu (yıldız)",
+    "description": "Üstteki bacak yıldız şeklinde kalkmışken yan plank. Dış kalça ve yan karnı çalıştırır."
   },
   "0705": {
     "name": "yan köprü v. 2",
@@ -24923,7 +25090,8 @@
     "name": "yan plank v. 2"
   },
   "0715": {
-    "name": "yan plank"
+    "name": "yan plank",
+    "description": "Tek önkol üzerinde dengede yan plank. Yan karın ve gövdeyi sabitleyen kasları güçlendirir."
   },
   "0716": {
     "name": "yan push boyun esneme",
@@ -24986,7 +25154,8 @@
     ]
   },
   "0726": {
-    "name": "tek bacak köprü"
+    "name": "tek bacak köprü",
+    "description": "Tek bacakla kalça köprüsü. Kalça gücü ve kalça dengesini geliştirir."
   },
   "0727": {
     "name": "tek bacak baldır kaldırış (dambıl üzerinde)"
@@ -25011,7 +25180,8 @@
     "name": "tek bacak step-up"
   },
   "0734": {
-    "name": "sit (duvar)"
+    "name": "sit (duvar)",
+    "description": "Duvarda oturma: ekipmansız, uyluklarda dayanıklılık kazandıran bir duruş."
   },
   "0735": {
     "name": "mekik v. 2",
@@ -25038,6 +25208,7 @@
   },
   "0739": {
     "name": "kızak 45° leg press",
+    "description": "45 derecelik makinede platformu ayaklarınla itersin. Ön bacak ve kalçayı çalıştırır.",
     "instructions": [
       "Kızak makinesinin koltuğunu ve ayak plakasını rahat bir konuma ayarlayın.",
       "Sırtınız koltuk arkalığına dayalı ve ayaklarınız taban plakasında omuz genişliğinde açık olacak şekilde kızak makinesine oturun.",
@@ -25083,6 +25254,7 @@
   },
   "0743": {
     "name": "kızak hack squat",
+    "description": "Makinede sırtın pede dayalıyken squat yaparsın. Ön bacak ve kalçayı çalıştırır.",
     "instructions": [
       "Kızak makinesini boyunuza göre rahat bir konuma ayarlayın.",
       "Platform üzerinde ayaklarınız omuz genişliğinde açık, ayak parmaklarınız hafifçe dışarı bakacak şekilde durun.",
@@ -25343,6 +25515,7 @@
   },
   "0770": {
     "name": "smith makinesi squat",
+    "description": "Barın smith makinesiyle yönlendirildiği squat. Uyluk ve kalçayı ek dengeyle geliştirir.",
     "instructions": [
       "Demirci makinesini halterle birlikte çömelmeniz için uygun bir yüksekliğe kurun.",
       "Ayaklarınız omuz genişliğinde açık, ayak parmaklarınız hafifçe dışa dönük olacak şekilde ayakta durun.",
@@ -25448,7 +25621,8 @@
     ]
   },
   "0781": {
-    "name": "split squat"
+    "name": "split squat",
+    "description": "Arka bacak yerinde kalırken adımlı duruşta squat. Ön bacak ve kalçayı tek tek çalıştırır."
   },
   "0782": {
     "name": "kare sıçrama"
@@ -25642,6 +25816,7 @@
   },
   "0814": {
     "name": "triceps dips",
+    "description": "Sehpa ya da sandalye kenarında vücudunu indirip geri ittiğin dips. Arka kolu geliştirir.",
     "instructions": [
       "Bir bankın veya sandalyenin kenarına oturun, elleriniz kenarını kavrayacak ve parmaklarınız ileriyi gösterecek şekilde oturun.",
       "Ağırlığınızı ellerinizle destekleyerek kıçınızı benchten kaydırın.",
@@ -25652,6 +25827,7 @@
   },
   "0815": {
     "name": "triceps dips yer",
+    "description": "Eller arkanda yerdeyken vücudunu indirip geri ittiğin dips. Arka kol ve omuzları geliştirir.",
     "instructions": [
       "Elleriniz kalçalarınızın yanında, parmaklarınız ileriyi gösterecek şekilde bir sandalyenin veya bankın kenarına oturun.",
       "Bacaklarınız önünüzde uzatılmış haldeyken kıçınızı sandalyenin önünden kaydırın.",
@@ -25972,6 +26148,7 @@
   },
   "0860": {
     "name": "kablo kickback",
+    "description": "Kabloda triceps kickback: öne eğilip ön kolu geriye uzatırsın. Arka kolu izole eder.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde bir kablo makinesine dönük durun.",
       "Kablo tutamağını sağ elinizle tutun ve kabloda gerginlik oluşturmak için geriye doğru bir adım atın.",
@@ -25984,6 +26161,7 @@
   },
   "0861": {
     "name": "kablo oturarak row",
+    "description": "Oturarak kablo kürek; tutamakları gövdene çekersin. Sırt ve ön kolu çalıştırır.",
     "instructions": [
       "Ayaklarınız ayaklıkların üzerinde düz ve dizleriniz hafifçe bükülmüş şekilde kablo kürek makinesine oturun.",
       "Sırtınızı dik ve omuzlarınızı rahat tutarak kolları üstten kavrayın.",
@@ -26048,6 +26226,7 @@
   },
   "0868": {
     "name": "kablo curl",
+    "description": "Kablo ve alttan tutuşla ayakta curl. Ön kolda sürekli gerginlik tutar.",
     "instructions": [
       "Ayaklarınız omuz genişliğinde açık olacak şekilde kablo makinesine dönük durun.",
       "Kablo bağlantı parçasını avuç içleriniz yukarı bakacak şekilde alttan kavrayın.",
@@ -26092,6 +26271,7 @@
   },
   "0872": {
     "name": "ters crunch",
+    "description": "Dizler bükülüyken kalçayı yerden kaldıran ters mekik. Alt karnı hedefler.",
     "instructions": [
       "Kollarınız yanlarınız boyunca uzatılmış halde sırtüstü düz bir şekilde uzanın.",
       "Dizlerinizi bükün ve ayaklarınızı yerden kaldırın, uyluklarınızı yere dik olarak getirin.",
@@ -26168,7 +26348,8 @@
     "name": "direnç bandı kickback"
   },
   "0905": {
-    "name": "direnç bandı diz üstü pulldown"
+    "name": "direnç bandı diz üstü pulldown",
+    "description": "Bant yukarıya bağlıyken diz çökerek aşağı çekiş. Kanat kasları ve orta sırtı çalıştırır."
   },
   "0906": {
     "name": "direnç bandı diz üstü arka tekme"
@@ -26180,7 +26361,8 @@
     "name": "direnç bandı alçak fly"
   },
   "0909": {
-    "name": "direnç bandı lunge"
+    "name": "direnç bandı lunge",
+    "description": "Bant direnciyle lunge. Ek gerginlikle ön bacak ve kalçayı geliştirir."
   },
   "0910": {
     "name": "direnç bandı yatarak bacak ve kalça kaldırış"
@@ -26195,7 +26377,8 @@
     "name": "direnç bandı orta fly"
   },
   "0915": {
-    "name": "direnç bandı şınav"
+    "name": "direnç bandı şınav",
+    "description": "Ek direnç için bant sırtından geçerken şınav. Göğüs ve arka kolu güçlendirir."
   },
   "0917": {
     "name": "direnç bandı ters curl"
@@ -26335,6 +26518,7 @@
   },
   "0970": {
     "name": "direnç bandı destekli barfiks",
+    "description": "Bant ayaklarının altından destek verirken barfiks. Desteksiz barfikse hazırlanırken kanat kasları ve ön kolu geliştirir.",
     "instructions": [
       "Bandı bir çekme çubuğuna veya sağlam bir bağlantı noktasına takın.",
       "Grubun üzerine çıkın ve avuçlarınız sizden uzağa bakacak şekilde, eller omuz genişliğinden biraz daha açık olacak şekilde çubuğu kavrayın.",
@@ -26605,6 +26789,7 @@
   },
   "0997": {
     "name": "direnç bandı omuz press",
+    "description": "Bant ayaklarının altındayken omuz presi. Omuz ve arka kolu geliştirir.",
     "instructions": [
       "Ayaklarınızı omuz genişliğinde açın ve bandı ayaklarınızın altına yerleştirin.",
       "Bandı avuçlarınız öne bakacak şekilde tutun ve ellerinizi omuz hizasına kadar kaldırın, dirsekleriniz bükülü olsun.",

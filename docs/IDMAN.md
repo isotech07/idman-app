@@ -63,3 +63,7 @@ Kaynak: https://github.com/isotech07/idman-app (dal: `idman`; eski adı isotech0
 - Android: `cd frontend/android && JAVA_HOME=<JDK 21> ./gradlew :app:assemblePlayDebug` (Gradle 8.14 JDK 25 ile çalışmaz; ~/.gradle/jdks altındaki Temurin 21 kullanıldı). Öykünücüde açıldı: kimlik dev.ismailozkan.idman(.test), ad İdman. Wear OS modülü de derleniyor.
 - iOS: CocoaPods (brew) + `npx cap sync ios`; `xcodebuild -workspace App.xcworkspace -scheme App -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build` başarılı (dev.ismailozkan.idman, İdman, 1.0.0). Simülatörde çalışmaz: ML Kit barkod kütüphanesi Apple işlemcili simülatör için derlenmiyor (yalnızca x86_64); gerçek cihaz / TestFlight ile denenecek.
 - Mağaza sürümü: Android versionName 1.0.0 / versionCode 1, iOS MARKETING_VERSION 1.0.0 / build 1.
+
+## Türkçe içerik (5 Aralık 2026)
+- Animasyonlu 185 hareketin kısa açıklaması Türkçe: `tools/idman-i18n/desc-tr.json` → `catalogue/i18n/tr.json` (`description`) → `node scripts/catalogue/build.mjs` → `frontend/src/exercise-desc/tr.js`. Yeni animasyon eklenince açıklaması da buraya yazılır.
+- Başlangıç planlarının rutinleri Türkçe telefonda Türkçe adla oluşur (`lib/starter.js` starterName, TR_NAMES; test `starter.idman.test.js`).
