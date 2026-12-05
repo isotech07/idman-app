@@ -66,7 +66,8 @@ p = os.path.join(FE, 'android/app/src/main/AndroidManifest.xml'); s = read(p); w
 
 # —— 2. iOS görünen metinler ——
 for p in walk(os.path.join(FE, 'ios'), ('.strings', '.stringsdict')):
-    s = read(p); write(p, s, name_text(s))
+    # yorum satırlarına dokunma: kullanıcı görmez ve üretici betikler (ios/ci/*-strings.mjs) onları yeniden yazar
+    s = read(p); write(p, s, '\n'.join(l if l.lstrip().startswith(('/*', '//', '*')) else name_text(l) for l in s.split('\n')))
 for p in walk(os.path.join(FE, 'ios'), ('.xcstrings',)):
     s = read(p); write(p, s, name_text(s))
 for p in walk(os.path.join(FE, 'ios'), ('.plist',)):
@@ -93,6 +94,14 @@ for p in walk(os.path.join(FE, 'android'), ('strings.xml',)):
 for p in walk(os.path.join(FE, 'android'), ('.java', '.kt')):
     if '/test/' in p or '/androidTest/' in p: continue
     s = read(p); write(p, s, code_literals(s, lambda c: bool(re.search(r'setContentTitle|setContentText|setTicker|NotificationChannel\(|setName\(|Toast\.', c))))
+
+# —— 3b. iOS metin tabloları (Siri, widget, saat): .strings dosyaları bunlardan üretilir ——
+for p in walk(os.path.join(FE, 'ios', 'ci'), ('-strings.mjs',)):
+    s = read(p); out = []
+    for line in s.split('\n'):
+        if line.lstrip().startswith(('//', '*', '/*')): out.append(line); continue
+        out.append(re.sub(r"('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\")", lambda m: name_text(m.group(1)), line))
+    write(p, s, '\n'.join(out))
 
 # —— 4. web kabuğu ——
 for p in [os.path.join(FE, 'index.html')] + [os.path.join(FE, 'public', f) for f in os.listdir(os.path.join(FE, 'public')) if f.endswith(('.html', '.json', '.webmanifest', '.txt', '.xml'))]:

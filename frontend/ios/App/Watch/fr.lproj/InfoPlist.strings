@@ -1,4 +1,4 @@
-/* İdman on the Apple Watch, fr: Info.plist. Written by ios/ci/watch-strings.mjs. */
+/* openGym on the Apple Watch, fr: Info.plist. Written by ios/ci/watch-strings.mjs. */
 
 "NSHealthShareUsageDescription" = "İdman affiche ton pouls pendant la séance et à côté de chaque série, et utilise ta date de naissance pour les zones cardiaques.";
 "NSHealthUpdateUsageDescription" = "İdman enregistre tes séances dans Apple Santé si tu l’actives.";

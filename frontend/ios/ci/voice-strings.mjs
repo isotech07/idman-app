@@ -123,7 +123,7 @@ export const STRINGS = {
     pl: 'Zapisuje twoją wagę bez otwierania İdman.', hu: 'Rögzíti a testsúlyod az İdman megnyitása nélkül.', tr: 'İdman’ı açmadan kilonu kaydeder.',
     ru: 'Записывает ваш вес, не открывая İdman.', uk: 'Записує твою вагу, не відкриваючи İdman.', ar: 'يسجّل وزنك دون فتح İdman.',
     hi: 'İdman खोले बिना आपका वज़न दर्ज करता है।', bn: 'İdman না খুলেই আপনার ওজন লিখে রাখে।', th: 'บันทึกน้ำหนักตัวโดยไม่ต้องเปิด İdman',
-    ko: 'openGym을 열지 않고 체중을 기록합니다.', 'zh-Hans': '不打开 İdman 就记录你的体重。', 'zh-Hant': '不打開 İdman 就記錄你的體重。',
+    ko: 'İdman을 열지 않고 체중을 기록합니다.', 'zh-Hans': '不打开 İdman 就记录你的体重。', 'zh-Hant': '不打開 İdman 就記錄你的體重。',
     sv: 'Loggar din kroppsvikt utan att öppna İdman.',
   },
   'Weight': {
@@ -164,10 +164,10 @@ export const STRINGS = {
   'Open İdman once, then ask me again.': {
     de: 'Öffne İdman einmal, dann frag mich noch mal.', fr: 'Ouvre İdman une fois, puis redemande-moi.', es: 'Abre İdman una vez y vuelve a preguntarme.',
     it: 'Apri İdman una volta, poi chiedimelo di nuovo.', 'pt-PT': 'Abre o İdman uma vez e pergunta-me outra vez.', 'pt-BR': 'Abra o İdman uma vez e me pergunte de novo.',
-    pl: 'Otwórz İdman raz, a potem zapytaj mnie jeszcze raz.', hu: 'Nyisd meg egyszer az openGymet, aztán kérdezz újra.', tr: 'İdman’ı bir kez aç, sonra bana yine sor.',
+    pl: 'Otwórz İdman raz, a potem zapytaj mnie jeszcze raz.', hu: 'Nyisd meg egyszer az İdmanet, aztán kérdezz újra.', tr: 'İdman’ı bir kez aç, sonra bana yine sor.',
     ru: 'Откройте İdman один раз, а потом спросите снова.', uk: 'Відкрий İdman один раз, а тоді спитай знову.', ar: 'افتح İdman مرة واحدة، ثم اسألني من جديد.',
     hi: 'İdman एक बार खोलें, फिर मुझसे दोबारा पूछें।', bn: 'İdman একবার খুলুন, তারপর আবার জিজ্ঞেস করুন।', th: 'เปิด İdman สักครั้ง แล้วถามฉันอีกครั้ง',
-    ko: 'openGym을 한 번 연 다음 다시 물어봐 주세요.', 'zh-Hans': '先打开一次 İdman，再来问我。', 'zh-Hant': '先打開一次 İdman，再來問我。', sv: 'Öppna İdman en gång och fråga mig sedan igen.',
+    ko: 'İdman을 한 번 연 다음 다시 물어봐 주세요.', 'zh-Hans': '先打开一次 İdman，再来问我。', 'zh-Hant': '先打開一次 İdman，再來問我。', sv: 'Öppna İdman en gång och fråga mig sedan igen.',
   },
   'You’re in the middle of %@.': {
     de: 'Du bist mitten in %@.', fr: 'Tu es en plein %@.', es: 'Estás en mitad de %@.', it: 'Sei nel mezzo di %@.', 'pt-PT': 'Estás a meio de %@.', 'pt-BR': 'Você está no meio de %@.',
