@@ -17,7 +17,7 @@ Kategori: **Sağlık ve Fitness** (Health & Fitness). Yaş sınırı: **4+** / P
 **Alt başlık (en çok 30):** Plan, set kaydı ve ilerleme
 
 **Tanıtım metni (en çok 170):**
-Haftalık planını kur, setlerini saniyeler içinde kaydet, ilerlemeni gör. 80'den fazla harekette 3D animasyonlu doğru form. Reklam yok.
+Haftalık planını kur, setlerini saniyeler içinde kaydet, ilerlemeni gör. 180'den fazla harekette 3D animasyonlu doğru form. Reklam yok.
 
 **Anahtar kelimeler (en çok 100, virgülle):**
 fitness,spor salonu,ağırlık,vücut geliştirme,squat,bench,program,rutin,kas,güç,egzersiz,gym,log
@@ -94,5 +94,5 @@ Gerekçe: veriler yalnızca cihazda; reklam, analiz ya da izleme SDK'sı yok; sa
 ## English (optional localisation)
 
 **Name:** İdman: Workout Tracker · **Subtitle:** Plan, log sets, see progress
-**Promotional text:** Plan your week, log sets in seconds and watch your progress. 3D-animated form for 80+ exercises. No ads.
+**Promotional text:** Plan your week, log sets in seconds and watch your progress. 3D-animated form for 180+ exercises. No ads.
 **Description:** a translation of the Turkish text above (plan, log, correct form, progress, your data stays yours, İdman Pro with the same subscription terms and links).

@@ -237,3 +237,6 @@ export const EX50 = {
     pose: u => { const P = V(.2, lerp(.14, .22, u), 0), S = V(-.35, .14, 0), A = mix(V(.62, .55, 0), V(.08, .78, 0), u);
       return { P, S, F: V(0, 1, 0), hand: both(-.05, .05, .3), elbowPole: V(0, 1, 0), ankle: both(A.x, A.y, .12), toe: both(A.x + .15, A.y + .02, .13), kneePole: V(-.2, 1, 0) }; } },
 };
+
+// Yardımcılar sonraki partiler için (exercises-100.js).
+export { bothF, mid, dbs, bb, EZ, incline, kettlebell, keys, benchBody, LYING_CAM, FLOOR_CAM, inclineBody, plankBody, lungePose, hang }

@@ -4,6 +4,7 @@
 // Koordinatlar: ayakta duran maskot +x'e bakar; sol kol ve bacak +z tarafında. Sırtüstü yatışta baş -x'te, yüzüstünde +x'te.
 import { D, lerp, mix, ss, FEET, WIDE, both, clamp01, fwd, held, heldBar, lean, mat, pair, rack, rod, stand, station, V, L, barbell, dumbbell, box, cyl, bench, cable, COL } from './kit.js';
 import { EX50 } from './exercises-50.js';
+import { makeEX100 } from './exercises-100.js';
 
 export const EX = {
   // 1. Squat (halter): bar sırtta, kalça geri ve aşağı.
@@ -228,4 +229,5 @@ export const EX = {
 };
 
 Object.assign(EX, EX50);
+Object.assign(EX, makeEX100(EX));
 export const IDS = Object.keys(EX);

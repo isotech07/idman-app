@@ -11,12 +11,15 @@ HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 LIB=${LIB:-$HOME/lemo-opuscar}; FF=${FF:-/opt/homebrew/bin/ffmpeg}; PY=${PY:-$LIB/.venv/bin/python}
 OUT=$ROOT/frontend/public/idman-media; TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT/clip" "$OUT/still"
-IDS=${*:-$(cat "$HERE"/exercises*.js | grep -oE "^  '[0-9]{4}'" | tr -d " '")}
+# Hareketlerin listesi, süresi ve duruk resim anı pozların kendisinden (three.js için kütüphanenin node_modules'u).
+META=$TMP/meta; mkdir -p "$META" && cp "$HERE"/*.js "$META"/ && ln -s "$LIB/node_modules" "$META/node_modules"
+printf '%s\n' "import { EX } from './exercises.js'" "for (const [id, e] of Object.entries(EX)) console.log(id, e.dur || 2.4, e.still ?? .5)" > "$META/meta.mjs"
+(cd "$META" && node meta.mjs) > "$TMP/meta.txt"
+IDS=${*:-$(cut -d' ' -f1 "$TMP/meta.txt")}
 export LEMO_ANGLE=${LEMO_ANGLE:-metal}
 for id in $IDS; do
-  block=$(cat "$HERE"/exercises*.js | awk "/^  '$id'/{f=1} f&&/(^  },|}, *$)/{print; exit} f")
-  dur=$(echo "$block" | grep -oE "dur: [0-9.]+" | head -1 | grep -oE "[0-9.]+$" || true); dur=${dur:-2.4}
-  still=$(echo "$block" | grep -oE "still: [0-9.]+" | head -1 | grep -oE "[0-9.]+$" || true); still=${still:-.5}
+  dur=$(awk -v i="$id" '$1==i{print $2}' "$TMP/meta.txt"); still=$(awk -v i="$id" '$1==i{print $3}' "$TMP/meta.txt")
+  [ -n "$dur" ] || { echo "bilinmeyen hareket $id" >&2; exit 1; }
   (cd "$LIB" && node core/render/video.mjs "$HERE" --fps 30 --workers 2 --size 720x720 --q "ex=$id" --out "$TMP/$id.mp4" >/dev/null)
   "$FF" -v error -y -i "$TMP/$id.mp4" -vf "scale=360:360:flags=lanczos,format=yuv420p" -an -c:v libx264 -preset slow -crf 24 -movflags +faststart "$OUT/clip/$id.mp4"
   "$FF" -v error -y -ss "$(python3 -c "print($dur*$still)")" -i "$TMP/$id.mp4" -frames:v 1 -vf "scale=360:360:flags=lanczos" "$TMP/$id.png"

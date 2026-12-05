@@ -40,7 +40,7 @@ const S = {
   'new.title': { tr: 'İdman {0} yenilikleri', en: 'New in İdman {0}' },
   'new.ok': { tr: 'Harika!', en: 'Nice!' },
   'new.1.0.0.a': { tr: 'Türkçe öncelikli, İdman\'a özel tasarım ve sarı tema.', en: 'Turkish first, with İdman\'s own design and yellow theme.' },
-  'new.1.0.0.b': { tr: '82 hareket için 3D maskot animasyonları.', en: '3D mascot animations for 82 exercises.' },
+  'new.1.0.0.b': { tr: '185 hareket için 3D maskot animasyonları.', en: '3D mascot animations for 185 exercises.' },
   'new.1.0.0.c': { tr: 'Plan, antrenman kaydı, dinlenme sayacı ve ilerleme takibi.', en: 'Plans, workout logging, the rest timer and progress tracking.' },
   'new.1.0.0.d': { tr: 'İdman Pro: gelişmiş istatistikler, bütün renkler ve alternatif ikonlar.', en: 'İdman Pro: advanced stats, every colour and the alternative icons.' },
   'onb.lead': { tr: 'Antrenmanların bu telefonda saklanır. Hesap gerekmez.', en: 'Your training stays on this phone. No account needed.' },
