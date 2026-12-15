@@ -25,7 +25,7 @@ Kaynak: https://github.com/isotech07/idman-app (dal: `idman`; eski adı isotech0
    - [x] Uygulama içi güncelleme denetimi kendi çatalımızın sürümlerine bakar (`frontend/.env.production`, VITE_UPDATE_REPO).
    - [x] Dil: sunucusuz telefonda hiç dil seçmemiş kopya telefonun diliyle açılır (Türkçe telefonda Türkçe; `default-lang.js`).
    - [x] "Sorun bildir" ve "Bu hareket için düzeltme öner" yayın derlemesinde kendi çatalımızın Issues'una gider (GitHub'da çatalda Issues açılmalı).
-   - [ ] Rutin paylaşım bağlantıları (`lib/routine-link.js` LINK_BASE opengym.ch/r) → kendi sitemiz (yayın aşamasında).
+   - [x] Rutin paylaşım bağlantıları kendi sitemize gidiyor (`SITE` = idman.ismailozkan.dev/r; Android ve iOS bağlantı tanımları da bu alan adında). Uygulamanın bağlantıyı doğrudan açması için `/.well-known` dosyaları mağaza hesaplarını bekliyor (aşağıda).
 3. **Görseller** — tamam:
    - `VITE_IDMAN_MEDIA=1` (`.env.production`, `.env.development`): `lib/idman-media.js` katalogu yüklenirken yeniden yazar; yalnızca `idman-media-ids.json`daki hareketler görsel taşır (`public/idman-media/{still,clip}/<id>.{webp,mp4}`), diğerleri hiç görsel istemez (dambıl kutucuğu).
    - Animasyon paketleri (Play/Apple) kapalı. `stage-media.mjs` İdman'da hiçbir şey kopyalamaz; `check-mobile-bundle.mjs` pakette `exercise-media/` bulursa başarısız olur.
@@ -36,6 +36,7 @@ Kaynak: https://github.com/isotech07/idman-app (dal: `idman`; eski adı isotech0
    - `idman-media.test.js`: listedeki her hareketin iki dosyası da var ve katalogda.
    - Maskot: iri gözler ve parıltı, kulaklar, yanaklar, eldiven biçimli eller; kamera 45°.
    - Sıradaki: daha çok hareket (aynı yöntemle), kadın figür seçeneği (isteğe bağlı).
+   - **Gerçekçi insan sürümü (14 Aralık 2026, kullanıcı isteği: "maskot çok basit")**: aynı pozlar Blender'da gerçekçi bir sporcuyla çizilir. `export-poses.mjs` her karenin eklemlerini ve ekipmanını JSON'a döker; `blender/build_human.py` MPFB (Blender eklentisi, GPL) ile MakeHuman sistem varlıklarından (hepsi CC0: deri, saç, göz, `male_casualsuit06` tişört + kottan kesilen şort, `shoes05`) insanı kurar; `blender/prep_scene.py` kıyafet renkleri (İdman sarısı tişört, koyu şort; MakeHuman logolu renk dokusu kullanılmaz), stüdyo ışığı, gölge yakalayıcı zemin; `blender/render_ex.py` eklemleri `game_engine` iskeletine aktarır (katı gövde, kol/bacak IK, tutamağa göre el dönüşü ve kavrama; insanın kolu maskotunkinden kısa olduğu için asılı hareketlerde gövde, eller bara yetişecek kadar yukarı alınır). Üretim: `bash tools/idman-media/render-real.sh [id ...]` (Cycles + Metal, 540 px / 32 örnek, 360 px'e küçültülür; simetrik döngüde aynı poz bir kez çizilir). Kurulum ve indirilen varlıklar depo dışında `~/idman-3d` (betiğin başındaki notlar). Maskot sürümü `render.sh` ile hâlâ üretilebilir.
 5. **Gelir** — ücretsiz uygulama + **İdman Pro** aboneliği (99,99 ₺/ay, 699,99 ₺/yıl, 7 gün deneme). Pro: gelişmiş istatistik, yapay zekâ koçu, bulut senkron, temalar ve ikonlar. Kod ve mağaza kurulumu: [IDMAN_PRO.md](IDMAN_PRO.md).
    - [x] Kapı, satın alma ekranı, sahte mağaza, StoreKit 2 / Play Billing (`capacitor-plugin-cdv-purchase`), testler.
    - [ ] Mağazalarda ürünler, gizlilik ve koşullar sayfaları, makbuz doğrulama (sunucuyla), koç ve senkron sunucusu.

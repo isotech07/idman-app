@@ -1,4 +1,4 @@
-// İdman: the exercise pictures and animations are our own (3D mascot renders), never Gym visual's.
+// İdman: the exercise pictures and animations are our own (3D renders of a MakeHuman CC0 athlete, tools/idman-media), never Gym visual's.
 //
 // Gym visual's media are licensed to openGym only (NOTICE.md): a commercial fork may not ship
 // them, and they may never be fed to an AI tool. In an İdman build (VITE_IDMAN_MEDIA=1, set in

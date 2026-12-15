@@ -37,7 +37,7 @@ KAYDET
 • Süper set, ısınma setleri, plaka hesaplayıcı
 
 DOĞRU FORM
-• Yaygın hareketler İdman'ın 3D maskotuyla, döngülü animasyonlarla gösterilir
+• Yaygın hareketler gerçekçi 3D sporcu animasyonlarıyla, döngülü olarak gösterilir
 • 5.600'den fazla hareketlik kütüphane; kendi hareketini fotoğraf ya da videoyla ekle
 
 İLERLEMENİ GÖR

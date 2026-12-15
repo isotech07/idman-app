@@ -104,7 +104,7 @@ export const EX50 = {
     setup: sc => { box(sc, .09, 2.3, .26, '#8a95a3', [0, 1.15, -.72]); const c = cable(sc); return (u, J) => c.userData.place(V(0, .14, -.62), J.L.hand); },
     pose: u => stand(V(0, .96, 0), 3, { hand: { L: V(lerp(.14, .02, u), lerp(.92, 1.42, u), lerp(-.05, .74, u)), R: V(.02, 1.3, -.62) }, elbowPole: { L: V(-1, -.2, 0), R: V(0, -1, -.5) } }) },
   // —— kollar ——
-  '0061': { cam: LYING_CAM, setup: bb(EZ), pose: u => benchBody({ hand: both(lerp(-.24, -.5, u), lerp(1.12, .8, u), .12), elbowPole: both(.3, 1, .2) }) },
+  '0061': { cam: LYING_CAM, setup: sc => { bench(sc, { x: -.05, len: 1.25, h: .44 }); return bb(EZ)(sc); }, pose: u => benchBody({ hand: both(lerp(-.24, -.5, u), lerp(1.12, .8, u), .12), elbowPole: both(.3, 1, .2) }) },
   '2188': { setup: sc => { box(sc, .4, .45, .35, COL.pad, [-.05, .225, 0]); const d = dumbbell(sc); return (u, J) => d.userData.place(mid(J).add(V(0, .06, 0)), V(0, 1, 0)); },
     pose: u => { const P = V(0, .55, 0), S = lean(P, 2);
       return { P, S, F: fwd(2), hand: both(lerp(S.x, S.x - .22, u), lerp(S.y + .55, S.y + .16, u), .05), elbowPole: both(.3, 1, .4), ankle: both(.42, .08, .2), toe: both(.58, .02, .23), kneePole: both(1, .3, .2) }; } },
